@@ -1,0 +1,47 @@
+package uk.ac.cf.clientprojectgpten.question.model;
+
+import uk.ac.cf.clientprojectgpten.category.model.Category;
+import uk.ac.cf.clientprojectgpten.outcome.model.Outcome;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.Instant;
+
+@Entity
+@Table(name = "question")
+@Getter
+@Setter
+@NoArgsConstructor
+public class Question {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
+    @Column(nullable = false)
+    private String text;
+    private String info;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "yes_next_question_id")
+    private Question yesNextQuestion;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "no_next_question_id")
+    private Question noNextQuestion;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "yes_outcome_id")
+    private Outcome yesOutcome;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "no_outcome_id")
+    private Outcome noOutcome;
+    @Column(nullable = false, name = "is_start")
+    private boolean isStart = false;
+    @Column(nullable = false, name = "created_at")
+    private Instant createdAt = Instant.now();
+    @Column(nullable = false, name = "updated_at")
+    private Instant updatedAt = Instant.now();
+}
