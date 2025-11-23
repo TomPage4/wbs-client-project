@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>WBS Questionnaire</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header>
+    <h1>Gwasanaeth Gwaed Cymru / Welsh Blood Service</h1>
+</header>
+
+<div class="clinical-reminder" style="color: red; font-weight: bold;">
+    ***Clinical Reminder: Ensure you have reviewed the patient's transfusion history...***
+</div>
+
+<div class="main-content">
+
+    <div class="question-meta">
+        <h3>Category: <span th:text="${categoryName}">ABO Grouping</span></h3>
+        <p>Questionnaire ID: <span th:text="${submissionId}">QN-XXX</span></p>
+    </div>
+
+    <button id="btn-restart" class="btn btn-danger" style="float: right; margin-left: 10px;">Restart</button>
+    <button id="btn-save" class="btn btn-dark" style="float: right;">Save and exit</button>
+
+    <input type="hidden" th:value="${submissionId}" id="submission-id">
+    <input type="hidden" th:value="${currentQuestionId}" id="current-question-id">
+
+    <div id="question-container" class="card">
+
+        <h2 id="question-header">
+            <span id="question-text" th:text="${text}">載入中...</span>
+            <button id="btn-info-icon" class="info-icon">ⓘ</button>
+        </h2>
+
+        <div id="info-box" class="alert alert-danger" style="display: none; border: 1px solid red;">
+            <span id="info-text">information</span>
+            <button onclick="document.getElementById('info-box').style.display='none'">X</button>
+        </div>
+
+        <div id="answer-options" class="button-group">
+            <button id="btn-yes" class="btn btn-outline-success" data-answer="true">Yes</button>
+            <button id="btn-no" class="btn btn-outline-secondary" data-answer="false">No</button>
+        </div>
+
+        <div class="navigation-buttons" style="margin-top: 20px;">
+            <button id="btn-previous" class="btn btn-link">&lt; Previous</button>
+            <button id="btn-next" class="btn btn-link" style="float: right;">Next &gt;</button>
+        </div>
+
+    </div>
+</div>
+
+<script type="application/javascript" th:src="@{/js/questionnaire-logic.js}"></script>
+
+</body>
+</html>
