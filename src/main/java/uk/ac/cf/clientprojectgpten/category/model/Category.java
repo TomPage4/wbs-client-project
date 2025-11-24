@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "catagory")
@@ -20,7 +20,7 @@ public class Category {
     @Column(nullable = false)
     private String name;
     @Column(nullable = false, name = "created_at")
-    private Instant createdAt = Instant.now();
+    private LocalDateTime createdAt;
     @Column(nullable = false, name = "updated_at")
-    private Instant updatedAt = Instant.now();
+    private LocalDateTime updatedAt;
 }
