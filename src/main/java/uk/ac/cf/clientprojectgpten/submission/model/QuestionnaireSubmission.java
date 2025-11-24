@@ -11,7 +11,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
@@ -49,7 +48,9 @@ public class QuestionnaireSubmission {
     @JoinColumn(name = "applied_special_case_id")
     private SpecialCase appliedSpecialCase;
     @Column(nullable = false, name = "updated_at")
-    private Instant updatedAt = Instant.now();
+    private LocalDateTime updatedAt;
+    @Column(nullable = false, name = "is_education")
+    private boolean isEducation = false;
     @OneToMany(mappedBy = "questionnaireSubmission", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("answerOrder ASC")
     private List<SubmissionAnswer> answers = new ArrayList<>();

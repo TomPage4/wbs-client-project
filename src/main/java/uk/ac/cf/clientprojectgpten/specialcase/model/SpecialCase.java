@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "special_case")
@@ -25,7 +25,7 @@ public class SpecialCase {
     @Column(nullable = false, name = "explanation_text")
     private String explanationText;
     @Column(nullable = false, name = "created_at")
-    private Instant createdAt = Instant.now();
+    private LocalDateTime createdAt;
     @Column(nullable = false, name = "updated_at")
-    private Instant updatedAt = Instant.now();
+    private LocalDateTime updatedAt;
 }
