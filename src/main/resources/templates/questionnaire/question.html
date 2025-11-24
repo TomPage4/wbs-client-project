@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Questionnaire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/questionnaire.css">
+</head>
+<body>
+
+<header class="wbs-header">
+  <div class="wbs-header-inner">
+    <div class="wbs-logo">
+      <span class="wbs-logo-heart">❤</span>
+      <div class="wbs-logo-text">
+        <div class="wbs-logo-line">Gwasanaeth Gwaed Cymru</div>
+        <div class="wbs-logo-line bold">Welsh Blood Service</div>
+      </div>
+    </div>
+
+    <!-- UI placeholder for save/exit (not functional yet) -->
+    <button type="button" class="btn-secondary btn-save-exit">
+      Save and exit
+    </button>
+  </div>
+</header>
+
+<div class="clinical-banner">
+  ***Clinical Reminder: Ensure you have reviewed the patient's transfusion history,
+  BMT/SCT history, monoclonal antibody therapies, and pregnancy history.***
+</div>
+
+<main class="question-page">
+  <section class="question-card">
+
+    <!-- shows the current category and questionnaire ID -->
+    <header class="question-card-header">
+      <p class="category-label">
+        Category:
+        <span th:text="${question.category.name}">ABO Grouping</span>
+      </p>
+      <p class="questionnaire-id">
+        Questionnaire ID:
+        <span class="muted"
+              th:text="'QN-' + ${submission.id}">QN-842</span>
+      </p>
+    </header>
+
+    <section class="question-body">
+
+      <!-- displays the question number and text -->
+      <h1 class="question-text">
+        <span class="question-number"
+              th:text="'Q' + (${submission.answers.size()} + 1) + '.'">
+          Q1.
+        </span>
+        <span th:text="${question.text}">Do you have a valid ABO?</span>
+
+        <!-- info icon only when info text exists -->
+        <span class="info-icon"
+              th:if="${question.info != null and !#strings.isEmpty(question.info)}">i</span>
+      </h1>
+
+      <!-- optional info box for extra clinical guidance -->
+      <div class="info-panel"
+           th:if="${question.info != null and !#strings.isEmpty(question.info)}">
+        <div class="info-header">
+          <span class="info-icon-circle">i</span>
+          <span>Information</span>
+          <span class="info-close">×</span>
+        </div>
+        <p th:text="${question.info}">
+          Valid ABO group: No dual population reactions, accepted control result,
+          and expected reverse group reactions.
+        </p>
+      </div>
+
+      <!-- the yes/no form for this question -->
+      <form class="answer-form"
+            th:action="@{'/questionnaire/' + ${submission.id} + '/question/' + ${question.id}}"
+            th:object="${form}"
+            method="post">
+
+        <!-- CSRF token (if enabled) -->
+        <input th:if="${_csrf != null}" type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}"/>
+
+        <!-- error message when no answer was selected -->
+        <div class="error-message"
+             th:if="${#fields.hasErrors('answer')}"
+             th:errors="*{answer}">
+          Please select Yes or No.
+        </div>
+
+        <!-- yes/no answer choices -->
+        <div class="answer-options">
+          <div class="choice-option">
+            <input type="radio"
+                   id="answer-yes"
+                   th:field="*{answer}"
+                   value="true">
+            <label for="answer-yes">
+              <span class="choice-icon">✔</span>
+              <span>Yes</span>
+            </label>
+          </div>
+
+          <div class="choice-option">
+            <input type="radio"
+                   id="answer-no"
+                   th:field="*{answer}"
+                   value="false">
+            <label for="answer-no">
+              <span class="choice-icon"></span>
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- nav buttons (previous is UI only for now) -->
+        <div class="question-footer">
+          <div class="nav-left">
+            <button type="button" class="nav-link">&lt; Previous</button>
+          </div>
+          <div class="nav-right">
+            <button type="submit" class="btn-primary nav-next">
+              Next &gt;
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+  </section>
+</main>
+
+<footer class="clinical-footer">
+  ***This tool provides guidance only and does not replace clinical judgement.***
+</footer>
+
+</body>
+</html>

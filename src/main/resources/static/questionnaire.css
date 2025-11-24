@@ -1,0 +1,304 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+.wbs-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.wbs-header-inner {
+    max-width: 1200px;       /* wider header */
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.wbs-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wbs-logo-heart {
+    color: #d0021b;
+    font-size: 26px;
+}
+
+.wbs-logo-text {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.wbs-logo-line.bold {
+    font-weight: 600;
+}
+
+/* Clinical reminder banner */
+
+.clinical-banner {
+    max-width: 1200px;       /* match header width */
+    margin: 8px auto 0;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #b00000;
+    text-align: center;
+}
+
+/* Page layout: main grows to fill the remaining height */
+
+.question-page {
+    flex: 1;                                 /* fill remaining height under header+banner */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 24px 32px;
+}
+
+/* Main card */
+
+.question-card {
+    width: 100%;
+    max-width: 1200px;                       /* big, nearly full screen */
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    padding: 24px 32px 24px;
+}
+
+/* Card header */
+
+.question-card-header {
+    margin-bottom: 18px;
+}
+
+/* Question body */
+
+.question-body {
+    border-top: 1px solid #eee;
+    padding-top: 18px;
+}
+
+.questionnaire-id {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #777;
+}
+
+.questionnaire-id .muted {
+    color: #999;
+}
+
+/* Question text */
+
+.question-body {
+    border-top: 1px solid #eee;
+    padding-top: 18px;
+}
+
+.question-text {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.question-number {
+    margin-right: 4px;
+}
+
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    border-radius: 50%;
+    border: 1px solid #d0021b;
+    color: #d0021b;
+    font-size: 11px;
+}
+
+/* Info panel */
+
+.info-panel {
+    border: 1px solid #f5c1c1;
+    background: #fff6f6;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #b00000;
+}
+
+.info-icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #b00000;
+    font-size: 11px;
+    margin-right: 6px;
+}
+
+.info-close {
+    font-size: 14px;
+    cursor: default;
+}
+
+/* Answer options */
+
+.answer-form {
+    margin-top: 8px;
+}
+
+.error-message {
+    color: #b00000;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.answer-options {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.choice-option input {
+    display: none;
+}
+
+.choice-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 3px;
+    border: 1px solid #cfcfcf;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Base state */
+.choice-option label {
+    background: #ffffff;
+}
+
+/* Selected state */
+.choice-option input:checked + label {
+    color: #ffffff;
+    border-color: #0b7d28;
+    background: #0f9d32;
+}
+
+.answer-options .choice-option:nth-child(2) input:checked + label {
+    border-color: #555;
+    background: #555;
+}
+
+/* Icon placeholder inside button */
+
+.choice-icon {
+    width: 16px;
+    text-align: center;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-secondary {
+    border-radius: 3px;
+    padding: 8px 14px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: #0f9d32;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #0b7d28;
+}
+
+.btn-secondary {
+    background: #000000;
+    color: #ffffff;
+}
+
+.btn-save-exit {
+    padding-inline: 18px;
+}
+
+/* Footer navigation */
+
+.question-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    background: none;
+    border: none;
+    color: #555;
+    cursor: default;
+    font-size: 14px;
+}
+
+/* Clinical footer */
+
+.clinical-footer {
+    background: #b00000;
+    color: #ffffff;
+    padding: 12px 16px;
+    width: 100%;
+    text-align: center;
+}
