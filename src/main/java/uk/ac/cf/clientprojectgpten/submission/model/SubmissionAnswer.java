@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "submission_answer")
@@ -30,5 +30,5 @@ public class SubmissionAnswer {
     @Column(nullable = false, name = "answer_order")
     private int answerOrder;
     @Column(nullable = false, name = "answer_time")
-    private Instant answerTime = Instant.now();
+    private LocalDateTime answerTime;
 }
