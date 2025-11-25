@@ -19,16 +19,21 @@ public class SubmissionAnswer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "submission_id", nullable = false)
     private QuestionnaireSubmission questionnaireSubmission;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "question_id", nullable = false)
     private Question question;
+
     @Column(nullable = false)
     private boolean answer;
+
     @Column(nullable = false, name = "answer_order")
     private int answerOrder;
+    
     @Column(nullable = false, name = "answer_time")
     private LocalDateTime answerTime;
 }

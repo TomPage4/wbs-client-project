@@ -20,7 +20,7 @@ public class Hospital {
     @Column(nullable = false)
     private String name;
     @Column(nullable = false)
-    private int address;
+    private String address;
     @Column(nullable = false, name = "created_at")
     private LocalDateTime createdAt;
     @Column(nullable = false, name = "updated_at")
