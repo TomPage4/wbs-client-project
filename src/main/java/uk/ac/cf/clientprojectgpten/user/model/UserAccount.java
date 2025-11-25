@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "user_account")
@@ -34,7 +34,7 @@ public class UserAccount {
     @Column(nullable = false)
     private UserRole userRole;
     @Column(nullable = false, name = "created_at")
-    private Instant createdAt = Instant.now();
+    private LocalDateTime createdAt;
     @Column(nullable = false, name = "updated_at")
-    private Instant updatedAt = Instant.now();
+    private LocalDateTime updatedAt;
 }
