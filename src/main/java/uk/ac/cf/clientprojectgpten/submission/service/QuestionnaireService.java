@@ -117,4 +117,11 @@ public class QuestionnaireService {
 
         return nextQuestion;
     }
+    // remove the last answer from the submission and database
+    @Transactional
+    public void deleteAnswer(SubmissionAnswer answer) {
+
+        answerRepository.delete(answer);
+    }
+
 }
