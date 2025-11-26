@@ -83,7 +83,7 @@ public class QuestionnaireController {
         // if no next question, questionnaire is finished
         if (nextQuestion == null) {
             model.addAttribute("submissionId", submission.getId());
-            return "questionnaire/completed";
+            return "redirect:/submissions/{submissionId}/complete";
         }
 
         // render the next question
