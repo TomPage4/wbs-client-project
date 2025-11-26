@@ -1,5 +1,6 @@
 package uk.ac.cf.clientprojectgpten.specialcase.model;
 
+import uk.ac.cf.clientprojectgpten.outcome.model.Complexity;
 import uk.ac.cf.clientprojectgpten.outcome.model.Outcome;
 
 import jakarta.persistence.*;
@@ -31,6 +32,10 @@ public class SpecialCase {
 
     @Column(nullable = false, name = "updated_title", length = 400)
     private String updatedTitle;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "complexity_override")
+    private Complexity complexityOverride;
 
     @Column(nullable = false, name = "created_at")
     private LocalDateTime createdAt;

@@ -49,7 +49,7 @@ public class RecommendationService {
                 Long questionId = condition.getQuestion().getId();
                 Boolean userAnswer = answerMap.get(questionId);
 
-                if (userAnswer != condition.isExpectedAnswer()) {
+                if (userAnswer == null || userAnswer != condition.isExpectedAnswer()) {
                     allConditionsMatch = false;
                     break;
                 }
@@ -57,17 +57,30 @@ public class RecommendationService {
 
             if (allConditionsMatch) {
 
-                String title = specialCase.getUpdatedTitle();
-                boolean complex = specialCase.getOutcome().getComplexity() == Complexity.COMPLEX;
+                if (allConditionsMatch) {
 
-                return new RecommendationResultDTO(
-                        submissionId,
-                        specialCase.getOutcome().getId(),
-                        complex,
-                        title,
-                        specialCase.getUpdatedExplanation(),
-                        specialCase.getId()
-                );
+                    String title = specialCase.getUpdatedTitle();
+
+                    Complexity base = specialCase.getOutcome().getComplexity();
+
+                    Complexity effective;
+                    if (specialCase.getComplexityOverride() != null) {
+                        effective = specialCase.getComplexityOverride();
+                    } else {
+                        effective = base;
+                    }
+
+                    boolean complex = (effective == Complexity.COMPLEX);
+
+                    return new RecommendationResultDTO(
+                            submissionId,
+                            specialCase.getOutcome().getId(),
+                            complex,
+                            title,
+                            specialCase.getUpdatedExplanation(),
+                            specialCase.getId()
+                    );
+                }
             }
         }
         Outcome outcome = OutcomeRepository.findById(outcomeId)
