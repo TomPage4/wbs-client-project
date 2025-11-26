@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Questions</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="WBS Website">
+    <link rel="stylesheet" th:href="@{/css/questionedit.css}">
+</head>
+
+<body>
+<nav>
+    nav bar
+</nav>
+
+<div class="center-box">
+    <h1 class="edit-question">Edit Question Set</h1>
+    <p class="info">Select the question you wish to edit.</p>
+    <div class="questions-box">
+        <div th:each="q : ${questions}">
+            <button class="question"
+                    th:text="${q.text}"
+                    th:attr="data-id=${q.id}">
+            </button>
+        </div>
+    </div>
+</div>
+
+<button class="add-question">Add Question</button>
+
+<div id="edit-modal" class="modal">
+    <div class="modal-content">
+        <h2>Edit Question</h2>
+        <input type="text" id="question-input" />
+        <div class="modal-buttons">
+            <button id="save-btn">Save</button>
+            <button id="delete-btn">Delete</button>
+            <button id="close-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="add-modal" class="modal">
+    <div class="modal-content">
+        <h2>Add Question</h2>
+        <input type="text" id="new-question-input" placeholder="Enter your question" />
+        <div class="modal-buttons">
+            <button id="add-btn">Add</button>
+            <button id="close-add-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/editquestionscript.js}"></script>
+
+</body>
+</html>
