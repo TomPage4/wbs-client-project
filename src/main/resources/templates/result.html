@@ -5,16 +5,73 @@
       layout:decorate="~{base}">
 <head>
     <meta charset="UTF-8">
-    <title layout:fragment="title">Result</title>
+    <title layout:fragment="title">Questionnaire Results</title>
 </head>
 <body>
-    <h1 th:text="${recommendation.title}"></h1>
-    <p th:text="${recommendation.explanation}"></p>
+<div layout:fragment="content" class="result-page">
+    <div class="result-container">
 
-    <div th:if="${recommendation.specialCaseId != null}">
-        <p><strong>Special case applied:</strong>
-            <span th:text="${recommendation.specialCaseId}"></span>
-        </p>
+        <h1 class="results-heading">Questionnaire Results</h1>
+
+        <section class="result-section">
+            <p class="section-heading label-accent">Category:</p>
+            <p class="section-body">
+                <span th:text="${categoryName}">Unknown category</span>
+            </p>
+        </section>
+
+        <section class="result-section">
+            <p class="section-heading label-accent">Final Recommendation:</p>
+            <div class="section-body final-rec">
+                <span th:class="'rec-icon ' + (${recommendation.complex} ? 'icon-warning' : 'icon-tick')"></span>
+                <span th:text="${recommendation.complex} ?
+                                'Referral to WBS recommended' :
+                                'No referral to WBS required'">
+                    Referral to WBS recommended
+                </span>
+            </div>
+        </section>
+
+        <section class="result-section">
+            <p class="section-heading label-accent">Explanation:</p>
+            <p class="section-body" th:text="${recommendation.explanation}">
+                Explanation goes here.
+            </p>
+        </section>
+
+        <section class="result-section">
+            <p class="section-heading label-accent">Summary:</p>
+            <p class="section-body"
+               th:if="${recommendation.complex}"
+               th:text="'The responses provided indicate that this case requires specialist review by the Welsh Blood Service. Please submit the sample following your local referral procedures.'">
+                The responses provided indicate that this case requires specialist review by the Welsh Blood Service. Please submit the sample following your local referral procedures.
+            </p>
+            <p class="section-body"
+               th:if="${!recommendation.complex}"
+               th:text="'Based on the information provided, the findings are explainable by local transfusion history and do not currently require specialist investigation from the Welsh Blood Service.'">
+                Based on the information provided, the findings are explainable by local transfusion history and do not currently require specialist investigation from the Welsh Blood Service.
+            </p>
+        </section>
+
+        <section class="result-section">
+            <p class="section-heading label-accent">Your Answers:</p>
+            <ul class="section-body answers-list">
+                <li th:each="answer, stat : ${answers}">
+                    <span th:text="'Q' + ${stat.index + 1} + ': '"></span>
+                    <span th:text="${answer.question.text}">Question text</span>
+                    <span> > </span>
+                    <span class="answer-bold" th:text="${answer.answer} ? 'Yes' : 'No'">Yes</span>
+                </li>
+            </ul>
+        </section>
+
+        <div class="button-row">
+            <a class="result-btn home-btn" th:href="@{'/'}">Home</a>
+
+            <a class="result-btn download-btn" th:href="@{'/submissions/' + ${submission.id} + '/download'}">Download</a>
+        </div>
+
     </div>
+</div>
 </body>
 </html>

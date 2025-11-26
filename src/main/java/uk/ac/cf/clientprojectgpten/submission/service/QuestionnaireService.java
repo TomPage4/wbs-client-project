@@ -42,6 +42,10 @@ public class QuestionnaireService {
         submission.setUser(user);
         submission.setHospital(hospital);
         submission.setSubmissionStatus(SubmissionStatus.IN_PROGRESS);
+
+        // This fixes the "Column 'created_at' cannot be null" error
+        submission.setCreatedAt(LocalDateTime.now());
+
         submission.setStartedAt(LocalDateTime.now());
         submission.setUpdatedAt(LocalDateTime.now());
 

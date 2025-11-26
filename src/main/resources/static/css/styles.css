@@ -1,0 +1,172 @@
+:root {
+    --bg: #ffffff;
+    --text: #1A171B;
+    --accent: #B80010;
+    --font: 'Inter', sans-serif;
+
+    --tick-green: #2ecc71;
+    --warning-red: #e74c3c;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+h1 {
+    font-weight: 700;
+    margin-top: 0;
+}
+
+.main-header {
+    background: var(--bg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.header-logo {
+    height: 5rem;
+    width: auto;
+    cursor: pointer;
+}
+
+.main-footer {
+    background: var(--accent);
+    padding: 1rem 1rem;
+}
+
+.footer-text {
+    color: #ffffff;
+    text-align: center;
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.results-heading {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.result-section {
+    margin-bottom: 1.5rem;
+}
+
+.section-heading {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+}
+
+.section-body {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.label-accent {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.answers-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.answers-list li {
+    margin-bottom: 0.5rem;
+}
+
+.answer-bold {
+    font-weight: 700;
+}
+
+.final-rec {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rec-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.icon-warning {
+    background: var(--warning-red);
+}
+
+.icon-warning::before {
+    content: "!";
+}
+
+.icon-tick {
+    background: var(--tick-green);
+}
+
+.icon-tick::before {
+    content: "✓";
+}
+
+.button-row {
+    display: flex;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.result-btn {
+    background-color: #1A171B;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.result-btn:hover {
+    background-color: #413F42;
+}
+
+.download-btn {
+    margin-left: auto;
+}
