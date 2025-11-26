@@ -11,12 +11,6 @@ public interface SubmissionAnswerRepository extends JpaRepository<SubmissionAnsw
 
     List<SubmissionAnswer> findByQuestionnaireSubmissionIdOrderByAnswerOrderAsc(Long submissionId);
 
-    @Query("""
-        SELECT sa FROM SubmissionAnswer sa
-        WHERE sa.questionnaireSubmission.id = :submissionId
-        ORDER BY sa.answerOrder DESC
-    """)
-    Optional<SubmissionAnswer> findLastAnswer(Long submissionId);
 }
 
 
