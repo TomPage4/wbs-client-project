@@ -5,6 +5,11 @@
   <title>Questionnaire</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/questionnaire.css">
+  <script th:inline="javascript">
+    const submissionId = /*[[${submission.id}]]*/ 0;
+  </script>
+  <script src="/js/script.js"></script>
+
 </head>
 <body>
 
@@ -121,7 +126,7 @@
         <!-- nav buttons (previous is UI only for now) -->
         <div class="question-footer">
           <div class="nav-left">
-            <button type="button" class="nav-link">&lt; Previous</button>
+            <button type="button" id="btn-previous" class="nav-link">&lt; Previous</button>
           </div>
           <div class="nav-right">
             <button type="submit" class="btn-primary nav-next">
