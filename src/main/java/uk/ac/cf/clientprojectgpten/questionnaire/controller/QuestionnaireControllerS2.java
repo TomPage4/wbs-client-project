@@ -7,14 +7,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.question.repository.QuestionRepository;
 
-import java.util.Optional;
-
 @Controller
-public class QuestionnaireController {
+public class QuestionnaireControllerS2 {
 
     private final QuestionRepository questionRepository;
 
-    public QuestionnaireController(QuestionRepository questionRepository) {
+    public QuestionnaireControllerS2(QuestionRepository questionRepository) {
         this.questionRepository = questionRepository;
     }
 
