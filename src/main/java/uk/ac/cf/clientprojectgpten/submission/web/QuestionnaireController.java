@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
+import uk.ac.cf.clientprojectgpten.submission.model.SubmissionAnswer;
 import uk.ac.cf.clientprojectgpten.submission.service.QuestionnaireService;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
 
@@ -92,4 +93,38 @@ public class QuestionnaireController {
         model.addAttribute("form", new AnswerForm());
         return "questionnaire/question";
     }
+
+    @GetMapping("/{submissionId}/question/{questionId}/back")
+    public String backQuestion(@PathVariable Long submissionId,
+                               @PathVariable Long questionId,
+                               Model model) {
+
+        QuestionnaireSubmission submission = questionnaireService.getSubmission(submissionId);
+
+        int lastIndex = submission.getAnswers().size() - 1;
+
+        Question previousQuestion;
+        AnswerForm form = new AnswerForm();
+
+        if (lastIndex >= 0) {
+            // remove the last answer and prefill the form with it
+            SubmissionAnswer lastAnswer = submission.getAnswers().get(lastIndex);
+            previousQuestion = lastAnswer.getQuestion();
+            form.setAnswer(lastAnswer.isAnswer());
+
+            submission.getAnswers().remove(lastAnswer);
+            questionnaireService.deleteAnswer(lastAnswer);
+        } else {
+            // no previous answer; stay on current question
+            previousQuestion = questionnaireService.getQuestion(questionId);
+        }
+
+        model.addAttribute("submission", submission);
+        model.addAttribute("question", previousQuestion);
+        model.addAttribute("form", form);
+
+        return "questionnaire/question";
+    }
+
+
 }
