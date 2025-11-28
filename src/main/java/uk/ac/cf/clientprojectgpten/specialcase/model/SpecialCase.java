@@ -30,9 +30,6 @@ public class SpecialCase {
     @Column(nullable = false, name = "updated_explanation", length = 4000)
     private String updatedExplanation;
 
-//    @Column(nullable = false, name = "updated_title", length = 400)
-//    private String updatedTitle;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "complexity_override")
     private Complexity complexityOverride;

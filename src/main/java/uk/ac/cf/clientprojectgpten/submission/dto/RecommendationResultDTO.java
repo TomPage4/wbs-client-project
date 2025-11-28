@@ -14,7 +14,6 @@ public class RecommendationResultDTO {
     private Long submissionId;
     private Long outcomeId;
     private boolean complex;
-//    private String title;
     private String explanation;
     private Long specialCaseId;
 }

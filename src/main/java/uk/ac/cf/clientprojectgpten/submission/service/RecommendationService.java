@@ -57,8 +57,6 @@ public class RecommendationService {
 
             if (allConditionsMatch) {
 
-//                String title = specialCase.getUpdatedTitle();
-
                 Complexity base = specialCase.getOutcome().getComplexity();
 
                 Complexity effective;
@@ -74,7 +72,6 @@ public class RecommendationService {
                         submissionId,
                         specialCase.getOutcome().getId(),
                         complex,
-//                        title,
                         specialCase.getUpdatedExplanation(),
                         specialCase.getId()
                 );
@@ -90,7 +87,6 @@ public class RecommendationService {
                 submissionId,
                 outcome.getId(),
                 complex,
-//                outcome.getTitle(),
                 outcome.getDefaultExplanation(),
                 null
         );
