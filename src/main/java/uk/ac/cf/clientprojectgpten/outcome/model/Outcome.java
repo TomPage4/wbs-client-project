@@ -24,8 +24,8 @@ public class Outcome {
     @JoinColumn(name = "category_id")
     private Category category;
 
-    @Column(nullable = false)
-    private String title;
+//    @Column(nullable = false)
+//    private String title;
 
     @Column(nullable = false, name = "default_explanation")
     private String defaultExplanation;
