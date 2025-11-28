@@ -1,4 +1,4 @@
-package uk.ac.cf.clientprojectgpten.submission.web;
+package uk.ac.cf.clientprojectgpten.submission.controller;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +15,8 @@ import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
 
 import java.util.ArrayList;
 
-import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -103,8 +104,8 @@ class QuestionnaireControllerWebMvcTest {
 
         mockMvc.perform(post("/questionnaire/42/question/100")
                         .param("answer", "true"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("questionnaire/completed"))
-                .andExpect(model().attributeExists("submissionId"));
+                .andExpect(status().isFound())
+                .andExpect(view().name("redirect:/submissions/{submissionId}/complete"))
+                .andExpect(redirectedUrl("/submissions/42/complete"));
     }
 }

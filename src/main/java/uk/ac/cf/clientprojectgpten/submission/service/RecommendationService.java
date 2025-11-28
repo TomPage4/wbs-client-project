@@ -57,32 +57,30 @@ public class RecommendationService {
 
             if (allConditionsMatch) {
 
-                if (allConditionsMatch) {
+                String title = specialCase.getUpdatedTitle();
 
-                    String title = specialCase.getUpdatedTitle();
+                Complexity base = specialCase.getOutcome().getComplexity();
 
-                    Complexity base = specialCase.getOutcome().getComplexity();
-
-                    Complexity effective;
-                    if (specialCase.getComplexityOverride() != null) {
-                        effective = specialCase.getComplexityOverride();
-                    } else {
-                        effective = base;
-                    }
-
-                    boolean complex = (effective == Complexity.COMPLEX);
-
-                    return new RecommendationResultDTO(
-                            submissionId,
-                            specialCase.getOutcome().getId(),
-                            complex,
-                            title,
-                            specialCase.getUpdatedExplanation(),
-                            specialCase.getId()
-                    );
+                Complexity effective;
+                if (specialCase.getComplexityOverride() != null) {
+                    effective = specialCase.getComplexityOverride();
+                } else {
+                    effective = base;
                 }
+
+                boolean complex = (effective == Complexity.COMPLEX);
+
+                return new RecommendationResultDTO(
+                        submissionId,
+                        specialCase.getOutcome().getId(),
+                        complex,
+                        title,
+                        specialCase.getUpdatedExplanation(),
+                        specialCase.getId()
+                );
             }
         }
+
         Outcome outcome = OutcomeRepository.findById(outcomeId)
                 .orElseThrow(() -> new IllegalArgumentException("Outcome not found: " + outcomeId));
 
