@@ -13,6 +13,6 @@ public class WBSSpecialCaseDTO {
 
     private Long outcomeId;
     private String category;
-    private boolean specialCaseActive;
+    private Boolean specialCaseActive;
     private String lastUpdated;
 }
