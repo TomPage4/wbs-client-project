@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">WBS Special Cases</title>
+</head>
+<body>
+<div layout:fragment="content" class="wbs-special-cases">
+    <section class="wbs-special-cases-section">
+        <h1>Manage Special Cases</h1>
+        <p>Outcomes that qualify for a special case will be shown here.</p>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Outcome ID</th>
+                <th>Category</th>
+                <th>Special Case Active</th>
+                <th>Last Updated</th>
+                <th></th> <!-- View button -->
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(specialCases)}">
+                <td colspan="5">No outcomes currently qualify for special-case review.</td>
+            </tr>
+            <tr th:each="row : ${specialCases}">
+                <td th:text="${row.outcomeId}">1</td>
+                <td th:text="${row.category}">ABO Grouping</td>
+                <td th:text="${row.specialCaseActive}">false</td>
+                <td th:text="${row.lastUpdated != null ? row.lastUpdated : '-'}">-</td>
+                <td>
+                    <a th:href="@{'/wbs/special-cases/' + ${row.outcomeId}}">
+                        View
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>
