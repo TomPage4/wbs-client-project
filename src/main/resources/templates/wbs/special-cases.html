@@ -13,6 +13,55 @@
         <h1>Manage Special Cases</h1>
         <p>Outcomes that qualify for a special case will be shown here.</p>
 
+        <form method="get" th:action="@{/wbs/special-cases}">
+
+            <div>
+                <label>
+                    <span>Sort by</span>
+                    <select name="sort">
+                        <option value="id" th:selected="${sort == null or sort == 'id'}">OutcomeID</option>
+                        <option value="category" th:selected="${sort == 'category'}">Category</option>
+                        <option value="lastUpdated" th:selected="${sort == 'lastUpdated'}">Last Updated</option>
+                    </select>
+                </label>
+
+                <label>
+                    <span>Direction</span>
+                    <select name="direction">
+                        <option value="desc" th:selected="${direction == null or direction == 'desc'}">Desc</option>
+                        <option value="asc" th:selected="${direction == 'asc'}">Asc</option>
+                    </select>
+                </label>
+
+                <div data-filter="categories">
+                    <span>Categories</span>
+                    <div>
+                        <select name="categories" id="categorySelect" multiple>
+                            <option th:each="chooseCategory : ${availableCategories}"
+                                    th:value="${chooseCategory}"
+                                    th:text="${chooseCategory}"
+                                    th:selected="${selectedCategories != null} ? ${selectedCategories.contains(chooseCategory)} : false">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div data-filter="specialCaseActive">
+                    <span>Special Case Active</span>
+                    <div>
+                        <select name="specialCaseActive"  multiple size="2">
+                            <option value="true" th:selected="${specialCaseActive != null and specialCaseActive.contains('true')}">True</option>
+                            <option value="false" th:selected="${specialCaseActive != null and specialCaseActive.contains('false')}">False</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">Apply</button>
+            <a href="/wbs/special-cases">Clear</a>
+
+        </form>
+
         <table class="table">
             <thead>
             <tr>
@@ -20,7 +69,7 @@
                 <th>Category</th>
                 <th>Special Case Active</th>
                 <th>Last Updated</th>
-                <th></th> <!-- View button -->
+                <th></th>
             </tr>
             </thead>
             <tbody>
@@ -28,10 +77,10 @@
                 <td colspan="5">No outcomes currently qualify for special-case review.</td>
             </tr>
             <tr th:each="row : ${specialCases}">
-                <td th:text="${row.outcomeId}">1</td>
-                <td th:text="${row.category}">ABO Grouping</td>
-                <td th:text="${row.specialCaseActive}">false</td>
-                <td th:text="${row.lastUpdated != null ? row.lastUpdated : '-'}">-</td>
+                <td th:text="${row.outcomeId}"></td>
+                <td th:text="${row.category}"></td>
+                <td th:text="${row.specialCaseActive}"></td>
+                <td th:text="${row.lastUpdated != null ? row.lastUpdated : '-'}"></td>
                 <td>
                     <a th:href="@{'/wbs/special-cases/' + ${row.outcomeId}}">
                         View

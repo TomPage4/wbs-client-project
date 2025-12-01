@@ -59,7 +59,12 @@ public class WBSFindSpecialCaseServiceTest {
                 .thenReturn(Collections.singletonList(start));
 
         // When
-        List<WBSSpecialCaseDTO> result = service.findOutcomesWithMultiplePaths();
+        List<WBSSpecialCaseDTO> result = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                null,
+                null
+        );
 
         // Then
         assertThat(result).isEmpty();
@@ -102,7 +107,12 @@ public class WBSFindSpecialCaseServiceTest {
                 .thenReturn(false);
 
         // When
-        List<WBSSpecialCaseDTO> result = service.findOutcomesWithMultiplePaths();
+        List<WBSSpecialCaseDTO> result = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                null,
+                null
+        );
 
         // Then
         assertThat(result).hasSize(1);
@@ -155,7 +165,12 @@ public class WBSFindSpecialCaseServiceTest {
                 .thenReturn(specialCase);
 
         // When
-        List<WBSSpecialCaseDTO> result = service.findOutcomesWithMultiplePaths();
+        List<WBSSpecialCaseDTO> result = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                null,
+                null
+        );
 
         // Then
         assertThat(result).hasSize(1);
@@ -165,5 +180,178 @@ public class WBSFindSpecialCaseServiceTest {
         assertThat(dto.getCategory()).isEqualTo("Rh Grouping");
         assertThat(dto.getSpecialCaseActive()).isTrue();
         assertThat(dto.getLastUpdated()).isEqualTo(updatedTime.toString());
+    }
+
+    @Test
+    void givenOutcomeWithSpecialCase_whenFilteringByActiveTrue_thenOutcomeIsReturned() {
+        // Given
+        Category category = new Category();
+        category.setId(3L);
+        category.setName("ABO Grouping");
+
+        Outcome outcome = new Outcome();
+        outcome.setId(40L);
+        outcome.setCategory(category);
+
+        Question question1 = new Question();
+        question1.setId(1L);
+        question1.setStart(true);
+        question1.setYesOutcome(outcome);
+
+        Question question2 = new Question();
+        question2.setId(2L);
+        question2.setStart(true);
+        question2.setNoOutcome(outcome);
+
+        when(questionRepository.findByIsStartTrue())
+                .thenReturn(Arrays.asList(question1, question2));
+
+        when(outcomeRepository.findById(40L))
+                .thenReturn(Optional.of(outcome));
+
+        when(specialCaseRepository.existsByOutcomeId(40L))
+                .thenReturn(true);
+
+        SpecialCase specialCase = new SpecialCase();
+        specialCase.setId(200L);
+        specialCase.setOutcome(outcome);
+        specialCase.setUpdatedAt(LocalDateTime.now());
+
+        when(specialCaseRepository.findFirstByOutcomeIdOrderByUpdatedAtDesc(40L))
+                .thenReturn(specialCase);
+
+        // When
+        List<WBSSpecialCaseDTO> activeOnly = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                null,
+                Collections.singletonList("true")
+        );
+
+        // Then
+        assertThat(activeOnly).hasSize(1);
+        assertThat(activeOnly.get(0).getOutcomeId()).isEqualTo(40L);
+        assertThat(activeOnly.get(0).getSpecialCaseActive()).isTrue();
+
+        // When
+        List<WBSSpecialCaseDTO> inactiveOnly = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                null,
+                Collections.singletonList("false")
+        );
+
+        // Then
+        assertThat(inactiveOnly).isEmpty();
+    }
+
+    @Test
+    void givenOutcomeWithoutSpecialCase_whenFilteringByActiveFalse_thenOutcomeIsReturned() {
+        // Given
+        Category category = new Category();
+        category.setId(4L);
+        category.setName("ABO Grouping");
+
+        Outcome outcome = new Outcome();
+        outcome.setId(50L);
+        outcome.setCategory(category);
+
+        Question question1 = new Question();
+        question1.setId(1L);
+        question1.setStart(true);
+        question1.setYesOutcome(outcome);
+
+        Question question2 = new Question();
+        question1.setId(2L);
+        question1.setStart(true);
+        question1.setNoOutcome(outcome);
+
+        when(questionRepository.findByIsStartTrue())
+                .thenReturn(Arrays.asList(question1, question1));
+
+        when(outcomeRepository.findById(50L))
+                .thenReturn(Optional.of(outcome));
+
+        when(specialCaseRepository.existsByOutcomeId(50L))
+                .thenReturn(false);
+
+        // When
+        List<WBSSpecialCaseDTO> inactiveOnly = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                null,
+                Collections.singletonList("false")
+        );
+
+        // Then
+        assertThat(inactiveOnly).hasSize(1);
+        assertThat(inactiveOnly.get(0).getOutcomeId()).isEqualTo(50L);
+        assertThat(inactiveOnly.get(0).getSpecialCaseActive()).isFalse();
+
+        // When
+        List<WBSSpecialCaseDTO> activeOnly = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                null,
+                Collections.singletonList("true")
+        );
+
+        // Then
+        assertThat(activeOnly).isEmpty();
+    }
+
+    @Test
+    void givenOutcomeWithCategory_whenFilteringByCategory_thenOutcomeIsReturnedOrFilteredOut() {
+        // Given
+        Category category = new Category();
+        category.setId(5L);
+        category.setName("ABO Grouping");
+
+        Outcome outcome = new Outcome();
+        outcome.setId(60L);
+        outcome.setCategory(category);
+
+        Question question1 = new Question();
+        question1.setId(1L);
+        question1.setStart(true);
+        question1.setYesOutcome(outcome);
+
+        Question question2 = new Question();
+        question2.setId(2L);
+        question2.setStart(true);
+        question2.setNoOutcome(outcome);
+
+        when(questionRepository.findByIsStartTrue())
+                .thenReturn(Arrays.asList(question1, question2));
+
+        when(outcomeRepository.findById(60L))
+                .thenReturn(Optional.of(outcome));
+
+        when(specialCaseRepository.existsByOutcomeId(60L))
+                .thenReturn(false);
+
+        // When
+        List<WBSSpecialCaseDTO> matchingCategory = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                Collections.singletonList("ABO Grouping"),
+                null
+        );
+
+        // Then
+        assertThat(matchingCategory).hasSize(1);
+        assertThat(matchingCategory.get(0).getOutcomeId()).isEqualTo(60L);
+        assertThat(matchingCategory.get(0).getCategory()).isEqualTo("ABO Grouping");
+
+        // When
+        List<WBSSpecialCaseDTO> nonMatchingCategory = service.findOutcomesWithMultiplePaths(
+                "id",
+                "asc",
+                Collections.singletonList("Rh Grouping"),
+                null
+        );
+
+        // Then
+        assertThat(nonMatchingCategory).isEmpty();
     }
 }

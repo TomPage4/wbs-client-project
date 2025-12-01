@@ -10,4 +10,6 @@ import java.util.List;
 public interface QuestionRepository extends JpaRepository<Question, Long> {
 
     List<Question> findByIsStartTrue();
+
+    Question findFirstByCategoryIdAndIsStartTrue(Long categoryId);
 }
