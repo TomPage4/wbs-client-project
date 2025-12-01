@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Special Case Detail</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <section class="special-case-detail">
+        <h1>View Routes To Outcome</h1>
+
+        <div class="meta">
+            <p>
+                Category:
+                <span th:text="${detail.categoryName}"></span>
+            </p>
+            <p>
+                Outcome ID:
+                <span th:text="${detail.outcomeId}"></span>
+            </p>
+        </div>
+
+        <p>Question Routes:</p>
+
+        <div th:each="route : ${detail.paths}" class="question-route">
+            <div class="question-route-lines">
+                <pre th:each="quesiton : ${route.questions}" th:text="${quesiton}"></pre>
+            </div>
+
+            <div class="question-path-actions">
+                <a th:href="@{'/wbs/special-cases/' + ${detail.outcomeId} + '/edit'}" th:if="${route.action == 'EDIT'}">
+                    Edit
+                </a>
+
+                <a href="/wbs/special-cases/new" th:if="${route.action == 'CREATE'}">
+                    Create Special Case
+                </a>
+
+            </div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

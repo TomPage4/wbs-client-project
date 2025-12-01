@@ -53,6 +53,16 @@ h1 {
     padding: 0 1rem;
 }
 
+.header-right {
+    gap: 1rem;
+    display: flex;
+}
+
+.header-right a {
+    color: var(--text);
+    text-decoration: underline var(--text);
+}
+
 .header-logo {
     height: 5rem;
     width: auto;

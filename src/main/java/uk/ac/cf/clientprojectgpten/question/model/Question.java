@@ -25,9 +25,10 @@ public class Question {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 500)
     private String text;
 
+    @Column(length = 500)
     private String info;
 
     @ManyToOne(fetch = FetchType.LAZY)

@@ -19,22 +19,30 @@ public class UserAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "hospital_id")
     private Hospital hospital;
-    @Column(nullable = false, name = "first_name")
+
+    @Column(nullable = false, name = "first_name", length = 50)
     private String firstName;
-    @Column(nullable = false, name = "last_name")
+
+    @Column(nullable = false, name = "last_name", length = 50)
     private String lastName;
+
     @Column(nullable = false, unique = true)
     private String email;
-    @Column(nullable = false)
+
+    @Column(nullable = false, length = 60)
     private String password;
+
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 20)
     private UserRole userRole;
+
     @Column(nullable = false, name = "created_at")
     private LocalDateTime createdAt;
+
     @Column(nullable = false, name = "updated_at")
     private LocalDateTime updatedAt;
 }

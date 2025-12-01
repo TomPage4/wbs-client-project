@@ -27,11 +27,11 @@ public class SpecialCase {
     @JoinColumn(name = "outcome_id", nullable = false)
     private Outcome outcome;
 
-    @Column(nullable = false, name = "updated_explanation", length = 4000)
+    @Column(nullable = false, name = "updated_explanation", length = 1000)
     private String updatedExplanation;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "complexity_override")
+    @Column(name = "complexity_override", length = 20)
     private Complexity complexityOverride;
 
     @Column(nullable = false, name = "created_at")
