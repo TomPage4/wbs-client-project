@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div layout:fragment="content" class="question-page">
+
+    <section class="question-card">
+
+        <header class="question-card-header">
+            <h1 class="question-text" style="margin-bottom: 8px; color: #d0021b;">
+                <strong>
+                LIVE MODE
+                </strong>
+            </h1>
+            <h2 class="question-text" style="margin-bottom: 8px;">
+                Welcome back, <span th:text="${user.firstName}">User</span>
+            </h2>
+            <p class="questionnaire-id muted">
+                <span th:text="${user.hospital.name}">Hospital</span>
+            </p>
+
+            <p>
+                This tool guides hospital transfusion staff through a structured
+                decision pathway to help determine whether a patient case requires
+                referral to the Welsh Blood Service RCI laboratory.
+                Select a category below to begin.
+            </p>
+
+            <div class="notification">
+                <p><strong>IMPORTANT</strong></p>
+                <p>
+                    Before starting any assessment, please review the patient's record for the following:
+                </p>
+                <ul>
+                    <li>Transfusion history</li>
+                    <li>Bone Marrow / Stem Cell Transplant history</li>
+                    <li>Monoclonal Antibody therapies</li>
+                    <li>Pregnancy history</li>
+                </ul>
+            </div>
+
+        </header>
+
+        <section class="question-body">
+
+            <div th:if="${inProgressSubmission != null}" class="resume-panel">
+                <div>
+                    <div style="font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span>⚠️</span> Questionnaire in Progress
+                    </div>
+                    <div style="font-size: 14px; margin-top: 4px;">
+                        Category: <strong th:text="${inProgressSubmission.category.name}">ABO</strong>
+                        <span class="muted" style="margin-left: 8px;">
+                            Started: <span th:text="${#temporals.format(inProgressSubmission.startedAt, 'dd/MM/yyyy HH:mm')}">Date</span>
+                        </span>
+                    </div>
+                </div>
+                <a href="#"
+                   onclick="alert('working on'); return false;"
+                   class="resume-btn">
+                    Continue &gt;
+                </a>
+            </div>
+
+            <div style="margin-top: 24px;">
+                <h2 class="question-text" style="font-size: 18px; border-bottom: none;">
+                    Which category would you like to access?
+                </h2>
+
+                <div class="category-grid">
+                    <div th:each="category : ${categories}">
+                        <a th:href="@{'/questionnaire/start/' + ${category.id}}" class="category-btn">
+                            <span style="font-weight: 600;" th:text="${category.name}">Category Name</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="question-footer" style="margin-top: 32px;">
+            <div class="nav-left">
+                <a href="#" class="nav-link" style="color: #b80010;">My Past Submissions</a>
+            </div>
+            <div class="nav-right">
+                <a href="#" class="nav-link">Help & Resources</a>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+</body>
+</html>

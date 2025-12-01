@@ -11,6 +11,7 @@ import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
 import uk.ac.cf.clientprojectgpten.submission.model.SubmissionAnswer;
 import uk.ac.cf.clientprojectgpten.submission.service.QuestionnaireService;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
+import java.util.List;
 
 import jakarta.validation.Valid;
 
@@ -20,6 +21,7 @@ import jakarta.validation.Valid;
 public class QuestionnaireController {
 
     private final QuestionnaireService questionnaireService;
+
 
     // temp user until auth is added
     private UserAccount resolveCurrentUser() {
@@ -34,6 +36,7 @@ public class QuestionnaireController {
         hospital.setId(1L);
         return hospital;
     }
+
 
     // starting a new questionnaire and loading the first question
     @GetMapping("/start/{categoryId}")
