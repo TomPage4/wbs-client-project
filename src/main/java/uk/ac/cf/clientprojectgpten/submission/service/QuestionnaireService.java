@@ -124,4 +124,27 @@ public class QuestionnaireService {
         answerRepository.delete(answer);
     }
 
+    @Transactional
+    public Question restartSubmission(QuestionnaireSubmission submission) {
+
+        // delete all answers from DB
+        answerRepository.deleteAll(submission.getAnswers());
+
+        // clear answers
+        submission.getAnswers().clear();
+
+        // reset submission fields
+        submission.setSubmissionStatus(SubmissionStatus.IN_PROGRESS);
+        submission.setUpdatedAt(LocalDateTime.now());
+        submission.setCompletedAt(null);
+        submission.setFinalOutcome(null);
+
+        // save
+        submissionRepository.save(submission);
+
+        // return start question
+        return getStartQuestion(submission.getCategory());
+    }
+
+
 }
