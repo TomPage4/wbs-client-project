@@ -26,9 +26,11 @@
 
         <p>Question Routes:</p>
 
-        <div th:each="route : ${detail.paths}" class="question-route">
-            <div class="question-route-lines">
-                <pre th:each="quesiton : ${route.questions}" th:text="${quesiton}"></pre>
+        <div th:each="route, iteration : ${detail.paths}" class="question-route">
+            <div>
+                <ul>
+                    <li th:each="question : ${route.questions}" th:text="${question}"> </li>
+                </ul>
             </div>
 
             <div class="question-path-actions">
@@ -36,7 +38,7 @@
                     Edit
                 </a>
 
-                <a href="/wbs/special-cases/new" th:if="${route.action == 'CREATE'}">
+                <a th:href="@{'/wbs/special-cases/' + ${detail.outcomeId} + '/new?routeIndex=' + ${iteration.index}}" th:if="${route.action == 'CREATE'}">
                     Create Special Case
                 </a>
 

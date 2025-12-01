@@ -59,6 +59,24 @@ public class WBSSpecialCaseDetailsService {
             WBSQuestionRouteViewDTO dto = new WBSQuestionRouteViewDTO();
             dto.setQuestions(buildDisplayQuestions(route));
 
+            List<Long> questionIds = new ArrayList<>();
+            List<Boolean> expectedAnswers = new ArrayList<>();
+
+            for (int i = 0; i < route.questions.size(); i++) {
+                Question question = route.questions.get(i);
+                Boolean answer = route.answers.get(i);
+
+                if (question != null) {
+                    questionIds.add(question.getId());
+                } else {
+                    questionIds.add(null);
+                }
+                expectedAnswers.add(answer);
+            }
+
+            dto.setQuestionIds(questionIds);
+            dto.setExpectedAnswers(expectedAnswers);
+
             String signature = buildPathSignature(route);
 
             SpecialCase specialCase = signatureToSpecialCase.get(signature);
@@ -76,6 +94,8 @@ public class WBSSpecialCaseDetailsService {
                     dto.setAction("NONE");
                 }
             }
+
+
 
             pathViews.add(dto);
         }

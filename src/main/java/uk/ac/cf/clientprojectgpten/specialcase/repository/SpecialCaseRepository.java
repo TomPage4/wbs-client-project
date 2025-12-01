@@ -13,4 +13,6 @@ public interface SpecialCaseRepository extends JpaRepository<SpecialCase, Long> 
     boolean existsByOutcomeId(Long outcomeId);
 
     SpecialCase findFirstByOutcomeIdOrderByUpdatedAtDesc(Long outcomeId);
+
+
 }

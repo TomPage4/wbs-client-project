@@ -17,4 +17,6 @@ public class WBSQuestionRouteViewDTO {
     private boolean hasSpecialCase;
     private Long specialCaseId;
     private String action;
+    private List<Long> questionIds;
+    private List<Boolean> expectedAnswers;
 }

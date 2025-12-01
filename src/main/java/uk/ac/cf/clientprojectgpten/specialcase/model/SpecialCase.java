@@ -35,10 +35,10 @@ public class SpecialCase {
     private Complexity complexityOverride;
 
     @Column(nullable = false, name = "created_at")
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt = LocalDateTime.now();
 
     @Column(nullable = false, name = "updated_at")
-    private LocalDateTime updatedAt;
+    private LocalDateTime updatedAt = LocalDateTime.now();
 
     @OneToMany(mappedBy = "specialCase", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SpecialCaseCondition> conditions = new ArrayList<>();
