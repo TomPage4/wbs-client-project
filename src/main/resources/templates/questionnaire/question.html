@@ -141,6 +141,15 @@
       </form>
     </section>
 
+    <div>
+      <form th:action="@{'/questionnaire/' + ${submission.id} + '/restart'}"
+            method="post"
+            style="display:inline;">
+        <button type="submit" class="btn-secondary">Restart</button>
+      </form>
+
+    </div>
+
   </section>
 </main>
 
