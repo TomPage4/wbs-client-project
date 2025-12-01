@@ -144,7 +144,8 @@
     <div>
       <form th:action="@{'/questionnaire/' + ${submission.id} + '/restart'}"
             method="post"
-            style="display:inline;">
+            class="restart-form">
+
         <button type="submit" class="btn-secondary">Restart</button>
       </form>
 
