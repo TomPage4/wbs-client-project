@@ -49,9 +49,9 @@ public class WBSSpecialCaseDetailsService {
 
         Map<String, SpecialCase> signatureToSpecialCase = buildSignatureToSpecialCaseMap(outcomeId);
 
-        List<WBSQuestionRouteViewDTO> pathViews = new ArrayList<>();
+        List<WBSQuestionRouteViewDTO> routeViews = new ArrayList<>();
 
-        int totalPaths = questionRoutes.size();
+        int totalRoutes = questionRoutes.size();
         List<SpecialCase> specialCasesForOutcome = specialCaseRepository.findByOutcomeId(outcomeId);
         int specialCaseCount = specialCasesForOutcome.size();
 
@@ -77,7 +77,7 @@ public class WBSSpecialCaseDetailsService {
             dto.setQuestionIds(questionIds);
             dto.setExpectedAnswers(expectedAnswers);
 
-            String signature = buildPathSignature(route);
+            String signature = buildRouteSignature(route);
 
             SpecialCase specialCase = signatureToSpecialCase.get(signature);
             if (specialCase != null) {
@@ -88,22 +88,20 @@ public class WBSSpecialCaseDetailsService {
                 dto.setHasSpecialCase(false);
                 dto.setSpecialCaseId(null);
 
-                if (specialCaseCount < totalPaths - 1) {
+                if (specialCaseCount < totalRoutes - 1) {
                     dto.setAction("CREATE");
                 } else {
                     dto.setAction("NONE");
                 }
             }
 
-
-
-            pathViews.add(dto);
+            routeViews.add(dto);
         }
 
         WBSSpecialCaseDetailDTO detail = new WBSSpecialCaseDetailDTO();
         detail.setOutcomeId(outcomeId);
         detail.setCategoryName(outcome.getCategory().getName());
-        detail.setPaths(pathViews);
+        detail.setRoutes(routeViews);
 
         return detail;
     }
@@ -206,7 +204,7 @@ public class WBSSpecialCaseDetailsService {
         return stringBuilder.toString();
     }
 
-    private String buildPathSignature(QuestionRoute route) {
+    private String buildRouteSignature(QuestionRoute route) {
         StringBuilder stringBuilder = new StringBuilder();
         for (int i = 0; i < route.questions.size(); i++) {
             Question question = route.questions.get(i);

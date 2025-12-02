@@ -42,11 +42,11 @@ public class WBSNewSpecialCaseService {
 
         WBSSpecialCaseDetailDTO detail = wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId);
 
-        if (routeIndex < 0 || routeIndex >= detail.getPaths().size()) {
+        if (routeIndex < 0 || routeIndex >= detail.getRoutes().size()) {
             throw new IllegalArgumentException("Invalid route index " + routeIndex);
         }
 
-        WBSQuestionRouteViewDTO selectedRoute = detail.getPaths().get(routeIndex);
+        WBSQuestionRouteViewDTO selectedRoute = detail.getRoutes().get(routeIndex);
 
         List<Long> questionIds = selectedRoute.getQuestionIds();
         List<Boolean> expectedAnswers = selectedRoute.getExpectedAnswers();
@@ -75,5 +75,34 @@ public class WBSNewSpecialCaseService {
         newSpecialCase.setConditions(conditions);
 
         return specialCaseRepository.save(newSpecialCase);
+    }
+
+    public SpecialCase findById(Long id) {
+        return specialCaseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
+    }
+
+    public SpecialCase updateSpecialCase(Long id, SpecialCase formSpecialCase) {
+        SpecialCase existing = specialCaseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
+
+        existing.setUpdatedExplanation(formSpecialCase.getUpdatedExplanation());
+        existing.setComplexityOverride(formSpecialCase.getComplexityOverride());
+        existing.setUpdatedAt(LocalDateTime.now());
+
+        return specialCaseRepository.save(existing);
+    }
+
+    public Long deleteAndReturnOutcomeId(Long id) {
+        SpecialCase existing = specialCaseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
+
+        Long outcomeId = existing.getOutcome().getId();
+
+        // Because of cascade = ALL + orphanRemoval = true on conditions,
+        // this will also delete all related SpecialCaseCondition rows.
+        specialCaseRepository.delete(existing);
+
+        return outcomeId;
     }
 }
