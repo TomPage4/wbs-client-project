@@ -22,6 +22,13 @@ public class QuestionnaireController {
 
     private final QuestionnaireService questionnaireService;
 
+    // discard questionnaire record at landing page
+    @PostMapping("/discard/{submissionId}")
+    public String discardSubmission(@PathVariable Long submissionId) {
+        questionnaireService.deleteSubmission(submissionId);
+        return "redirect:/";
+    }
+
     // temp user until auth is added
     private UserAccount resolveCurrentUser() {
         UserAccount user = new UserAccount();

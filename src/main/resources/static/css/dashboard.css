@@ -175,9 +175,12 @@ body {
 }
 
 .resume-panel {
-    border: 1px solid #ffeeba;
-    background-color: #fff3cd;
-    color: #856404;
+    background-color: #fff5f5;
+
+    border: 1px solid #fcbdbd;
+
+    color: #b80010;
+
     border-radius: 4px;
     padding: 16px;
     margin-bottom: 24px;
@@ -186,8 +189,9 @@ body {
     align-items: center;
 }
 
+
 .resume-btn {
-    background-color: #856404;
+    background-color: #b80010;
     color: #fff;
     border: none;
     padding: 8px 16px;
@@ -196,13 +200,33 @@ body {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .resume-btn:hover {
-    background-color: #533f03;
-    color: #fff;
+    background-color: #8a000c;
 }
 
+
+.discard-btn {
+    background-color: transparent;
+    color: #b80010;
+    border: 1px solid #b80010;
+    padding: 7px 15px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.2s;
+}
+
+.discard-btn:hover {
+    background-color: #fff0f0;
+    border-color: #8a000c;
+    color: #8a000c;
+}
 
 .header-actions {
     display: flex;
@@ -245,5 +269,30 @@ body {
     text-decoration: none;
 }
 
+
+.category-btn.disabled {
+    background-color: #f9f9f9;
+    border-color: #d0d0d0;
+    color: #777;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+.category-btn.disabled .category-title {
+    color: #888;
+}
+
+.category-btn.disabled .category-desc {
+    color: #aaa;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 20px 0;
+}
 
 

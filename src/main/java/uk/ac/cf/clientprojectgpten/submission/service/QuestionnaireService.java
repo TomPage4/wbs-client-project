@@ -28,6 +28,12 @@ public class QuestionnaireService {
     private final YesNoSubmissionRepository submissionRepository;
     private final YesNoAnswerRepository answerRepository;
 
+    // delete not complete questionnaire form user landing
+    @Transactional
+    public void deleteSubmission(Long submissionId) {
+        submissionRepository.deleteById(submissionId);
+    }
+
 
     // starting a new questionnaire for the user
     @Transactional

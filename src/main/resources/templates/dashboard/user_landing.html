@@ -68,37 +68,54 @@
 
         <section class="question-body">
 
-            <div th:if="${inProgressSubmission != null}" class="resume-panel">
-                <div>
-                    <div style="font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px;">
-                        <span>⚠️</span> Questionnaire in Progress
-                    </div>
-                    <div style="font-size: 14px; margin-top: 4px;">
-                        Category: <strong th:text="${inProgressSubmission.category.name}">ABO</strong>
-                        <span class="muted" style="margin-left: 8px;">
-                            Started: <span th:text="${#temporals.format(inProgressSubmission.startedAt, 'dd/MM/yyyy HH:mm')}">Date</span>
-                        </span>
-                    </div>
-                </div>
-                <a th:href="@{'/questionnaire/resume/' + ${inProgressSubmission.id}}"
-                   class="resume-btn">
-                    Continue &gt;
-                </a>
-            </div>
-
             <div style="margin-top: 24px;">
-                <h2 class="question-text" style="font-size: 18px; border-bottom: none;">
+                <h2 class="question-text" style="font-size: 18px; border-bottom: none; margin-bottom: 16px;">
                     Which category would you like to access?
                 </h2>
 
+                <div th:if="${inProgressSubmission != null}">
+                    <div class="resume-panel">
+                        <div>
+                            <div style="font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                                <span>Questionnaire in Progress</span>
+                            </div>
+                            <div style="font-size: 14px; margin-top: 4px;">
+                                Category: <strong th:text="${inProgressSubmission.category.name}">ABO</strong>
+                                <span style="margin-left: 8px; opacity: 0.8;">
+                                    Started: <span th:text="${#temporals.format(inProgressSubmission.startedAt, 'dd/MM/yyyy HH:mm')}">Date</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center;">
+
+                            <form th:action="@{'/questionnaire/discard/' + ${inProgressSubmission.id}}"
+                                  method="post"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Are you sure you want to discard this assessment? All progress will be lost.');">
+                                <button type="submit" class="discard-btn">
+                                    Discard
+                                </button>
+                            </form>
+
+                            <a th:href="@{'/questionnaire/resume/' + ${inProgressSubmission.id}}"
+                               class="resume-btn">
+                                Continue &gt;
+                            </a>
+                        </div>
+                    </div>
+
+                    <hr class="section-divider">
+                </div>
+
                 <div class="category-grid">
                     <div th:each="category : ${categories}">
-                        <a th:href="@{'/questionnaire/start/' + ${category.id}}" class="category-btn">
+                        <a th:href="@{'/questionnaire/start/' + ${category.id}}"
+                           class="category-btn"
+                           th:classappend="${inProgressSubmission != null} ? 'disabled' : ''">
 
                             <span class="category-title" th:text="${category.name}">Category Name</span>
-
                             <span class="category-desc" th:text="${category.description}">Description</span>
-
                         </a>
                     </div>
                 </div>
