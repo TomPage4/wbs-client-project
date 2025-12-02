@@ -63,8 +63,7 @@
                         </span>
                     </div>
                 </div>
-                <a href="#"
-                   onclick="alert('working on'); return false;"
+                <a th:href="@{'/questionnaire/resume/' + ${inProgressSubmission.id}}"
                    class="resume-btn">
                     Continue &gt;
                 </a>

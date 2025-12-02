@@ -28,6 +28,7 @@ public class QuestionnaireService {
     private final YesNoSubmissionRepository submissionRepository;
     private final YesNoAnswerRepository answerRepository;
 
+
     // starting a new questionnaire for the user
     @Transactional
     public QuestionnaireSubmission startNewSubmission(Long categoryId,
