@@ -12,10 +12,16 @@ html, body {
 
 body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: #f5f5f5;
+    background: #ffffff;
     color: #222;
     display: flex;
     flex-direction: column;
+}
+
+.live-mode-title {
+    font-size: 40px !important;
+    line-height: 1;
+    color: #b80010;
 }
 
 .notification {
@@ -56,11 +62,10 @@ body {
 
 .question-card {
     width: 100%;
-    max-width: 1200px;
+    max-width: 800px;
     background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    padding: 24px 32px 24px;
+    box-shadow: none;
+    padding: 10px 10px 10px;
 }
 
 .question-card-header {
@@ -125,16 +130,20 @@ body {
 .category-btn {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+
     padding: 24px;
-    border: 1px solid #cfcfcf;
-    border-radius: 4px;
+    border: 1px solid #b31b1b;
+    border-radius: 6px;
     background: #ffffff;
     text-decoration: none;
     color: #222;
     transition: all 0.2s ease;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    min-height: 120px;
 }
 
 .category-btn:hover {
@@ -142,17 +151,27 @@ body {
     background-color: #fffbfb;
     transform: translateY(-2px);
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+}
+
+.category-btn:hover .category-title {
     color: #b80010;
 }
 
-.category-icon {
-    font-size: 24px;
+.category-title {
+    font-weight: 700;
+    font-size: 18px;
+    color: #222;
     margin-bottom: 8px;
-    color: #555;
+    display: block;
 }
 
-.category-btn:hover .category-icon {
-    color: #b80010;
+.category-desc {
+    font-weight: 400;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+    display: block;
 }
 
 .resume-panel {
@@ -183,3 +202,48 @@ body {
     background-color: #533f03;
     color: #fff;
 }
+
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.header-btn {
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+}
+
+.header-btn:hover {
+    text-decoration: underline;
+    color: #b80010;
+}
+
+.btn-education-black {
+    display: inline-block;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 1px solid #000;
+    transition: background-color 0.2s;
+    line-height: 1.2;
+}
+
+.btn-education-black:hover {
+    background-color: #333333;
+    color: #ffffff;
+    border-color: #333333;
+    text-decoration: none;
+}
+
+
+

@@ -10,16 +10,33 @@
 </head>
 <body>
 
+<div layout:fragment="header_actions" class="header-nav-items">
+    <a href="#" class="nav-link header-btn">
+        My Past Submissions
+    </a>
+    <a href="#" class="nav-link header-btn">
+        Help & Resources
+    </a>
+</div>
+
 <div layout:fragment="content" class="question-page">
+
 
     <section class="question-card">
 
         <header class="question-card-header">
-            <h1 class="question-text" style="margin-bottom: 8px; color: #d0021b;">
-                <strong>
-                LIVE MODE
-                </strong>
-            </h1>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+
+                <h1 class="question-text live-mode-title">
+                    <strong>LIVE MODE</strong>
+                </h1>
+
+                <a href="/education/switch" class="btn-education-black">
+                    Switch to Education Mode
+                </a>
+            </div>
+
             <h2 class="question-text" style="margin-bottom: 8px;">
                 Welcome back, <span th:text="${user.firstName}">User</span>
             </h2>
@@ -77,22 +94,17 @@
                 <div class="category-grid">
                     <div th:each="category : ${categories}">
                         <a th:href="@{'/questionnaire/start/' + ${category.id}}" class="category-btn">
-                            <span style="font-weight: 600;" th:text="${category.name}">Category Name</span>
+
+                            <span class="category-title" th:text="${category.name}">Category Name</span>
+
+                            <span class="category-desc" th:text="${category.description}">Description</span>
+
                         </a>
                     </div>
                 </div>
             </div>
 
         </section>
-
-        <div class="question-footer" style="margin-top: 32px;">
-            <div class="nav-left">
-                <a href="#" class="nav-link" style="color: #b80010;">My Past Submissions</a>
-            </div>
-            <div class="nav-right">
-                <a href="#" class="nav-link">Help & Resources</a>
-            </div>
-        </div>
 
     </section>
 </div>
