@@ -15,5 +15,5 @@ public class WBSSpecialCaseDetailDTO {
 
     private Long outcomeId;
     private String categoryName;
-    private List<WBSQuestionRouteViewDTO> paths;
+    private List<WBSQuestionRouteViewDTO> routes;
 }

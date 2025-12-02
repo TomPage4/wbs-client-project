@@ -35,11 +35,11 @@ public class RoleBasedAuthenticationSuccessHandler extends SimpleUrlAuthenticati
                 .anyMatch(a -> "ROLE_HOSPITAL_USER".equals(a.getAuthority()));
 
         if (isWbsAdmin) {
-            return "/wbs/admin/dashboard";
+            return "/wbs";
         } else if (isHospitalAdmin) {
-            return "/hospital/admin/dashboard";
+            return "/admin";
         } else if (isHospitalUser) {
-            return "/category";
+            return "/";
         }
 
         // fallback

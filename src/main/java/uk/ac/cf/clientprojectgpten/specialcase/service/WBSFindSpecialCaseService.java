@@ -10,6 +10,8 @@ import uk.ac.cf.clientprojectgpten.specialcase.dto.WBSSpecialCaseDTO;
 import uk.ac.cf.clientprojectgpten.specialcase.model.SpecialCase;
 import uk.ac.cf.clientprojectgpten.specialcase.repository.SpecialCaseRepository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Service
@@ -46,11 +48,13 @@ public class WBSFindSpecialCaseService {
 
                 boolean specialCaseActive = specialCaseRepository.existsByOutcomeId(outcomeId);
 
-                String lastUpdated = null;
+                String stringLastUpdated = null;
                 if (specialCaseActive) {
                     SpecialCase specialCase = specialCaseRepository.findFirstByOutcomeIdOrderByUpdatedAtDesc(outcomeId);
                     if (specialCase != null && specialCase.getUpdatedAt() != null) {
-                        lastUpdated = specialCase.getUpdatedAt().toString();
+                        LocalDateTime lastUpdated = specialCase.getUpdatedAt();
+                        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                        stringLastUpdated = lastUpdated.format(dateFormatter);
                     }
                 }
 
@@ -58,7 +62,7 @@ public class WBSFindSpecialCaseService {
                 dto.setOutcomeId(outcomeId);
                 dto.setCategory(outcome.getCategory().getName());
                 dto.setSpecialCaseActive(specialCaseActive);
-                dto.setLastUpdated(lastUpdated);
+                dto.setLastUpdated(stringLastUpdated);
 
                 result.add(dto);
             }

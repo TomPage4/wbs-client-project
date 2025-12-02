@@ -10,39 +10,48 @@
 <body>
 
 <div layout:fragment="content">
-    <section class="special-case-detail">
-        <h1>View Routes To Outcome</h1>
 
-        <div class="meta">
-            <p>
-                Category:
-                <span th:text="${detail.categoryName}"></span>
-            </p>
-            <p>
-                Outcome ID:
-                <span th:text="${detail.outcomeId}"></span>
-            </p>
-        </div>
+    <section class="special-case-detail-container">
 
-        <p>Question Routes:</p>
+        <h1 class="special-case-detail-title">View Routes To Outcome</h1>
 
-        <div th:each="route : ${detail.paths}" class="question-route">
-            <div class="question-route-lines">
-                <pre th:each="quesiton : ${route.questions}" th:text="${quesiton}"></pre>
-            </div>
+        <p class="special-case-meta-line">
+            Category:
+            <span th:text="${detail.categoryName}"></span>
+        </p>
 
-            <div class="question-path-actions">
-                <a th:href="@{'/wbs/special-cases/' + ${detail.outcomeId} + '/edit'}" th:if="${route.action == 'EDIT'}">
+        <p class="special-case-meta-line">
+            Outcome:
+            <span th:text="${detail.outcomeId}"></span>
+        </p>
+
+        <h2 class="special-case-subheading">Question Routes:</h2>
+
+        <div th:each="route, iteration : ${detail.routes}"
+             th:class="'route-card' + (${route.action} != 'EDIT' and ${route.action} != 'CREATE' ? ' route-card-disabled' : '')">
+
+            <ul class="route-question-list">
+                <li th:each="question : ${route.questions}" th:text="${question}"></li>
+            </ul>
+
+            <div class="route-actions">
+                <a th:href="@{'/wbs/special-cases/' + ${route.specialCaseId} + '/edit'}"
+                   th:if="${route.action == 'EDIT'}"
+                   class="special-case-btn special-case-btn-primary route-action-btn route-btn-edit">
                     Edit
                 </a>
 
-                <a href="/wbs/special-cases/new" th:if="${route.action == 'CREATE'}">
+                <a th:href="@{'/wbs/special-cases/' + ${detail.outcomeId} + '/new?routeIndex=' + ${iteration.index}}"
+                   th:if="${route.action == 'CREATE'}"
+                   class="special-case-btn route-action-btn route-btn-create">
                     Create Special Case
                 </a>
-
             </div>
+
         </div>
+
     </section>
+
 </div>
 
 </body>
