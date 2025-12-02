@@ -8,53 +8,74 @@
     <title layout:fragment="title">WBS New Special Case</title>
 </head>
 <body>
-    <div layout:fragment="content">
+<div layout:fragment="content">
 
-        <h1>New Special Case</h1>
-        <p>
+    <section class="special-case-edit-container">
+
+        <h1 class="special-case-edit-title">New Special Case</h1>
+
+        <p class="special-case-meta-line">
             Category:
             <span th:text="${categoryName}"></span>
         </p>
-        <p>
-            Outcome ID:
+        <p class="special-case-meta-line">
+            Outcome:
             <span th:text="${outcomeId}"></span>
         </p>
 
-        <div>
-            <ul>
-                <li th:each="question : ${routeQuestions}" th:text="${question}"></li>
-            </ul>
-        </div>
+        <h2 class="special-case-subheading">Question Path:</h2>
+        <ul class="special-case-question-list">
+            <li th:each="question : ${routeQuestions}" th:text="${question}"></li>
+        </ul>
 
-        <form th:action="@{/wbs/special-cases}"
+        <form id="newSpecialCaseForm"
+              th:action="@{/wbs/special-cases}"
               th:object="${specialCase}"
-              method="post">
+              method="post"
+              class="special-case-form">
 
             <input type="hidden" th:field="*{outcome.id}"/>
             <input type="hidden" name="routeIndex" th:value="${routeIndex}"/>
 
-            <div>
-                <label for="complexityOverride">Complexity *</label><br>
-                <select id="complexityOverride" th:field="*{complexityOverride}">
+            <div class="special-case-field">
+                <label for="complexityOverride">Complexity *</label>
+                <select id="complexityOverride"
+                        th:field="*{complexityOverride}"
+                        class="special-case-select">
                     <option value="COMPLEX">Complex</option>
                     <option value="NON_COMPLEX">Non-Complex</option>
                 </select>
             </div>
 
-            <div>
-                <label for="content">Explanation *</label><br>
-                <textarea id="content" th:field="*{updatedExplanation}" rows="6" required></textarea>
+            <div class="special-case-field">
+                <label for="content">Explanation *</label>
+                <textarea id="content"
+                          th:field="*{updatedExplanation}"
+                          rows="6"
+                          required
+                          class="special-case-textarea"></textarea>
             </div>
-
-            <div>
-                <button type="submit">Save</button>
-                <a href="/wbs/special-cases">
-                    <button type="button">Cancel</button>
-                </a>
-            </div>
-
         </form>
 
-    </div>
+        <div class="special-case-actions-row">
+            <div></div>
+
+            <div class="special-case-actions-right">
+                <button type="submit"
+                        form="newSpecialCaseForm"
+                        class="special-case-btn special-case-btn-primary">
+                    Save
+                </button>
+
+                <a href="/wbs/special-cases"
+                   class="special-case-btn special-case-btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+</div>
 </body>
 </html>

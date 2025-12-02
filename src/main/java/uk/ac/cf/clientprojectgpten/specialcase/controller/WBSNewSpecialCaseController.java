@@ -39,6 +39,7 @@ public class WBSNewSpecialCaseController {
         model.addAttribute("categoryName", detail.getCategoryName());
         model.addAttribute("outcomeId", outcomeId);
         model.addAttribute("routeQuestions", selectedRoute.getQuestions());
+        model.addAttribute("routeExpectedAnswers", selectedRoute.getExpectedAnswers());
         model.addAttribute("routeIndex", routeIndex);
 
         return "wbs/new-special-case";
@@ -54,14 +55,11 @@ public class WBSNewSpecialCaseController {
 
     @GetMapping("/special-cases/{id}/edit")
     public String editSpecialCase(@PathVariable Long id, Model model) {
-        // load the special case
         SpecialCase specialCase = wbsNewSpecialCaseService.findById(id);
         Long outcomeId = specialCase.getOutcome().getId();
 
-        // load detail so we can show category + the correct route questions
         WBSSpecialCaseDetailDTO detail = wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId);
 
-        // find the route that corresponds to this special case
         WBSQuestionRouteViewDTO selectedRoute = detail.getRoutes().stream()
                 .filter(route -> id.equals(route.getSpecialCaseId()))
                 .findFirst()

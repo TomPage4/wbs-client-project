@@ -99,8 +99,6 @@ public class WBSNewSpecialCaseService {
 
         Long outcomeId = existing.getOutcome().getId();
 
-        // Because of cascade = ALL + orphanRemoval = true on conditions,
-        // this will also delete all related SpecialCaseCondition rows.
         specialCaseRepository.delete(existing);
 
         return outcomeId;

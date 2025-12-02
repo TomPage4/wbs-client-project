@@ -10,57 +10,80 @@
 <body>
 <div layout:fragment="content">
 
-    <h1>Edit Special Case</h1>
-    <p>
-        Category:
-        <span th:text="${categoryName}"></span>
-    </p>
-    <p>
-        Outcome ID:
-        <span th:text="${outcomeId}"></span>
-    </p>
+    <section class="special-case-edit-container">
 
-    <div>
-        <ul>
+        <h1 class="special-case-edit-title">Edit Special Case</h1>
+
+        <p class="special-case-meta-line">
+            Category:
+            <span th:text="${categoryName}"></span>
+        </p>
+        <p class="special-case-meta-line">
+            Outcome:
+            <span th:text="${outcomeId}"></span>
+        </p>
+
+        <h2 class="special-case-subheading">Question Path:</h2>
+        <ul class="special-case-question-list">
             <li th:each="question : ${routeQuestions}" th:text="${question}"></li>
         </ul>
-    </div>
 
-    <form th:action="@{'/wbs/special-cases/' + ${specialCase.id} + '/edit'}"
-          th:object="${specialCase}"
-          method="post">
+        <form id="editSpecialCaseForm"
+              th:action="@{'/wbs/special-cases/' + ${specialCase.id} + '/edit'}"
+              th:object="${specialCase}"
+              method="post"
+              class="special-case-form">
 
-        <input type="hidden" th:field="*{id}"/>
-        <input type="hidden" th:field="*{outcome.id}"/>
+            <input type="hidden" th:field="*{id}"/>
+            <input type="hidden" th:field="*{outcome.id}"/>
 
-        <div>
-            <label for="complexityOverride">Complexity *</label><br>
-            <select id="complexityOverride" th:field="*{complexityOverride}">
-                <option value="COMPLEX">Complex</option>
-                <option value="NON_COMPLEX">Non-Complex</option>
-            </select>
+            <div class="special-case-field">
+                <label for="complexityOverride">Complexity *</label>
+                <select id="complexityOverride"
+                        th:field="*{complexityOverride}"
+                        class="special-case-select">
+                    <option value="COMPLEX">Complex</option>
+                    <option value="NON_COMPLEX">Non-Complex</option>
+                </select>
+            </div>
+
+            <div class="special-case-field">
+                <label for="content">Explanation *</label>
+                <textarea id="content"
+                          th:field="*{updatedExplanation}"
+                          rows="6"
+                          required
+                          class="special-case-textarea"></textarea>
+            </div>
+        </form>
+
+        <div class="special-case-actions-row">
+
+            <form th:action="@{'/wbs/special-cases/' + ${specialCase.id} + '/delete'}"
+                  method="post"
+                  class="special-case-delete-form"
+                  onsubmit="return confirm('Are you sure you want to delete this special case and all its conditions?');">
+
+                <button type="submit" class="special-case-btn special-case-btn-delete">
+                    Delete
+                </button>
+            </form>
+
+            <div class="special-case-actions-right">
+                <button type="submit"
+                        form="editSpecialCaseForm"
+                        class="special-case-btn special-case-btn-primary">
+                    Save
+                </button>
+
+                <a href="/wbs/special-cases"
+                   class="special-case-btn special-case-btn-secondary">
+                    Cancel
+                </a>
+            </div>
         </div>
 
-        <div>
-            <label for="content">Explanation *</label><br>
-            <textarea id="content" th:field="*{updatedExplanation}" rows="6" required></textarea>
-        </div>
-
-        <div>
-            <button type="submit">Save</button>
-
-            <a href="/wbs/special-cases">
-                <button type="button">Cancel</button>
-            </a>
-        </div>
-    </form>
-
-    <form th:action="@{'/wbs/special-cases/' + ${specialCase.id} + '/delete'}"
-          method="post"
-          onsubmit="return confirm('Are you sure you want to delete this special case and all its conditions?');">
-
-        <button type="submit">Delete</button>
-    </form>
+    </section>
 
 </div>
 </body>
