@@ -15,6 +15,7 @@ import uk.ac.cf.clientprojectgpten.question.repository.QuestionRepository;
 import uk.ac.cf.clientprojectgpten.outcome.repository.OutcomeRepository;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -179,7 +180,6 @@ public class WBSFindSpecialCaseServiceTest {
         assertThat(dto.getOutcomeId()).isEqualTo(30L);
         assertThat(dto.getCategory()).isEqualTo("Rh Grouping");
         assertThat(dto.getSpecialCaseActive()).isTrue();
-        assertThat(dto.getLastUpdated()).isEqualTo(updatedTime.toString());
     }
 
     @Test

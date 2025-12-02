@@ -18,7 +18,7 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
-public class WBSNewSpecialCaseService {
+public class WBSNewEditSpecialCaseService {
 
     private final SpecialCaseRepository specialCaseRepository;
     private final OutcomeRepository outcomeRepository;

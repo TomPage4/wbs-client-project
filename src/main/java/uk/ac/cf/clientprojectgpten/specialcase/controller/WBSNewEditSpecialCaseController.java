@@ -8,15 +8,15 @@ import uk.ac.cf.clientprojectgpten.outcome.model.Outcome;
 import uk.ac.cf.clientprojectgpten.specialcase.dto.WBSQuestionRouteViewDTO;
 import uk.ac.cf.clientprojectgpten.specialcase.dto.WBSSpecialCaseDetailDTO;
 import uk.ac.cf.clientprojectgpten.specialcase.model.SpecialCase;
-import uk.ac.cf.clientprojectgpten.specialcase.service.WBSNewSpecialCaseService;
+import uk.ac.cf.clientprojectgpten.specialcase.service.WBSNewEditSpecialCaseService;
 import uk.ac.cf.clientprojectgpten.specialcase.service.WBSSpecialCaseDetailsService;
 
 @Controller
 @RequestMapping("/wbs")
 @AllArgsConstructor
-public class WBSNewSpecialCaseController {
+public class WBSNewEditSpecialCaseController {
 
-    private final WBSNewSpecialCaseService wbsNewSpecialCaseService;
+    private final WBSNewEditSpecialCaseService wbsNewEditSpecialCaseService;
     private final WBSSpecialCaseDetailsService wbsSpecialCaseDetailsService;
 
     @GetMapping("/special-cases/{outcomeId}/new")
@@ -48,14 +48,14 @@ public class WBSNewSpecialCaseController {
     @PostMapping("/special-cases")
     public String createSpecialCase(@ModelAttribute("specialCase") SpecialCase specialCase, @RequestParam("routeIndex") int routeIndex) {
 
-        SpecialCase saved = wbsNewSpecialCaseService.saveSpecialCase(specialCase, routeIndex);
+        SpecialCase saved = wbsNewEditSpecialCaseService.saveSpecialCase(specialCase, routeIndex);
         Long outcomeId = saved.getOutcome().getId();
         return "redirect:/wbs/special-cases/" + outcomeId;
     }
 
     @GetMapping("/special-cases/{id}/edit")
     public String editSpecialCase(@PathVariable Long id, Model model) {
-        SpecialCase specialCase = wbsNewSpecialCaseService.findById(id);
+        SpecialCase specialCase = wbsNewEditSpecialCaseService.findById(id);
         Long outcomeId = specialCase.getOutcome().getId();
 
         WBSSpecialCaseDetailDTO detail = wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId);
@@ -78,7 +78,7 @@ public class WBSNewSpecialCaseController {
     public String updateSpecialCase(@PathVariable Long id,
                                     @ModelAttribute("specialCase") SpecialCase formSpecialCase) {
 
-        SpecialCase updated = wbsNewSpecialCaseService.updateSpecialCase(id, formSpecialCase);
+        SpecialCase updated = wbsNewEditSpecialCaseService.updateSpecialCase(id, formSpecialCase);
         Long outcomeId = updated.getOutcome().getId();
 
         return "redirect:/wbs/special-cases/" + outcomeId;
@@ -86,7 +86,7 @@ public class WBSNewSpecialCaseController {
 
     @PostMapping("/special-cases/{id}/delete")
     public String deleteSpecialCase(@PathVariable Long id) {
-        Long outcomeId = wbsNewSpecialCaseService.deleteAndReturnOutcomeId(id);
+        Long outcomeId = wbsNewEditSpecialCaseService.deleteAndReturnOutcomeId(id);
         return "redirect:/wbs/special-cases/" + outcomeId;
     }
 }

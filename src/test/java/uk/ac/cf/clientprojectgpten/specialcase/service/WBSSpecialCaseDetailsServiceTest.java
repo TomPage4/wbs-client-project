@@ -83,10 +83,10 @@ public class WBSSpecialCaseDetailsServiceTest {
         // Then
         assertThat(detail.getOutcomeId()).isEqualTo(100L);
         assertThat(detail.getCategoryName()).isEqualTo("ABO Grouping");
-        assertThat(detail.getPaths()).hasSize(2);
+        assertThat(detail.getRoutes()).hasSize(2);
 
-        WBSQuestionRouteViewDTO path1 = detail.getPaths().get(0);
-        WBSQuestionRouteViewDTO path2 = detail.getPaths().get(1);
+        WBSQuestionRouteViewDTO path1 = detail.getRoutes().get(0);
+        WBSQuestionRouteViewDTO path2 = detail.getRoutes().get(1);
 
         assertThat(path1.getQuestions()).hasSize(2);
         assertThat(path1.getQuestions().get(0)).contains("Q1:", "Do you have a valid ABO?", "Yes");
