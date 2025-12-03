@@ -76,13 +76,6 @@ public class WBSFindSpecialCaseService {
         }
 
         String activeFilter = null;
-//        if (specialCaseActiveFilter != null && !specialCaseActiveFilter.isEmpty()) {
-//            for (String specialCaseValue : specialCaseActiveFilter) {
-//                if (specialCaseValue != null) {
-//                    activeFilter = specialCaseValue.toLowerCase();
-//                }
-//            }
-//        }
 
         if (specialCaseActiveFilter != null && !specialCaseActiveFilter.isEmpty()) {
             boolean hasTrue = false;
