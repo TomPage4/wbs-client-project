@@ -1,5 +1,6 @@
-package uk.ac.cf.clientprojectgpten.submission.web;
+package uk.ac.cf.clientprojectgpten.submission.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,9 +11,8 @@ import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
 import uk.ac.cf.clientprojectgpten.submission.model.SubmissionAnswer;
 import uk.ac.cf.clientprojectgpten.submission.service.QuestionnaireService;
+import uk.ac.cf.clientprojectgpten.submission.dto.AnswerForm;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
-
-import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/questionnaire")

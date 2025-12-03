@@ -17,12 +17,16 @@ public class Hospital {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
+
+    @Column(nullable = false, length = 150)
     private String name;
+
     @Column(nullable = false)
     private String address;
+
     @Column(nullable = false, name = "created_at")
     private LocalDateTime createdAt;
+
     @Column(nullable = false, name = "updated_at")
     private LocalDateTime updatedAt;
 }

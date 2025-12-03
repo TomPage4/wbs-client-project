@@ -24,14 +24,11 @@ public class Outcome {
     @JoinColumn(name = "category_id")
     private Category category;
 
-    @Column(nullable = false)
-    private String title;
-
-    @Column(nullable = false, name = "default_explanation")
+    @Column(nullable = false, name = "default_explanation", length = 1000)
     private String defaultExplanation;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 20)
     private Complexity complexity;
 
     @Column(nullable = false, name = "created_at")

@@ -20,28 +20,39 @@ public class Question {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
-    @Column(nullable = false)
+
+    @Column(nullable = false, length = 500)
     private String text;
+
+    @Column(length = 500)
     private String info;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "yes_next_question_id")
     private Question yesNextQuestion;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "no_next_question_id")
     private Question noNextQuestion;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "yes_outcome_id")
     private Outcome yesOutcome;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "no_outcome_id")
     private Outcome noOutcome;
+
     @Column(nullable = false, name = "is_start")
     private boolean isStart = false;
+
     @Column(nullable = false, name = "created_at")
     private LocalDateTime createdAt;
+
     @Column(nullable = false, name = "updated_at")
     private LocalDateTime updatedAt;
 }
