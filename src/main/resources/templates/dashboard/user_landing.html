@@ -26,18 +26,15 @@
         <header class="question-card-header">
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-
                 <h1 class="question-text live-mode-title">
                     <strong th:text="${isEducationMode} ? 'EDUCATION MODE' : 'LIVE MODE'">LIVE MODE</strong>
                 </h1>
-
                 <a th:if="${!isEducationMode}" href="/education/switch" class="btn-education-black">
                     Switch to Education Mode
                 </a>
                 <a th:if="${isEducationMode}" href="/education/exit" class="btn-education-black">
                     Exit Education Mode
                 </a>
-
             </div>
 
             <h2 class="question-text" style="margin-bottom: 8px;">
@@ -48,16 +45,23 @@
                 <span th:text="${user.hospital.name}">Hospital</span>
             </p>
 
-            <p>
-                This tool guides hospital transfusion staff through a structured
-                decision pathway to help determine whether a patient case requires
-                referral to the Welsh Blood Service RCI laboratory.
-                Select a category below to begin.
-            </p>
+            <div style="margin-bottom: 20px;">
+                <p style="margin-bottom: 4px; ">
+                    This tool guides hospital transfusion staff through a structured
+                    decision pathway to help determine whether a patient case requires
+                    referral to the Welsh Blood Service RCI laboratory.
+                    Select a category below to begin.
+                </p>
+                <p class="welsh-text" style="font-style: italic; color: #777; font-size: 13px; margin-top: 2px;">
+                    Mae'r offeryn hwn yn arwain staff trallwysiadau ysbyty trwy lwybr penderfynu strwythuredig
+                    i helpu i benderfynu a oes angen atgyfeirio achos claf i laboratori RCI Gwasanaeth Gwaed Cymru.
+                    Dewiswch gategori isod i ddechrau.
+                </p>
+            </div>
 
             <div class="notification">
                 <div th:if="${isEducationMode}">
-                    <p><strong>TRAINING SESSION ACTIVE</strong></p>
+                    <p><strong>TRAINING SESSION ACTIVE / <span class="welsh-text">SESIWN HYFFORDDI YN WEITHREDOL</span></strong></p>
                     <p>
                         You are in a simulated environment. Submissions created here will
                         <strong>NOT</strong> be recorded as official clinical records.
@@ -65,15 +69,32 @@
                 </div>
 
                 <div th:unless="${isEducationMode}">
-                    <p><strong>IMPORTANT</strong></p>
-                    <p>
-                        Before starting any assessment, please review the patient's record for the following:
+
+                    <p style="font-size: 16px; margin-bottom: 8px;">
+                        <strong>IMPORTANT / <span class="welsh-text" style="font-style: italic;">PWYSIG</span></strong>
                     </p>
-                    <ul>
-                        <li>Transfusion history</li>
-                        <li>Bone Marrow / Stem Cell Transplant history</li>
-                        <li>Monoclonal Antibody therapies</li>
-                        <li>Pregnancy history</li>
+
+                    <p style="margin-bottom: 8px; line-height: 1.4;">
+                        Before starting any assessment, please review the patient's record for the following:
+                        <br>
+                        <span class="welsh-text" style="font-style: italic; font-weight: normal; opacity: 0.85;">
+                            Cyn dechrau unrhyw asesiad, adolygwch gofnod y claf ar gyfer y canlynol:
+                        </span>
+                    </p>
+
+                    <ul style="margin-bottom: 0; padding-left: 20px;">
+                        <li style="margin-bottom: 4px;">
+                            Transfusion history / <span class="welsh-text" style="font-style: italic;">Hanes trallwysiadau</span>
+                        </li>
+                        <li style="margin-bottom: 4px;">
+                            Bone Marrow & Stem Cell Transplant history / <span class="welsh-text" style="font-style: italic;">Hanes Trawsblaniad Mêr Esgyrn a Bôn-gelloedd</span>
+                        </li>
+                        <li style="margin-bottom: 4px;">
+                            Monoclonal Antibody therapies / <span class="welsh-text" style="font-style: italic;">Therapïau Gwrthgyrff Monoclonaidd</span>
+                        </li>
+                        <li style="margin-bottom: 4px;">
+                            Pregnancy history / <span class="welsh-text" style="font-style: italic;">Hanes beichiogrwydd</span>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -95,7 +116,12 @@
                             </div>
                             <div style="font-size: 14px; margin-top: 4px;">
                                 Category: <strong th:text="${inProgressSubmission.category.name}">ABO</strong>
-                                <span style="margin-left: 8px; opacity: 0.8;">
+
+                                <span style="margin-left: 12px; font-weight: 600; color: #b80010;">
+                                    ID: QN-<span th:text="${inProgressSubmission.id}">8</span>
+                                </span>
+
+                                <span style="margin-left: 12px; opacity: 0.8; border-left: 1px solid #ccc; padding-left: 12px;">
                                     Started: <span th:text="${#temporals.format(inProgressSubmission.startedAt, 'dd/MM/yyyy HH:mm')}">Date</span>
                                 </span>
                             </div>
