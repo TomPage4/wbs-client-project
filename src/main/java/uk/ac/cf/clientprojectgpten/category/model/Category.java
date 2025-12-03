@@ -19,6 +19,8 @@ public class Category {
     private Long id;
     @Column(nullable = false)
     private String name;
+    @Column(length = 500)
+    private String description;
     @Column(nullable = false, name = "created_at")
     private LocalDateTime createdAt;
     @Column(nullable = false, name = "updated_at")

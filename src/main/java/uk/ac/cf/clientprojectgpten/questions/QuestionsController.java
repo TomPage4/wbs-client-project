@@ -20,6 +20,7 @@ public class QuestionsController {
         return "editquestions";
     }
 
+
     @PostMapping("/add")
     @ResponseBody
     public Questions addQuestion(@RequestParam String text, @RequestParam Long category_id) {
