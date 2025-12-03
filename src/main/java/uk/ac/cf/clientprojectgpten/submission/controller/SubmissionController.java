@@ -1,5 +1,6 @@
 package uk.ac.cf.clientprojectgpten.submission.controller;
 
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.http.*;
 import org.springframework.stereotype.Controller;
@@ -13,6 +14,10 @@ import uk.ac.cf.clientprojectgpten.submission.service.RecommendationService;
 import uk.ac.cf.clientprojectgpten.submission.repository.SubmissionAnswerRepository;
 import uk.ac.cf.clientprojectgpten.submission.service.SubmissionService;
 
+import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 @Controller
@@ -49,20 +54,11 @@ public class SubmissionController {
         return "result";
     }
 
-    @GetMapping("{id}/download")
-    public ResponseEntity<byte[]> downloadSubmission(@PathVariable("id") Long submissionId) {
+    @GetMapping("/{id}/download")
+    public void downloadPdf(@PathVariable("id") Long submissionId, HttpServletResponse response) throws IOException {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=\"submission-" + submissionId + ".pdf\"");
 
-        byte[] fileBytes = submissionService.createSubmissionDownloadFile(submissionId);
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.TEXT_PLAIN);
-        headers.setContentDisposition(
-                ContentDisposition
-                        .attachment()
-                        .filename("submission-" + submissionId + ".txt")
-                        .build()
-        );
-
-        return new ResponseEntity<>(fileBytes, headers, HttpStatus.OK);
+        submissionService.createSubmissionDownloadFile(submissionId, response);
     }
 }

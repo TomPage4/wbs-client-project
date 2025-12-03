@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Resources</title>
+</head>
+<body>
+<div layout:fragment="content" class="resources-page">
+
+    <section class="resources-section">
+
+        <h1 class="resources-title">Resources</h1>
+        <p class="resources-intro">
+            Browse helpful links and documentation related to this tool.
+        </p>
+
+        <form method="get"
+              th:action="@{/resources}"
+              class="resources-filters">
+
+            <div class="filters-row">
+
+                <div class="filter-group">
+                    <span class="filter-label">Search</span>
+                    <input type="text"
+                           name="searchResources"
+                           class="resources-search-input"
+                           placeholder="Search title"
+                           th:value="${searchResources}">
+                </div>
+
+                <div class="filter-actions resources-filter-actions">
+                    <button type="submit"
+                            class="resources-btn resources-btn-primary">
+                        Apply
+                    </button>
+                    <a href="/resources"
+                       class="resources-btn resources-btn-secondary">
+                        Clear
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <table class="resources-table">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>URL</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(resources)}">
+                <td colspan="3">No resources available.</td>
+            </tr>
+            <tr th:each="row : ${resources}">
+                <td th:text="${row.title}"></td>
+                <td th:text="${row.url}"></td>
+                <td>
+                    <a th:href="${row.url}"
+                       class="resources-view-link"
+                       target="_blank" rel="noopener noreferrer">
+                        Open resource >
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </section>
+</div>
+</body>
+</html>

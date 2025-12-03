@@ -37,9 +37,9 @@ public class RoleBasedAuthenticationSuccessHandler extends SimpleUrlAuthenticati
         if (isWbsAdmin) {
             return "/wbs";
         } else if (isHospitalAdmin) {
-            return "/admin";
+            return "/hospitaladmin";
         } else if (isHospitalUser) {
-            return "/";
+            return "/category";
         }
 
         // fallback
