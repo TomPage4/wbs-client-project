@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">WBS Special Cases</title>
+</head>
+<body>
+<div layout:fragment="content" class="wbs-special-cases">
+    <section class="wbs-special-cases-section">
+        <h1 class="wbs-special-cases-title">Manage Special Cases</h1>
+        <p class="wbs-special-cases-intro">
+            Outcomes that qualify for a special case will be shown here.
+        </p>
+
+        <form method="get"
+              th:action="@{/wbs/special-cases}"
+              class="wbs-special-cases-filters">
+
+            <div class="filters-row">
+
+                <div class="filter-group">
+                    <span class="filter-label">Sort by</span>
+                    <select name="sort" class="filter-select">
+                        <option value="id" th:selected="${sort == null or sort == 'id'}">OutcomeID</option>
+                        <option value="category" th:selected="${sort == 'category'}">Category</option>
+                        <option value="lastUpdated" th:selected="${sort == 'lastUpdated'}">Last Updated</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Direction</span>
+                    <select name="direction" class="filter-select">
+                        <option value="desc" th:selected="${direction == null or direction == 'desc'}">Desc</option>
+                        <option value="asc" th:selected="${direction == 'asc'}">Asc</option>
+                    </select>
+                </div>
+
+                <div class="filter-group filter-multiselect" data-filter="categories">
+                    <span class="filter-label">Categories</span>
+                    <button type="button"
+                            class="filter-multiselect-toggle"
+                            data-target="categoryFilterPanel">
+                        Choose categories
+                    </button>
+                    <div id="categoryFilterPanel" class="filter-multiselect-panel">
+                        <label th:each="chooseCategory : ${availableCategories}"
+                               class="filter-checkbox-option">
+                            <input type="checkbox"
+                                   name="categories"
+                                   th:value="${chooseCategory}"
+                                   th:checked="${selectedCategories != null} ? ${selectedCategories.contains(chooseCategory)} : false">
+                            <span th:text="${chooseCategory}"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group filter-multiselect" data-filter="specialCaseActive">
+                    <span class="filter-label">Special Case Active</span>
+                    <button type="button"
+                            class="filter-multiselect-toggle"
+                            data-target="specialCaseActivePanel">
+                        Choose status
+                    </button>
+                    <div id="specialCaseActivePanel" class="filter-multiselect-panel">
+                        <label class="filter-checkbox-option">
+                            <input type="checkbox"
+                                   name="specialCaseActive"
+                                   value="true"
+                                   th:checked="${specialCaseActive != null and specialCaseActive.contains('true')}">
+                            <span>True</span>
+                        </label>
+                        <label class="filter-checkbox-option">
+                            <input type="checkbox"
+                                   name="specialCaseActive"
+                                   value="false"
+                                   th:checked="${specialCaseActive != null and specialCaseActive.contains('false')}">
+                            <span>False</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit"
+                        class="special-case-btn special-case-btn-primary">
+                    Apply
+                </button>
+                <a href="/wbs/special-cases"
+                   class="special-case-btn special-case-btn-secondary">
+                    Clear
+                </a>
+            </div>
+
+        </form>
+
+        <table class="wbs-special-cases-table">
+            <thead>
+            <tr>
+                <th>Outcome ID</th>
+                <th>Category</th>
+                <th>Special Case Active</th>
+                <th>Last Updated</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(specialCases)}">
+                <td colspan="5">No outcomes currently qualify for special-case review.</td>
+            </tr>
+            <tr th:each="row : ${specialCases}">
+                <td th:text="${row.outcomeId}"></td>
+                <td th:text="${row.category}"></td>
+                <td th:text="${row.specialCaseActive}"></td>
+                <td th:text="${row.lastUpdated != null ? row.lastUpdated : '-'}"></td>
+                <td>
+                    <a th:href="@{'/wbs/special-cases/' + ${row.outcomeId}}"
+                       class="wbs-special-cases-view-link">
+                        View
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

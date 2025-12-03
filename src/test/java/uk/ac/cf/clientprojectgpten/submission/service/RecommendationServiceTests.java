@@ -45,7 +45,6 @@ class RecommendationServiceTests {
     void setUp() {
         baseOutcome = new Outcome();
         baseOutcome.setId(1L);
-        baseOutcome.setTitle("Base outcome title");
         baseOutcome.setDefaultExplanation("Base outcome explanation");
 
         question1 = new Question();
@@ -78,7 +77,6 @@ class RecommendationServiceTests {
         SpecialCase specialCase = new SpecialCase();
         specialCase.setId(200L);
         specialCase.setOutcome(baseOutcome);
-        specialCase.setUpdatedTitle("Special case title");
         specialCase.setUpdatedExplanation("Special case explanation");
 
         SpecialCaseCondition condition1 = new SpecialCaseCondition();
@@ -102,7 +100,6 @@ class RecommendationServiceTests {
         // Then
         assertThat(result.getSpecialCaseId()).isEqualTo(200L);
         assertThat(result.getOutcomeId()).isEqualTo(1L);
-        assertThat(result.getTitle()).isEqualTo("Special case title");
         assertThat(result.getExplanation()).isEqualTo("Special case explanation");
     }
 
@@ -128,7 +125,6 @@ class RecommendationServiceTests {
         // Then
         assertThat(result.getSpecialCaseId()).isNull();
         assertThat(result.getOutcomeId()).isEqualTo(1L);
-        assertThat(result.getTitle()).isEqualTo("Base outcome title");
         assertThat(result.getExplanation()).isEqualTo("Base outcome explanation");
     }
 
@@ -153,9 +149,7 @@ class RecommendationServiceTests {
         SpecialCase specialCase = new SpecialCase();
         specialCase.setId(201L);
         specialCase.setOutcome(baseOutcome);
-        specialCase.setUpdatedTitle("Special case title");
         specialCase.setUpdatedExplanation("Special case explanation");
-
         SpecialCaseCondition condition1 = new SpecialCaseCondition();
         condition1.setSpecialCase(specialCase);
         condition1.setQuestion(question1);
@@ -180,7 +174,6 @@ class RecommendationServiceTests {
         // Then
         assertThat(result.getSpecialCaseId()).isNull();
         assertThat(result.getOutcomeId()).isEqualTo(1L);
-        assertThat(result.getTitle()).isEqualTo("Base outcome title");
         assertThat(result.getExplanation()).isEqualTo("Base outcome explanation");
     }
 }
