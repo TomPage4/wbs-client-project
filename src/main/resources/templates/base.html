@@ -5,35 +5,37 @@
 <head>
     <meta charset="UTF-8">
     <title layout:fragment="title">Base</title>
-
     <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}" />
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="header-inner">
-            <div class="header-left">
-                <a href="/">
-                    <img src="/images/header-logo.png" alt="WBS Logo" class="header-logo">
-                </a>
-            </div>
-            <div class="header-right">
+<header class="main-header">
+    <div class="header-inner">
+        <div class="header-left">
+            <a href="/">
+                <img th:src="@{/images/header-logo.png}" alt="WBS Logo" class="header-logo">
+            </a>
+        </div>
+
+        <div class="header-right">
+            <div layout:fragment="header_actions" class="header-actions">
                 <a href="/resources">Resources</a>
                 <a href="/submissions">Previous Submissions</a>
             </div>
         </div>
-    </header>
+    </div>
+</header>
 
-    <main>
-        <div layout:fragment="content"></div>
-    </main>
+<main>
+    <div layout:fragment="content"></div>
+</main>
 
-    <footer class="main-footer">
-        <p class="footer-text">
-            <strong>***This tool provides guidance only and does not replace clinical judgement.***</strong>
-        </p>
-    </footer>
-
+<footer class="main-footer">
+    <p class="footer-text">
+        <strong>***This tool provides guidance only and does not replace clinical judgement.***</strong>
+    </p>
+</footer>
 
 <script th:src="@{/js/script.js}"></script>
 </body>

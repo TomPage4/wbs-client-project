@@ -1,5 +1,7 @@
 package uk.ac.cf.clientprojectgpten.submission.controller;
 
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -14,6 +16,8 @@ import uk.ac.cf.clientprojectgpten.submission.service.QuestionnaireService;
 import uk.ac.cf.clientprojectgpten.submission.dto.AnswerForm;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/questionnaire")
 @RequiredArgsConstructor
@@ -21,40 +25,97 @@ public class QuestionnaireController {
 
     private final QuestionnaireService questionnaireService;
 
-    // temp user until auth is added
+    // Discard questionnaire record at landing page
+    @PostMapping("/discard/{submissionId}")
+    public String discardSubmission(@PathVariable Long submissionId) {
+        questionnaireService.deleteSubmission(submissionId);
+        return "redirect:/";
+    }
+
+    @GetMapping("/start/{categoryId}")
+    public String startQuestionnaire(@PathVariable Long categoryId, HttpSession session) {
+        UserAccount user = resolveCurrentUser();
+
+        Boolean isEducationMode = (Boolean) session.getAttribute("educationMode");
+        if (isEducationMode == null) isEducationMode = false;
+
+        QuestionnaireSubmission submission = questionnaireService.startNewSubmission(
+                categoryId,
+                user,
+                user.getHospital(),
+                isEducationMode
+        );
+
+        return "redirect:/questionnaire/resume/" + submission.getId();
+    }
+
+    // Temp user mock
     private UserAccount resolveCurrentUser() {
         UserAccount user = new UserAccount();
         user.setId(1L);
+
+        Hospital hospital = new Hospital();
+        hospital.setId(1L);
+        hospital.setName("Test Hospital");
+        user.setHospital(hospital);
+
         return user;
     }
 
-    // temp hospital until proper selection exists
-    private Hospital resolveCurrentHospital() {
-        Hospital hospital = new Hospital();
-        hospital.setId(1L);
-        return hospital;
+    // Resume questionnaire
+    @GetMapping("/resume/{submissionId}")
+    public String resumeQuestionnaire(@PathVariable Long submissionId) {
+        QuestionnaireSubmission submission = questionnaireService.getSubmission(submissionId);
+        List<SubmissionAnswer> answers = submission.getAnswers();
+
+        if (answers.isEmpty()) {
+            // Case A: No answers yet -> Go to Start Question
+            Question startQuestion = questionnaireService.getStartQuestion(submission.getCategory());
+            return "redirect:/questionnaire/" + submissionId + "/question/" + startQuestion.getId();
+        } else {
+            // Case B: Has answers -> Find next step
+            SubmissionAnswer lastAnswer = answers.get(answers.size() - 1);
+            Question lastQuestion = lastAnswer.getQuestion();
+
+            Question nextQuestion;
+            if (lastAnswer.isAnswer()) {
+                nextQuestion = lastQuestion.getYesNextQuestion();
+            } else {
+                nextQuestion = lastQuestion.getNoNextQuestion();
+            }
+
+            if (nextQuestion != null) {
+                return "redirect:/questionnaire/" + submissionId + "/question/" + nextQuestion.getId();
+            } else {
+                return "redirect:/submissions/" + submissionId + "/complete";
+            }
+        }
     }
 
-    // starting a new questionnaire and loading the first question
-    @GetMapping("/start/{categoryId}")
-    public String startQuestionnaire(@PathVariable Long categoryId, Model model) {
-        UserAccount user = resolveCurrentUser();
-        Hospital hospital = resolveCurrentHospital();
+    // Show a specific question
+    @GetMapping("/{submissionId}/question/{questionId}")
+    public String showQuestion(@PathVariable Long submissionId,
+                               @PathVariable Long questionId,
+                               Model model) {
 
-        QuestionnaireSubmission submission =
-                questionnaireService.startNewSubmission(categoryId, user, hospital);
+        QuestionnaireSubmission submission = questionnaireService.getSubmission(submissionId);
+        Question question = questionnaireService.getQuestion(questionId);
 
-        Question startQuestion =
-                questionnaireService.getStartQuestion(submission.getCategory());
+        // Pre-fill previous answer if it exists
+        AnswerForm form = new AnswerForm();
+        submission.getAnswers().stream()
+                .filter(a -> a.getQuestion().getId().equals(questionId))
+                .findFirst()
+                .ifPresent(history -> form.setAnswer(history.isAnswer()));
 
         model.addAttribute("submission", submission);
-        model.addAttribute("question", startQuestion);
-        model.addAttribute("form", new AnswerForm());
+        model.addAttribute("question", question);
+        model.addAttribute("form", form);
 
         return "questionnaire/question";
     }
 
-    // handling the yes/no answer and moving to the next question
+    // Handle answer submission
     @PostMapping("/{submissionId}/question/{questionId}")
     public String answerQuestion(@PathVariable Long submissionId,
                                  @PathVariable Long questionId,
@@ -81,49 +142,36 @@ public class QuestionnaireController {
         Question nextQuestion =
                 questionnaireService.recordAnswerAndGetNext(submission, question, form.getAnswer());
 
-        // if no next question, questionnaire is finished
         if (nextQuestion == null) {
-            model.addAttribute("submissionId", submission.getId());
-            return "redirect:/submissions/{submissionId}/complete";
+            // Completed
+            return "redirect:/submissions/" + submissionId + "/complete";
         }
 
-        // render the next question
-        model.addAttribute("submission", submission);
-        model.addAttribute("question", nextQuestion);
-        model.addAttribute("form", new AnswerForm());
-        return "questionnaire/question";
+        return "redirect:/questionnaire/" + submission.getId() + "/question/" + nextQuestion.getId();
     }
 
+    // Handle Back button logic
     @GetMapping("/{submissionId}/question/{questionId}/back")
     public String backQuestion(@PathVariable Long submissionId,
                                @PathVariable Long questionId,
                                Model model) {
 
         QuestionnaireSubmission submission = questionnaireService.getSubmission(submissionId);
-
         int lastIndex = submission.getAnswers().size() - 1;
 
-        Question previousQuestion;
-        AnswerForm form = new AnswerForm();
-
         if (lastIndex >= 0) {
-            // remove the last answer and prefill the form with it
             SubmissionAnswer lastAnswer = submission.getAnswers().get(lastIndex);
-            previousQuestion = lastAnswer.getQuestion();
-            form.setAnswer(lastAnswer.isAnswer());
 
+            // Remove the last answer from DB
             submission.getAnswers().remove(lastAnswer);
             questionnaireService.deleteAnswer(lastAnswer);
-        } else {
-            // no previous answer; stay on current question
-            previousQuestion = questionnaireService.getQuestion(questionId);
+
+            // Redirect to the previous question
+            return "redirect:/questionnaire/" + submissionId + "/question/" + lastAnswer.getQuestion().getId();
         }
 
-        model.addAttribute("submission", submission);
-        model.addAttribute("question", previousQuestion);
-        model.addAttribute("form", form);
-
-        return "questionnaire/question";
+        // Fallback
+        return "redirect:/questionnaire/" + submissionId + "/question/" + questionId;
     }
 
     @PostMapping("/{submissionId}/restart")
