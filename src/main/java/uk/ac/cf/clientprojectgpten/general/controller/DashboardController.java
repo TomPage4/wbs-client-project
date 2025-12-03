@@ -1,5 +1,6 @@
 package uk.ac.cf.clientprojectgpten.general.controller;
 
+import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,7 +37,7 @@ public class DashboardController {
     }
 
     @GetMapping({"/", "/UserLanding"})
-    public String showDashboard(Model model) {
+    public String showDashboard(Model model, HttpSession session) {
         UserAccount currentUser = resolveCurrentUser();
         model.addAttribute("user", currentUser);
 
@@ -45,15 +46,24 @@ public class DashboardController {
         } else if (currentUser.getUserRole() == UserRole.HOSPITAL_ADMIN) {
             return "dashboard/hospital_landing";
         } else {
-            return prepareUserDashboard(currentUser, model);
+            return prepareUserDashboard(currentUser, model, session);
         }
     }
 
-    private String prepareUserDashboard(UserAccount user, Model model) {
+    private String prepareUserDashboard(UserAccount user, Model model, HttpSession session) {
+
+        Boolean isEducationMode = (Boolean) session.getAttribute("educationMode");
+        if (isEducationMode == null) {
+            isEducationMode = false;
+        }
+
+        model.addAttribute("isEducationMode", isEducationMode);
+
         Optional<QuestionnaireSubmission> inProgress =
-                submissionRepository.findFirstByUser_IdAndSubmissionStatusOrderByCreatedAtDesc(
+                submissionRepository.findFirstByUser_IdAndSubmissionStatusAndIsEducationOrderByCreatedAtDesc(
                         user.getId(),
-                        SubmissionStatus.IN_PROGRESS
+                        SubmissionStatus.IN_PROGRESS,
+                        isEducationMode
                 );
 
         if (inProgress.isPresent()) {

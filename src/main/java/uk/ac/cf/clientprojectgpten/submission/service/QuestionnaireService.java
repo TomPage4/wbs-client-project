@@ -28,18 +28,17 @@ public class QuestionnaireService {
     private final YesNoSubmissionRepository submissionRepository;
     private final YesNoAnswerRepository answerRepository;
 
-    // delete not complete questionnaire form user landing
+    // delete not complete qeustionnaire form user landing
     @Transactional
     public void deleteSubmission(Long submissionId) {
         submissionRepository.deleteById(submissionId);
     }
 
-
-    // starting a new questionnaire for the user
     @Transactional
     public QuestionnaireSubmission startNewSubmission(Long categoryId,
                                                       UserAccount user,
-                                                      Hospital hospital) {
+                                                      Hospital hospital,
+                                                      boolean isEducation) {
 
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Category not found: " + categoryId));
@@ -50,14 +49,17 @@ public class QuestionnaireService {
         submission.setHospital(hospital);
         submission.setSubmissionStatus(SubmissionStatus.IN_PROGRESS);
 
+
+        submission.setEducation(isEducation);
+
         // This fixes the "Column 'created_at' cannot be null" error
         submission.setCreatedAt(LocalDateTime.now());
-
         submission.setStartedAt(LocalDateTime.now());
         submission.setUpdatedAt(LocalDateTime.now());
 
         return submissionRepository.save(submission);
     }
+
 
     // getting the start question for a category
     public Question getStartQuestion(Category category) {

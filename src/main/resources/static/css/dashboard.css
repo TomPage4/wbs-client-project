@@ -296,3 +296,75 @@ body {
 }
 
 
+/* Education mode*/
+body.education-mode {
+    background-color: #b80010;
+    min-height: 100vh;
+}
+
+body.education-mode .question-card {
+    background-color: #b80010;
+    color: #ffffff;
+}
+
+body.education-mode .live-mode-title,
+body.education-mode .question-text,
+body.education-mode .questionnaire-id,
+body.education-mode .category-title {
+    color: #ffffff !important;
+}
+
+body.education-mode .notification,
+body.education-mode .notification p,
+body.education-mode .notification strong,
+body.education-mode .notification ul,
+body.education-mode .notification li {
+    color: #ffffff !important;
+    border-color: rgba(255,255,255,0.5);
+}
+
+body.education-mode .questionnaire-id,
+body.education-mode .category-desc {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+body.education-mode .btn-education-black {
+    background-color: #ffffff;
+    color: #b80010;
+    border-color: #ffffff;
+}
+
+body.education-mode .btn-education-black:hover {
+    background-color: #f0f0f0;
+    color: #8a000c;
+}
+
+body.education-mode .category-btn {
+    background-color: #ffffff;
+    border-color: #ffffff;
+}
+
+body.education-mode .category-btn .category-title {
+    color: #b80010 !important;
+}
+
+body.education-mode .category-btn .category-desc {
+    color: #555 !important;
+}
+
+body.education-mode .notification {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+body.education-mode .resume-panel {
+    background-color: #ffffff;
+    color: #b80010;
+    border-color: #fff;
+}
+
+body.education-mode .resume-panel strong {
+    color: #b80010;
+}

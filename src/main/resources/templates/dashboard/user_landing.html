@@ -8,7 +8,7 @@
     <title>Dashboard</title>
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
 </head>
-<body>
+<body th:classappend="${isEducationMode} ? 'education-mode' : ''">
 
 <div layout:fragment="header_actions" class="header-nav-items">
     <a href="#" class="nav-link header-btn">
@@ -21,7 +21,6 @@
 
 <div layout:fragment="content" class="question-page">
 
-
     <section class="question-card">
 
         <header class="question-card-header">
@@ -29,16 +28,21 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
 
                 <h1 class="question-text live-mode-title">
-                    <strong>LIVE MODE</strong>
+                    <strong th:text="${isEducationMode} ? 'EDUCATION MODE' : 'LIVE MODE'">LIVE MODE</strong>
                 </h1>
 
-                <a href="/education/switch" class="btn-education-black">
+                <a th:if="${!isEducationMode}" href="/education/switch" class="btn-education-black">
                     Switch to Education Mode
                 </a>
+                <a th:if="${isEducationMode}" href="/education/exit" class="btn-education-black">
+                    Exit Education Mode
+                </a>
+
             </div>
 
             <h2 class="question-text" style="margin-bottom: 8px;">
                 Welcome back, <span th:text="${user.firstName}">User</span>
+                <span th:if="${isEducationMode}">(Training)</span>
             </h2>
             <p class="questionnaire-id muted">
                 <span th:text="${user.hospital.name}">Hospital</span>
@@ -52,16 +56,26 @@
             </p>
 
             <div class="notification">
-                <p><strong>IMPORTANT</strong></p>
-                <p>
-                    Before starting any assessment, please review the patient's record for the following:
-                </p>
-                <ul>
-                    <li>Transfusion history</li>
-                    <li>Bone Marrow / Stem Cell Transplant history</li>
-                    <li>Monoclonal Antibody therapies</li>
-                    <li>Pregnancy history</li>
-                </ul>
+                <div th:if="${isEducationMode}">
+                    <p><strong>TRAINING SESSION ACTIVE</strong></p>
+                    <p>
+                        You are in a simulated environment. Submissions created here will
+                        <strong>NOT</strong> be recorded as official clinical records.
+                    </p>
+                </div>
+
+                <div th:unless="${isEducationMode}">
+                    <p><strong>IMPORTANT</strong></p>
+                    <p>
+                        Before starting any assessment, please review the patient's record for the following:
+                    </p>
+                    <ul>
+                        <li>Transfusion history</li>
+                        <li>Bone Marrow / Stem Cell Transplant history</li>
+                        <li>Monoclonal Antibody therapies</li>
+                        <li>Pregnancy history</li>
+                    </ul>
+                </div>
             </div>
 
         </header>
@@ -88,7 +102,6 @@
                         </div>
 
                         <div style="display: flex; align-items: center;">
-
                             <form th:action="@{'/questionnaire/discard/' + ${inProgressSubmission.id}}"
                                   method="post"
                                   style="display: inline;"
