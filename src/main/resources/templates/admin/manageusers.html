@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<head>
+    <title layout:fragment="title">Manage Users</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <link rel="stylesheet" th:href="@{/css/manage-users.css}" />
+</head>
+
+<body>
+
+<div layout:fragment="header_actions">
+    <a href="/resources">Resources</a>
+    <a href="/submissions">Previous Submissions</a>
+    <button class="btn-primary" id="new-user-btn">New +</button>
+</div>
+
+<div layout:fragment="content">
+
+    <h1 class="page-title">Manage Users</h1>
+
+    <div class="search-container">
+        <input type="text"
+               class="search-input"
+               placeholder="Search user ID, name or email">
+    </div>
+
+    <div class="sort-controls">
+        <select class="sort-by">
+            <option value="">Sort by</option>
+            <option value="id">ID</option>
+            <option value="firstName">First Name</option>
+            <option value="lastName">Last Name</option>
+            <option value="updatedAt">Last Updated</option>
+        </select>
+
+        <select class="sort-direction">
+            <option value="asc">Asc</option>
+            <option value="desc">Desc</option>
+        </select>
+    </div>
+
+    <table class="users-table">
+        <thead>
+        <tr>
+            <th>User ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Last Updated</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
