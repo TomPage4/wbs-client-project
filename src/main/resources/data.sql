@@ -187,3 +187,11 @@ INSERT IGNORE INTO questionnaire_submission (
        2,
        NULL,
        '2025-01-02 10:20:00', '2025-01-02 10:30:00', 0);
+
+
+INSERT IGNORE INTO recourse (
+                             id, title, url, created_at
+) VALUES
+          (1, 'Welsh Blood Service', 'https://en.wikipedia.org/wiki/Welsh_Blood_Service', '2025-01-02 09:10:00'),
+          (2, 'Blood', 'https://en.wikipedia.org/wiki/Blood', '2025-01-02 09:10:00'),
+          (3, 'ABO', 'https://en.wikipedia.org/wiki/ABO_blood_group_system', '2025-01-02 09:10:00')
