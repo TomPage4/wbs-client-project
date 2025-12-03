@@ -31,7 +31,6 @@ class QuestionnaireControllerWebMvcTest {
     @MockitoBean
     QuestionnaireService questionnaireService;
 
-
     @Test
     void startQuestionnaire_rendersQuestionView() throws Exception {
         Category category = new Category();
