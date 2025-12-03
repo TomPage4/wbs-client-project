@@ -1,6 +1,7 @@
-package uk.ac.cf.clientprojectgpten.submission.web;
+package uk.ac.cf.clientprojectgpten.submission.controller;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -12,6 +13,7 @@ import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
 import uk.ac.cf.clientprojectgpten.submission.model.SubmissionAnswer;
 import uk.ac.cf.clientprojectgpten.submission.service.QuestionnaireService;
+import uk.ac.cf.clientprojectgpten.submission.dto.AnswerForm;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
 
 import java.util.List;
@@ -121,6 +123,7 @@ public class QuestionnaireController {
                                  BindingResult bindingResult,
                                  Model model) {
 
+        // making sure user selected yes or no
         if (form.getAnswer() == null) {
             bindingResult.rejectValue("answer", "required", "Please select Yes or No.");
         }
@@ -128,12 +131,14 @@ public class QuestionnaireController {
         QuestionnaireSubmission submission = questionnaireService.getSubmission(submissionId);
         Question question = questionnaireService.getQuestion(questionId);
 
+        // if validation fails, stay on the same question
         if (bindingResult.hasErrors()) {
             model.addAttribute("submission", submission);
             model.addAttribute("question", question);
             return "questionnaire/question";
         }
 
+        // record the answer and get the next step
         Question nextQuestion =
                 questionnaireService.recordAnswerAndGetNext(submission, question, form.getAnswer());
 

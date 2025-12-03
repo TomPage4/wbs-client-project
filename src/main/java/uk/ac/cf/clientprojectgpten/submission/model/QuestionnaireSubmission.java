@@ -39,7 +39,7 @@ public class QuestionnaireSubmission {
     private Category category;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 20)
     private SubmissionStatus submissionStatus = SubmissionStatus.IN_PROGRESS;
 
     @Column(nullable = false, name = "started_at")
