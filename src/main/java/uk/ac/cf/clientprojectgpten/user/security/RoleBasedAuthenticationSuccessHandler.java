@@ -17,7 +17,7 @@ public class RoleBasedAuthenticationSuccessHandler extends SimpleUrlAuthenticati
     public void onAuthenticationSuccess(HttpServletRequest request,
                                         HttpServletResponse response,
                                         Authentication authentication)
-            throws IOException, ServletException {
+            throws IOException, ServletException  {
 
         String targetUrl = determineTargetUrl(authentication);
         getRedirectStrategy().sendRedirect(request, response, targetUrl);
@@ -37,7 +37,11 @@ public class RoleBasedAuthenticationSuccessHandler extends SimpleUrlAuthenticati
         if (isWbsAdmin) {
             return "/wbs";
         } else if (isHospitalAdmin) {
+<<<<<<< src/main/java/uk/ac/cf/clientprojectgpten/user/security/RoleBasedAuthenticationSuccessHandler.java
             return "/admin";
+=======
+            return "/hospitaladmin";
+>>>>>>> src/main/java/uk/ac/cf/clientprojectgpten/user/security/RoleBasedAuthenticationSuccessHandler.java
         } else if (isHospitalUser) {
             return "/";
         }
