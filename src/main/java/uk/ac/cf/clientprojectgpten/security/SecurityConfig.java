@@ -21,9 +21,15 @@ public class SecurityConfig {
     }
 
     @Bean
+//    bring this back when not development
+//    public PasswordEncoder passwordEncoder() {
+//        // BCrypt – secure one-way hashing
+//        return new BCryptPasswordEncoder();
+//    }
+
+    // use this for development
     public PasswordEncoder passwordEncoder() {
-        // BCrypt – secure one-way hashing
-        return new BCryptPasswordEncoder();
+        return org.springframework.security.crypto.password.NoOpPasswordEncoder.getInstance();
     }
 
     @Bean
