@@ -16,8 +16,6 @@ public class ResourceService {
 
     public List<Resource> SearchResources(String search) {
 
-        List<Resource> resources = new ArrayList<>();
-
         String normalisedSearch = null;
         if (search != null && !search.isBlank()) {
             normalisedSearch = search.toLowerCase();

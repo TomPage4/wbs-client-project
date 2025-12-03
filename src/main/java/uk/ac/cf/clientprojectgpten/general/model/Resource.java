@@ -8,7 +8,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "recourse")
+@Table(name = "resource")
 @Getter
 @Setter
 @NoArgsConstructor
