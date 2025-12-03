@@ -1,4 +1,4 @@
-package uk.ac.cf.clientprojectgpten.submission.web;
+package uk.ac.cf.clientprojectgpten.submission.dto;
 
 /**
  * DTO used to bind a single yes/no answer.

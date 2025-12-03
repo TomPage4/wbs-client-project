@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>Questionnaire</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="/questionnaire.css">
+  <link rel="stylesheet" href="/css/questionnaire.css">
 
   <script src="/js/script.js"></script>
 
@@ -140,6 +140,16 @@
 
       </form>
     </section>
+
+    <div>
+      <form th:action="@{'/questionnaire/' + ${submission.id} + '/restart'}"
+            method="post"
+            class="restart-form">
+
+        <button type="submit" class="btn-secondary">Restart</button>
+      </form>
+
+    </div>
 
   </section>
 </main>

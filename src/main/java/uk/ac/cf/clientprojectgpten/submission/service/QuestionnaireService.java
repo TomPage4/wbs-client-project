@@ -28,11 +28,17 @@ public class QuestionnaireService {
     private final YesNoSubmissionRepository submissionRepository;
     private final YesNoAnswerRepository answerRepository;
 
-    // starting a new questionnaire for the user
+    // delete not complete qeustionnaire form user landing
+    @Transactional
+    public void deleteSubmission(Long submissionId) {
+        submissionRepository.deleteById(submissionId);
+    }
+
     @Transactional
     public QuestionnaireSubmission startNewSubmission(Long categoryId,
                                                       UserAccount user,
-                                                      Hospital hospital) {
+                                                      Hospital hospital,
+                                                      boolean isEducation) {
 
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Category not found: " + categoryId));
@@ -43,14 +49,17 @@ public class QuestionnaireService {
         submission.setHospital(hospital);
         submission.setSubmissionStatus(SubmissionStatus.IN_PROGRESS);
 
+
+        submission.setEducation(isEducation);
+
         // This fixes the "Column 'created_at' cannot be null" error
         submission.setCreatedAt(LocalDateTime.now());
-
         submission.setStartedAt(LocalDateTime.now());
         submission.setUpdatedAt(LocalDateTime.now());
 
         return submissionRepository.save(submission);
     }
+
 
     // getting the start question for a category
     public Question getStartQuestion(Category category) {
@@ -123,5 +132,28 @@ public class QuestionnaireService {
 
         answerRepository.delete(answer);
     }
+
+    @Transactional
+    public Question restartSubmission(QuestionnaireSubmission submission) {
+
+        // delete all answers from DB
+        answerRepository.deleteAll(submission.getAnswers());
+
+        // clear answers
+        submission.getAnswers().clear();
+
+        // reset submission fields
+        submission.setSubmissionStatus(SubmissionStatus.IN_PROGRESS);
+        submission.setUpdatedAt(LocalDateTime.now());
+        submission.setCompletedAt(null);
+        submission.setFinalOutcome(null);
+
+        // save
+        submissionRepository.save(submission);
+
+        // return start question
+        return getStartQuestion(submission.getCategory());
+    }
+
 
 }

@@ -9,4 +9,10 @@ import java.util.List;
 public interface SpecialCaseRepository extends JpaRepository<SpecialCase, Long> {
 
     List<SpecialCase> findByOutcomeId(Long outcomeId);
+
+    boolean existsByOutcomeId(Long outcomeId);
+
+    SpecialCase findFirstByOutcomeIdOrderByUpdatedAtDesc(Long outcomeId);
+
+
 }
