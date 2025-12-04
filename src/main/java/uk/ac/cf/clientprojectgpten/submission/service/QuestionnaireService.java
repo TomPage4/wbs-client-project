@@ -134,26 +134,15 @@ public class QuestionnaireService {
     }
 
     @Transactional
-    public Question restartSubmission(QuestionnaireSubmission submission) {
+    public void deleteSubmission(QuestionnaireSubmission submission) {
 
-        // delete all answers from DB
+        // Delete all answers first (foreign key constraints)
         answerRepository.deleteAll(submission.getAnswers());
 
-        // clear answers
-        submission.getAnswers().clear();
-
-        // reset submission fields
-        submission.setSubmissionStatus(SubmissionStatus.IN_PROGRESS);
-        submission.setUpdatedAt(LocalDateTime.now());
-        submission.setCompletedAt(null);
-        submission.setFinalOutcome(null);
-
-        // save
-        submissionRepository.save(submission);
-
-        // return start question
-        return getStartQuestion(submission.getCategory());
+        // Then delete the submission itself
+        submissionRepository.delete(submission);
     }
+
 
 
 }
