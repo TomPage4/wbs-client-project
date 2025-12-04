@@ -15,6 +15,9 @@ VALUES (1, 'Test Hospital', 'Cardiff', NOW(), NOW());
 INSERT IGNORE INTO user_account (id, first_name, last_name, email, password, user_role, hospital_id, created_at, updated_at)
 VALUES (1, 'Test', 'User', 'test@test.com', 'password', 'HOSPITAL_USER', 1, NOW(), NOW());
 
+INSERT IGNORE INTO user_account (id, first_name, last_name, email, password, user_role, hospital_id, created_at, updated_at)
+VALUES (2, 'Test', 'Admin', 'admin@test.com', 'password', 'HOSPITAL_ADMIN', 1, NOW(), NOW());
+
 INSERT IGNORE INTO category (id, name, created_at, updated_at)
 VALUES (1, 'ABO Grouping', NOW(), NOW());
 
@@ -24,27 +27,14 @@ VALUES (1, 'ABO Grouping', NOW(), NOW());
     (The special case still targets outcome_id = 1.)
 */
 
-INSERT INTO outcome (id, category_id, default_explanation, complexity, created_at, updated_at) VALUES
-                                                                                                   -- Q6 Yes (target of special case path: 1-No,2-No,3-Yes,4-No,6-Yes)
-                                                                                                   (1, 1, 'Case can be managed locally. Dual population supported by transfusion history and no referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
-
-                                                                                                   -- Q1 Yes
-                                                                                                   (2, 1, 'Valid ABO group with no dual population reactions. No referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
-
-                                                                                                   -- Q3 No (neonate / age-related explanation)
-                                                                                                   (3, 1, 'ABO findings are explainable by patient age. Repeat testing at 6 months is advised.', 'NON_COMPLEX', NOW(), NOW()),
-
-                                                                                                   -- Q5 No
-                                                                                                   (4, 1, 'Bone marrow / stem cell transplant history with non-identical transfusion. Refer to RCI for further investigation.', 'COMPLEX', NOW(), NOW()),
-
-                                                                                                   -- Q6 No
-                                                                                                   (5, 1, 'Dual population not fully explained by transfusion information. Refer to RCI.', 'COMPLEX', NOW(), NOW()),
-
-                                                                                                   -- Q7 Yes
-                                                                                                   (6, 1, 'Dual population is supported by BMT/SCT information and can be managed locally.', 'NON_COMPLEX', NOW(), NOW()),
-
-                                                                                                   -- Q7 No
-                                                                                                   (7, 1, 'Dual population is not supported by BMT/SCT information. Refer to RCI.', 'COMPLEX', NOW(), NOW());
+INSERT INTO outcome (id, category_id, title, default_explanation, complexity, created_at, updated_at) VALUES
+                                                                                                          (1, 1, 'Local management (Q6 Yes)', 'Case can be managed locally. Dual population supported by transfusion history and no referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (2, 1, 'Valid ABO', 'Valid ABO group with no dual population reactions. No referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (3, 1, 'Age-related explanation', 'ABO findings are explainable by patient age. Repeat testing at 6 months is advised.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (4, 1, 'BMT / SCT history', 'Bone marrow / stem cell transplant history with non-identical transfusion. Refer to RCI for further investigation.', 'COMPLEX', NOW(), NOW()),
+                                                                                                          (5, 1, 'Unexplained dual population', 'Dual population not fully explained by transfusion information. Refer to RCI.', 'COMPLEX', NOW(), NOW()),
+                                                                                                          (6, 1, 'BMT/SCT supported dual population', 'Dual population is supported by BMT/SCT information and can be managed locally.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (7, 1, 'BMT/SCT not supported', 'Dual population is not supported by BMT/SCT information. Refer to RCI.', 'COMPLEX', NOW(), NOW());
 
 /*
     QUESTIONS
@@ -114,11 +104,11 @@ SET yes_outcome_id = 6,
 WHERE id = 7;
 
 -- Other categories
-INSERT IGNORE INTO category (id, name, created_at, updated_at) VALUES
-                                                                   (2, 'Rh', NOW(), NOW()),
-                                                                   (3, 'Antibody ID', NOW(), NOW()),
-                                                                   (4, 'Autoantibody ID', NOW(), NOW()),
-                                                                   (5, 'Crossmatch', NOW(), NOW());
+INSERT IGNORE INTO category (id, name, description, created_at, updated_at) VALUES
+                                                                                (2, 'Rh', 'Evaluate unexpected Rh reactions.', NOW(), NOW()),
+                                                                                (3, 'Antibody ID', 'Evaluate unexpected Rh reactions.', NOW(), NOW()),
+                                                                                (4, 'Autoantibody ID', 'Aid in investigating autoantibody interference.', NOW(), NOW()),
+                                                                                (5, 'Crossmatch', 'Support crossmatch incompatibility decisions.', NOW(), NOW());
 
 /*
     SPECIAL CASE

@@ -12,7 +12,8 @@ import uk.ac.cf.clientprojectgpten.submission.model.SubmissionStatus;
 import uk.ac.cf.clientprojectgpten.submission.repository.QuestionnaireSubmissionRepository;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
 import uk.ac.cf.clientprojectgpten.user.model.UserRole;
-
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import uk.ac.cf.clientprojectgpten.user.security.CustomUserDetails;
 import java.util.Optional;
 
 @Controller
@@ -22,23 +23,15 @@ public class DashboardController {
     private final QuestionnaireSubmissionRepository submissionRepository;
     private final CategoryRepository categoryRepository;
 
-    private UserAccount resolveCurrentUser() {
-        UserAccount user = new UserAccount();
-        user.setId(1L);
-        user.setFirstName("TestUser");
-        user.setUserRole(UserRole.HOSPITAL_USER);
-
-        Hospital hospital = new Hospital();
-        hospital.setId(1L);
-        hospital.setName("Test Hospital");
-        user.setHospital(hospital);
-
-        return user;
-    }
-
     @GetMapping({"/", "/UserLanding"})
-    public String showDashboard(Model model, HttpSession session) {
-        UserAccount currentUser = resolveCurrentUser();
+    public String showDashboard(Model model, HttpSession session,
+                                @AuthenticationPrincipal CustomUserDetails userDetails) { // <--- 關鍵：注入登入者資訊
+
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
+
+        UserAccount currentUser = userDetails.getUser();
         model.addAttribute("user", currentUser);
 
         if (currentUser.getUserRole() == UserRole.WBS_ADMIN) {
