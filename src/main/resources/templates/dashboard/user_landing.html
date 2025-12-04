@@ -11,11 +11,11 @@
 <body th:classappend="${isEducationMode} ? 'education-mode' : ''">
 
 <div layout:fragment="header_actions" class="header-nav-items">
-    <a href="#" class="nav-link header-btn">
-        My Past Submissions
+    <a th:href="@{/user/previous-submissions}" class="nav-link header-btn">
+        Previous Submissions
     </a>
-    <a href="#" class="nav-link header-btn">
-        Help & Resources
+    <a th:href="@{/resources}" class="nav-link header-btn">
+        Resources
     </a>
 </div>
 

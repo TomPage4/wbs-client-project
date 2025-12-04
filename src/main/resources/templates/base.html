@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-<head>
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"> <head>
     <meta charset="UTF-8">
     <title layout:fragment="title">Base</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}" />
@@ -13,15 +13,18 @@
 <header class="main-header">
     <div class="header-inner">
         <div class="header-left">
-            <a href="/">
+            <a th:href="@{/}">
                 <img th:src="@{/images/header-logo.png}" alt="WBS Logo" class="header-logo">
             </a>
         </div>
 
         <div class="header-right">
             <div layout:fragment="header_actions" class="header-actions">
-                <a href="/resources">Resources</a>
-                <a href="/submissions">Previous Submissions</a>
+                <a th:href="@{/resources}">Resources</a>
+
+                <a th:href="@{/user/previous-submissions}"
+                   sec:authorize="hasRole('USER')">Previous Submissions</a>
+
             </div>
         </div>
     </div>
