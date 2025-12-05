@@ -16,7 +16,6 @@ public class UserAdminController {
         this.userAccountService = userAccountService;
     }
 
-    // Manage Users list
     @GetMapping
     public String manageUsers(Model model) {
         model.addAttribute("users", userAccountService.getAllUsers());
@@ -30,9 +29,26 @@ public class UserAdminController {
     }
 
     @PostMapping("/new")
-    public String createUser(@ModelAttribute("userForm") UserForm form) {
+    public String createUser(@ModelAttribute("userForm") UserForm form, Model model) {
 
-        userAccountService.createUserWithHospitalRole(form);
+        try {
+            userAccountService.createUserWithHospitalRole(form);
+        } catch (IllegalArgumentException ex) {
+
+            // Email error
+            if (ex.getMessage().contains("email")) {
+                model.addAttribute("emailError", ex.getMessage());
+            }
+
+            // Password mismatch error
+            else if (ex.getMessage().contains("Passwords")) {
+                model.addAttribute("passwordError", ex.getMessage());
+            }
+
+            // Refill form
+            model.addAttribute("userForm", form);
+            return "admin/newuser";
+        }
 
         return "redirect:/admin/users";
     }
