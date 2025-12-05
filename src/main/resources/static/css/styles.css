@@ -773,10 +773,6 @@ h1 {
     color: #ffffff;
 }
 
-.wbs-questions-btn-secondary {
-    align-self: flex-end;
-}
-
 .wbs-questions-btn-primary:hover {
     background-color: #413F42;
 }
@@ -784,6 +780,7 @@ h1 {
 .wbs-questions-btn-secondary {
     background-color: var(--accent);
     color: #ffffff;
+    align-self: flex-end;
 }
 
 .wbs-questions-btn-secondary:hover {
@@ -792,6 +789,12 @@ h1 {
 
 .question-tree {
     max-width: 1300px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.wbs-question-edit-container {
+    max-width: 800px;
     margin: 0 auto;
     padding: 2rem 1rem 3rem;
 }
@@ -815,4 +818,167 @@ h1 {
     font-size: 0.9rem;
     line-height: 1.4rem;
     min-width: 600px;
+}
+
+.wbs-question-edit-title {
+    font-size: 2.2rem;
+    margin: 0 0 0.75rem;
+}
+
+.wbs-question-meta-line {
+    margin: 0 0 1.5rem;
+    font-size: 0.98rem;
+}
+
+.wbs-question-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.wbs-question-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+}
+
+.wbs-question-field label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.wbs-question-textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cccccc;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.wbs-question-branch-heading {
+    margin: 1rem 0 0.5rem;
+    font-size: 1rem;
+}
+
+.wbs-question-branch-box {
+    width: 100%;
+    border: 1px solid #dddddd;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.wbs-question-branch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.wbs-question-yes-no-left {
+    flex: 1 1 40%;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.wbs-question-yes-no-right {
+    flex: 1 1 50%;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.wbs-question-field-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.wbs-question-select {
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cccccc;
+    font-size: 0.95rem;
+    font-family: var(--font);
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.wbs-question-inner-textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cccccc;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.wbs-question-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+.wbs-question-actions-right {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.wbs-question-btn {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wbs-question-btn-primary {
+    background-color: #1A171B;
+    color: #ffffff;
+}
+
+.wbs-question-btn-primary:hover,
+.wbs-question-btn-secondary:hover {
+    background-color: #413F42;
+}
+
+.wbs-question-btn-secondary {
+    background-color: #1A171B;
+    color: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .wbs-question-branch {
+        flex-direction: column;
+    }
+}
+
+.disabled-field {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.wbs-question-btn-delete {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.wbs-question-btn-delete:hover {
+    background-color: #8a000b;
 }
