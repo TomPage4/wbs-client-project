@@ -789,3 +789,30 @@ h1 {
 .wbs-questions-btn-secondary:hover {
     background-color: #8a000b;
 }
+
+.question-tree {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.question-tree-title {
+    font-size: 2.2rem;
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+}
+
+.question-tree-meta {
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    color: #444444;
+}
+
+.question-tree-graph {
+    margin: 0;
+    padding: 1rem;
+    background: transparent;
+    font-size: 0.9rem;
+    line-height: 1.4rem;
+    min-width: 600px;
+}
