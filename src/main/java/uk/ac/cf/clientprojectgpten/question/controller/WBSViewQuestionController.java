@@ -27,8 +27,10 @@ public class WBSViewQuestionController {
                 categoryId
         );
 
+        String category = wbsViewQuestionService.findCategoryNameById(categoryId);
+
         model.addAttribute("questions", wbsViewQuestionDTO);
-        model.addAttribute("categoryId", categoryId);
+        model.addAttribute("category", category);
 
         return "wbs/view-questions";
     }
