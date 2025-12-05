@@ -14,28 +14,41 @@ public class UserAccountService {
 
     private final UserAccountRepository userAccountRepository;
 
+    // TESTING VERSION — No PasswordEncoder
     public UserAccountService(UserAccountRepository userAccountRepository) {
         this.userAccountRepository = userAccountRepository;
     }
 
-    // Get all users
+    public boolean emailExists(String email) {
+        return userAccountRepository.findByEmail(email).isPresent();
+    }
+
     public List<UserAccount> getAllUsers() {
         return userAccountRepository.findAll();
     }
 
-    // Create user without encoding password (for testing only!)
     public void createUserWithHospitalRole(UserForm form) {
+
+        // Validation: email already exists
+        if (emailExists(form.getEmail())) {
+            throw new IllegalArgumentException("This email is already in use.");
+        }
+
+        // Validation: passwords must match
+        if (!form.getPassword().equals(form.getConfirmPassword())) {
+            throw new IllegalArgumentException("Passwords do not match.");
+        }
+
         UserAccount user = new UserAccount();
         user.setFirstName(form.getFirstName());
         user.setLastName(form.getLastName());
         user.setEmail(form.getEmail());
 
-        // FOR TESTING ONLY - raw password (do not use in production)
+        // TESTING ONLY — store RAW password
         user.setPassword(form.getPassword());
 
         user.setUserRole(UserRole.HOSPITAL_USER);
 
-        // Set timestamps
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
 
