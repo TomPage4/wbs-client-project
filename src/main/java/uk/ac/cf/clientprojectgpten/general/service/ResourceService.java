@@ -14,7 +14,7 @@ public class ResourceService {
 
     ResourceRepository resourceRepository;
 
-    public List<Resource> SearchResources(String search) {
+    public List<Resource> searchResources(String search) {
 
         String normalisedSearch = null;
         if (search != null && !search.isBlank()) {

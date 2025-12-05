@@ -22,7 +22,7 @@ public class ResourceController {
             @RequestParam(required = false)
             String searchResources
     ) {
-        List<Resource> resources = resourceService.SearchResources(
+        List<Resource> resources = resourceService.searchResources(
                 searchResources
         );
 
