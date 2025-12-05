@@ -42,3 +42,78 @@ document.addEventListener('DOMContentLoaded', function () {
             });
     });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    function setupBranch(yesOrNo) {
+        const nextSelect = document.getElementById(`${yesOrNo}NextQuestionId`);
+        const complexity = document.getElementById(`${yesOrNo}OutcomeComplexity`);
+        const explanation = document.getElementById(`${yesOrNo}OutcomeExplanation`);
+
+        if (!nextSelect || !complexity || !explanation) return;
+
+        const disableOutcome = (state) => {
+            complexity.disabled = state;
+            explanation.disabled = state;
+            complexity.classList.toggle('disabled-field', state);
+            explanation.classList.toggle('disabled-field', state);
+        };
+
+        const disableNext = (state) => {
+            nextSelect.disabled = state;
+            nextSelect.classList.toggle('disabled-field', state);
+        };
+
+        const applyInitialState = () => {
+            const hasNext = !!nextSelect.value;
+            const hasOutcome =
+                !!complexity.value ||
+                (explanation.value && explanation.value.trim().length > 0);
+
+            if (hasNext && !hasOutcome) {
+                disableOutcome(true);
+                disableNext(false);
+            } else if (!hasNext && hasOutcome) {
+                disableNext(true);
+                disableOutcome(false);
+            } else {
+                disableNext(false);
+                disableOutcome(false);
+            }
+        };
+
+        nextSelect.addEventListener('change', () => {
+            if (nextSelect.value) {
+                disableOutcome(true);
+                complexity.value = "";
+                explanation.value = "";
+            } else {
+                disableOutcome(false);
+                applyInitialState();
+            }
+        });
+
+        const outcomeChanged = () => {
+            const anyOutcomeFilled =
+                !!complexity.value ||
+                (explanation.value && explanation.value.trim().length > 0);
+
+            if (anyOutcomeFilled) {
+                disableNext(true);
+                nextSelect.value = "";
+            } else {
+                disableNext(false);
+                applyInitialState();
+            }
+        };
+
+        complexity.addEventListener('change', outcomeChanged);
+        explanation.addEventListener('input', outcomeChanged);
+
+        applyInitialState();
+    }
+
+    setupBranch('yes');
+    setupBranch('no');
+});
+

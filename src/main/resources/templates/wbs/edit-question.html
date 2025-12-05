@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">WBS Edit Question</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <section class="wbs-question-edit-container">
+
+        <h1 class="wbs-question-edit-title">Edit Question</h1>
+
+        <p class="wbs-question-meta-line">
+            Category:
+            <span th:text="${category}"></span>
+        </p>
+
+        <form id="editQuestionForm"
+              th:action="@{'/wbs/' + ${categoryId} + '/questions/' + ${questionId}}"
+              th:object="${questionForm}"
+              method="post"
+              class="wbs-question-form">
+
+            <div class="wbs-question-field">
+                <label for="questionText">Question *</label>
+                <textarea id="questionText"
+                          th:field="*{text}"
+                          required
+                          class="wbs-question-textarea"></textarea>
+            </div>
+
+            <div class="wbs-question-field">
+                <label for="questionInfo">Additional Information (Optional)</label>
+                <textarea id="questionInfo"
+                          th:field="*{info}"
+                          class="wbs-question-textarea"></textarea>
+            </div>
+
+            <p class="wbs-question-branch-heading">Next Question: <strong>YES</strong></p>
+            <div class="wbs-question-branch-box">
+                <div class="wbs-question-branch">
+                    <div class="wbs-question-yes-no-left">
+                        <label for="yesNextQuestionId">Next Question</label>
+                        <select id="yesNextQuestionId"
+                                th:field="*{yesNextQuestionId}"
+                                class="wbs-question-select">
+                            <option value="">Select Next Question</option>
+                            <option th:each="question : ${availableQuestions}"
+                                    th:value="${question.id}"
+                                    th:text="${question.text}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="wbs-question-yes-no-right">
+                        <div class="wbs-question-field-inner">
+                            <label for="yesOutcomeComplexity">Set Final Outcome</label>
+                            <select id="yesOutcomeComplexity"
+                                    th:field="*{yesOutcomeComplexity}"
+                                    class="wbs-question-select">
+                                <option value="">Select Complexity</option>
+                                <option value="COMPLEX">Complex</option>
+                                <option value="NON_COMPLEX">Non-Complex</option>
+                            </select>
+                        </div>
+                        <div class="wbs-question-field-inner">
+                            <label for="yesOutcomeExplanation">Outcome explanation</label>
+                            <textarea id="yesOutcomeExplanation"
+                                      th:field="*{yesOutcomeExplanation}"
+                                      class="wbs-question-inner-textarea"
+                                      placeholder="Explanation shown when this outcome is reached"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="wbs-question-branch-heading">Next Question: <strong>NO</strong></p>
+            <div class="wbs-question-branch-box">
+                <div class="wbs-question-branch">
+                    <div class="wbs-question-yes-no-left">
+                        <label for="noNextQuestionId">Next Question</label>
+                        <select id="noNextQuestionId"
+                                th:field="*{noNextQuestionId}"
+                                class="wbs-question-select">
+                            <option value="">Select Next Question</option>
+                            <option th:each="question : ${availableQuestions}"
+                                    th:value="${question.id}"
+                                    th:text="${question.text}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="wbs-question-yes-no-right">
+                        <div class="wbs-question-field-inner">
+                            <label for="noOutcomeComplexity">Set Final Outcome</label>
+                            <select id="noOutcomeComplexity"
+                                    th:field="*{noOutcomeComplexity}"
+                                    class="wbs-question-select">
+                                <option value="">Select Complexity</option>
+                                <option value="COMPLEX">Complex</option>
+                                <option value="NON_COMPLEX">Non-Complex</option>
+                            </select>
+                        </div>
+                        <div class="wbs-question-field-inner">
+                            <label for="noOutcomeExplanation">Outcome explanation</label>
+                            <textarea id="noOutcomeExplanation"
+                                      th:field="*{noOutcomeExplanation}"
+                                      class="wbs-question-inner-textarea"
+                                      placeholder="Explanation shown when this outcome is reached"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+        <div class="wbs-question-actions-row">
+
+            <form th:action="@{'/wbs/' + ${categoryId} + '/questions/' + ${questionId} + '/delete'}"
+                  method="post"
+                  class="wbs-question-delete-form">
+                <button type="submit"
+                        class="wbs-question-btn wbs-question-btn-delete">
+                    Delete
+                </button>
+            </form>
+
+            <div class="wbs-question-actions-right">
+                <button type="submit"
+                        form="editQuestionForm"
+                        class="wbs-question-btn wbs-question-btn-primary">
+                    Save
+                </button>
+
+                <a th:href="@{'/wbs/' + ${categoryId} + '/questions'}"
+                   class="wbs-question-btn wbs-question-btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>
