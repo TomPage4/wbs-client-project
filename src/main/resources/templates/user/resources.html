@@ -12,10 +12,14 @@
 
     <section class="resources-section">
 
-        <h1 class="resources-title">Resources</h1>
-        <p class="resources-intro">
-            Browse helpful links and documentation related to this tool.
-        </p>
+        <div class="resources-header">
+            <div>
+                <h1 class="resources-title">Resources</h1>
+                <p class="resources-intro">
+                    Browse helpful links and documentation related to this tool.
+                </p>
+            </div>
+        </div>
 
         <form method="get"
               th:action="@{/resources}"
@@ -23,11 +27,11 @@
 
             <div class="filters-row">
 
-                <div class="filter-group">
+                <div class="filter-group filter-group-wide">
                     <span class="filter-label">Search</span>
                     <input type="text"
                            name="searchResources"
-                           class="resources-search-input"
+                           class="resources-search-input resources-search-wide"
                            placeholder="Search title"
                            th:value="${searchResources}">
                 </div>
@@ -38,7 +42,7 @@
                         Apply
                     </button>
                     <a href="/resources"
-                       class="resources-btn resources-btn-secondary">
+                       class="resources-btn resources-btn-primary">
                         Clear
                     </a>
                 </div>
