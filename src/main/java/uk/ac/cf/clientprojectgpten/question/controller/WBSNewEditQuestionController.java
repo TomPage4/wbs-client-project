@@ -59,7 +59,7 @@ public class WBSNewEditQuestionController {
         String categoryName = wbsNewEditQuestionService.getCategoryName(categoryId);
 
         List<Question> allQuestions = wbsViewQuestionRepository.findByCategoryId(categoryId);
-        
+
         List<Question> availableQuestions = wbsNewEditQuestionService.findAvailableQuestions(allQuestions, questionId);
 
         model.addAttribute("categoryId", categoryId);
