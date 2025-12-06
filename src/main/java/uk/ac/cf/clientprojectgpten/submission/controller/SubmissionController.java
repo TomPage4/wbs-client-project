@@ -13,6 +13,7 @@ import uk.ac.cf.clientprojectgpten.submission.repository.QuestionnaireSubmission
 import uk.ac.cf.clientprojectgpten.submission.service.RecommendationService;
 import uk.ac.cf.clientprojectgpten.submission.repository.SubmissionAnswerRepository;
 import uk.ac.cf.clientprojectgpten.submission.service.SubmissionService;
+import uk.ac.cf.clientprojectgpten.submission.service.SubmissionViewService;
 
 import java.io.IOException;
 import java.text.DateFormat;
@@ -25,32 +26,12 @@ import java.util.List;
 @AllArgsConstructor
 public class SubmissionController {
 
-    private final RecommendationService recommendationService;
-    private final QuestionnaireSubmissionRepository questionnaireSubmissionRepository;
-    private final SubmissionAnswerRepository submissionAnswerRepository;
     private final SubmissionService submissionService;
+    private final SubmissionViewService submissionViewService;
 
     @GetMapping("/{submissionId}/complete")
     public String completeSubmissionGet(@PathVariable Long submissionId, Model model) {
-
-        QuestionnaireSubmission submission = questionnaireSubmissionRepository.findById(submissionId)
-                .orElseThrow(() -> new IllegalArgumentException("Submission not found: " + submissionId));
-
-        if (submission.getFinalOutcome() == null) {
-            throw new IllegalStateException("Submission " + submissionId + " has no final outcome yet");
-        }
-
-        Long outcomeId = submission.getFinalOutcome().getId();
-
-        RecommendationResultDTO result = recommendationService.createRecommendation(outcomeId, submissionId);
-
-        List<SubmissionAnswer> answers = submissionAnswerRepository.findByQuestionnaireSubmissionIdOrderByAnswerOrderAsc(submissionId);
-
-        model.addAttribute("recommendation", result);
-        model.addAttribute("submission", submission);
-        model.addAttribute("categoryName", submission.getCategory().getName());
-        model.addAttribute("answers", answers);
-
+        submissionViewService.populateModelForSubmission(submissionId, model);
         return "result";
     }
 

@@ -2,6 +2,7 @@
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       layout:decorate="~{base}">
 <head>
     <meta charset="UTF-8">
@@ -62,7 +63,6 @@
                            th:value="${minDate}">
                 </div>
 
-                <!-- To date -->
                 <div class="filter-group">
                     <span class="filter-label">To date</span>
                     <input type="date"
@@ -124,8 +124,15 @@
                 <td th:text="${row.category}"></td>
                 <td th:text="${row.completionDate != null ? row.completionDate : '-'}"></td>
                 <td>
-                    <a th:href="@{'/submissions/' + ${row.submissionId} + '/complete'}"
-                       class="previous-submissions-view-link">
+                    <a sec:authorize="hasRole('HOSPITAL_USER')"
+                    th:href="@{/submissions/{id}/complete(id=${row.submissionId})}"
+                    class="previous-submissions-view-link">
+                        View
+                    </a>
+
+                    <a sec:authorize="hasAnyRole('HOSPITAL_ADMIN', 'WBS_ADMIN')"
+                    th:href="@{/admin/submissions/{id}/complete(id=${row.submissionId})}"
+                    class="previous-submissions-view-link">
                         View
                     </a>
                 </td>
