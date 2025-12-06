@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title>WBS Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div layout:fragment="header_actions" class="header-nav-items">
+    <a th:href="@{/resources}" class="nav-link header-btn">Resources</a>
+</div>
+
+<div layout:fragment="content" class="question-page">
+
+    <section class="question-card" style="max-width: 900px;">
+
+        <header class="question-card-header">
+            <h1 class="question-text wbs-title">
+                WBS Dashboard
+            </h1>
+
+            <div class="nav-anchor-links">
+                <a href="#quick-links">Quick links</a>
+                <a href="#data-summary">Data Summary</a>
+                <a href="#trends">Trends</a>
+                <a href="#category-insights">Category Insights</a>
+                <a href="#hospital-insights">Hospital Insights</a>
+            </div>
+        </header>
+
+        <section class="question-body" style="border-top: none; padding-top: 0;">
+
+            <div id="quick-links">
+                <h2 class="section-header">Quick links:</h2>
+                <div class="category-grid">
+                    <a th:href="@{/wbs/view-questions}" class="category-btn">
+                        <span class="category-title">Manage Categories / Questions</span>
+                        <span class="category-desc">Edit question flow and logic.</span>
+                    </a>
+                    <a href="#" class="category-btn">
+                        <span class="category-title">Manage Hospitals</span>
+                        <span class="category-desc">Add or remove hospital access.</span>
+                    </a>
+                    <a th:href="@{/wbs/special-cases}" class="category-btn">
+                        <span class="category-title">Manage Special Cases</span>
+                        <span class="category-desc">Configure custom rule overrides.</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="data-summary">
+                <h2 class="section-header">Data Summary:</h2>
+                <div class="category-grid">
+                    <div class="data-summary-card">
+                        <span class="data-number" th:text="${totalCount}">0</span>
+                        <span class="category-desc">Total Completed Assessments</span>
+                    </div>
+                    <div class="data-summary-card">
+                        <span class="data-number" th:text="${complexCount}">0</span>
+                        <span class="category-desc">Complex Outcomes</span>
+                    </div>
+                    <div class="data-summary-card">
+                        <span class="data-number" th:text="${specialCaseCount}">0</span>
+                        <span class="category-desc">Special Case Triggered</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trends" style="margin-top: 60px; text-align: center; color: #999;">
+                <p>-- Graphs & Insights Placeholder --</p>
+            </div>
+
+        </section>
+
+    </section>
+</div>
+
+</body>
+</html>

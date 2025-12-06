@@ -10,6 +10,8 @@ html, body {
 }
 
 
+
+
 body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background: #ffffff;
@@ -376,4 +378,79 @@ body.education-mode .welsh-text {
 
 body.education-mode .notification ul li {
     color: #ffffff !important;
+}
+
+/* --- WBS Dashboard Specific Styles --- */
+.wbs-title {
+    font-size: 40px !important;
+    line-height: 1;
+    color: #000000 !important;
+    font-weight: 800;
+    margin-bottom: 25px;
+    display: block;
+}
+
+.nav-anchor-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+    padding-bottom: 0;
+}
+
+.nav-anchor-links a {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    text-decoration: none;
+
+    border-right: 1px solid #bbb;
+    transition: all 0.2s ease;
+    padding: 8px 0;
+}
+
+.nav-anchor-links a:first-child {
+    border-left: 1px solid #bbb;
+}
+
+.nav-anchor-links a:hover {
+    color: #b80010;
+    background-color: #fff5f5;
+}
+
+.section-header {
+    font-size: 20px;
+    font-weight: 600;
+    color: #b80010;
+    margin-top: 30px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+}
+
+/* 6. Data Summary 卡片 */
+.data-summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    border: 1px solid #b31b1b;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #222;
+    min-height: 120px;
+    cursor: default;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.data-number {
+    font-weight: 700;
+    font-size: 36px;
+    color: #222;
+    margin-bottom: 8px;
+    display: block;
 }
