@@ -1041,3 +1041,101 @@ h1 {
     margin-top: 0.2rem;
     font-size: 1.2rem;
 }
+
+.mermaidToolTip {
+    display: none;
+}
+
+.wbs-resource-edit-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.wbs-resource-edit-title {
+    font-size: 2.1rem;
+    margin: 0 0 1.25rem;
+    font-weight: 700;
+}
+
+.wbs-resource-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.wbs-resource-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.wbs-resource-field label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.wbs-resource-textarea {
+    width: 100%;
+    min-height: 65px;
+    padding: 0.55rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cccccc;
+    font-family: var(--font);
+    resize: vertical;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.wbs-resource-actions-row {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wbs-resource-actions-right{
+    display: flex;
+    gap: 0.75rem;
+}
+
+.wbs-resource-btn {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wbs-resource-btn-primary {
+    background-color: #1A171B;
+    color: #ffffff;
+}
+.wbs-resource-btn-primary:hover {
+    background-color: #413F42;
+}
+
+.wbs-resource-btn-delete {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+.wbs-resource-btn-delete:hover {
+    background-color: #8a000b;
+}
+
+.wbs-resource-new-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.wbs-resource-new-title {
+    font-size: 2.1rem;
+    margin: 0 0 1.25rem;
+    font-weight: 700;
+}
