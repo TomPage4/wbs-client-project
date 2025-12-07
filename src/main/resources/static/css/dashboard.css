@@ -398,7 +398,6 @@ body.education-mode .notification ul li {
     margin-bottom: 20px;
     padding-bottom: 0;
 }
-
 .nav-anchor-links a {
     flex: 1;
     text-align: center;
@@ -406,7 +405,6 @@ body.education-mode .notification ul li {
     font-weight: 600;
     color: #666;
     text-decoration: none;
-
     border-right: 1px solid #bbb;
     transition: all 0.2s ease;
     padding: 8px 0;
@@ -431,7 +429,6 @@ body.education-mode .notification ul li {
     align-items: center;
 }
 
-/* 6. Data Summary 卡片 */
 .data-summary-card {
     display: flex;
     flex-direction: column;
@@ -453,4 +450,89 @@ body.education-mode .notification ul li {
     color: #222;
     margin-bottom: 8px;
     display: block;
+}
+
+/* --- Charts Section Styles --- */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.chart-card {
+    border: 1px solid #b31b1b;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+}
+
+.chart-header-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+@media (min-width: 992px) {
+    .chart-header-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.chart-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+    margin: 0;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.chart-select, .chart-input {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #555;
+    background-color: #fff;
+    height: 30px;
+}
+
+.chart-input {
+    width: 140px;
+}
+
+.hidden {
+    display: none;
+}
+
+.chart-select:focus, .chart-input:focus {
+    outline: none;
+    border-color: #b80010;
+}
+
+.chart-canvas-container {
+    position: relative;
+    flex: 1;
+    min-height: 300px;
+    width: 100%;
+}
+.three-column-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
 }

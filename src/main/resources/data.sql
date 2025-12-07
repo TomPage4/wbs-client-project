@@ -185,3 +185,45 @@ INSERT IGNORE INTO resource (
           (1, 'Welsh Blood Service', 'https://en.wikipedia.org/wiki/Welsh_Blood_Service', '2025-01-02 09:10:00'),
           (2, 'Blood', 'https://en.wikipedia.org/wiki/Blood', '2025-01-02 09:10:00'),
           (3, 'ABO', 'https://en.wikipedia.org/wiki/ABO_blood_group_system', '2025-01-02 09:10:00')
+
+INSERT INTO hospital (id, name, address, created_at, updated_at) VALUES
+(101, 'University Hospital of Wales', 'Heath Park, Cardiff', NOW(), NOW()),
+(102, 'Morriston Hospital', 'Heol Maes Eglwys, Swansea', NOW(), NOW()),
+(103, 'Royal Gwent Hospital', 'Cardiff Road, Newport', NOW(), NOW());
+
+INSERT INTO user_account (id, email, password, first_name, last_name, user_role, hospital_id, created_at, updated_at) VALUES
+    (101, 'doctor@test.com', 'password', 'John', 'Doe', 'HOSPITAL_USER', 101, NOW(), NOW());
+
+INSERT INTO category (id, name, description, created_at, updated_at) VALUES
+                                                                         (101, 'ABO/Rh Discrepancies', 'Issues with blood grouping results.', NOW(), NOW()),
+                                                                         (102, 'Antibody Identification', 'Complex antibody screens.', NOW(), NOW());
+
+INSERT INTO outcome (id, category_id, default_explanation, complexity, created_at, updated_at) VALUES
+                                                                                                   (101, 101, 'Sample requires reference lab investigation.', 'COMPLEX', NOW(), NOW()),
+                                                                                                   (102, 101, 'Resolve locally using repeat testing.', 'NON_COMPLEX', NOW(), NOW());
+
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 102, true, DATE_SUB(NOW(), INTERVAL 30 DAY), NOW(), NOW()), -- Cardiff, Edu, Non-Complex
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 101, true, DATE_SUB(NOW(), INTERVAL 29 DAY), NOW(), NOW()), -- Cardiff, Edu, Complex
+                                                                                                                                                                    (102, 101, 101, 'COMPLETED', 102, true, DATE_SUB(NOW(), INTERVAL 28 DAY), NOW(), NOW()); -- Swansea, Edu, Non-Complex
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                    (102, 101, 101, 'COMPLETED', 102, false, DATE_SUB(NOW(), INTERVAL 21 DAY), NOW(), NOW()), -- Swansea, Live, Non-Complex
+                                                                                                                                                                    (102, 101, 101, 'COMPLETED', 102, false, DATE_SUB(NOW(), INTERVAL 21 DAY), NOW(), NOW()), -- Swansea, Live, Non-Complex
+                                                                                                                                                                    (102, 101, 101, 'COMPLETED', 101, false, DATE_SUB(NOW(), INTERVAL 20 DAY), NOW(), NOW()), -- Swansea, Live, Complex
+                                                                                                                                                                    (103, 101, 101, 'COMPLETED', 102, false, DATE_SUB(NOW(), INTERVAL 20 DAY), NOW(), NOW()); -- Newport, Live, Non-Complex
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 101, false, DATE_SUB(NOW(), INTERVAL 14 DAY), NOW(), NOW()), -- Cardiff, Live, Complex
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 101, false, DATE_SUB(NOW(), INTERVAL 14 DAY), NOW(), NOW()), -- Cardiff, Live, Complex
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 101, false, DATE_SUB(NOW(), INTERVAL 13 DAY), NOW(), NOW()), -- Cardiff, Live, Complex
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 102, false, DATE_SUB(NOW(), INTERVAL 12 DAY), NOW(), NOW()); -- Cardiff, Live, Non-Complex
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                    (103, 101, 101, 'COMPLETED', 102, false, DATE_SUB(NOW(), INTERVAL 5 DAY), NOW(), NOW()),  -- Newport, Live, Non-Complex
+                                                                                                                                                                    (103, 101, 101, 'COMPLETED', 101, false, DATE_SUB(NOW(), INTERVAL 4 DAY), NOW(), NOW()),  -- Newport, Live, Complex
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 102, true,  DATE_SUB(NOW(), INTERVAL 3 DAY), NOW(), NOW()),  -- Cardiff, Edu, Non-Complex
+                                                                                                                                                                    (102, 101, 101, 'COMPLETED', 101, false, DATE_SUB(NOW(), INTERVAL 2 DAY), NOW(), NOW()),  -- Swansea, Live, Complex
+
+                                                                                                                                                                    (101, 101, 101, 'COMPLETED', 102, false, DATE_SUB(NOW(), INTERVAL 1 DAY), NOW(), NOW());  -- Cardiff, Live, Non-Complex
