@@ -1,6 +1,7 @@
 package uk.ac.cf.clientprojectgpten.submission.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import uk.ac.cf.clientprojectgpten.outcome.model.Complexity;
@@ -52,4 +53,10 @@ public interface QuestionnaireSubmissionRepository extends JpaRepository<Questio
         ORDER BY date ASC
     """, nativeQuery = true)
     List<Map<String, Object>> getUsageTrend(@Param("startDate") String startDate);
+
+    List<QuestionnaireSubmission> findBySubmissionStatusAndHospital(
+            SubmissionStatus status,
+            Hospital hospital
+    );
+
 }

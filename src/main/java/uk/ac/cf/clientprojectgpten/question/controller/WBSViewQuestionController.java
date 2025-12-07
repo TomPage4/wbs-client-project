@@ -16,7 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 public class WBSViewQuestionController {
 
-    WBSViewQuestionService wbsViewQuestionService;
+    private final WBSViewQuestionService wbsViewQuestionService;
 
     @GetMapping("/{categoryId}/questions")
     public String showQuestions(

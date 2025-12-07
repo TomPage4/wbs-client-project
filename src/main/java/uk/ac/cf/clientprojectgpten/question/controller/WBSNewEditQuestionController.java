@@ -28,8 +28,7 @@ public class WBSNewEditQuestionController {
         WBSNewEditQuestionDTO form = new WBSNewEditQuestionDTO();
         String categoryName = wbsNewEditQuestionService.getCategoryName(categoryId);
 
-        List<Question> availableQuestions =
-                wbsViewQuestionRepository.findByCategoryId(categoryId);
+        List<Question> availableQuestions = wbsViewQuestionRepository.findByCategoryId(categoryId);
 
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("category", categoryName);
@@ -55,16 +54,12 @@ public class WBSNewEditQuestionController {
     ) {
 
         WBSNewEditQuestionDTO form = wbsNewEditQuestionService.buildEditForm(questionId);
+
         String categoryName = wbsNewEditQuestionService.getCategoryName(categoryId);
 
         List<Question> allQuestions = wbsViewQuestionRepository.findByCategoryId(categoryId);
 
-        List<Question> availableQuestions = new ArrayList<>();
-        for (Question question : allQuestions) {
-            if (!question.getId().equals(questionId)) {
-                availableQuestions.add(question);
-            }
-        }
+        List<Question> availableQuestions = wbsNewEditQuestionService.findAvailableQuestions(allQuestions, questionId);
 
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("questionId", questionId);

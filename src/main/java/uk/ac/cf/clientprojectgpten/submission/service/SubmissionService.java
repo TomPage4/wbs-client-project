@@ -11,7 +11,6 @@ import uk.ac.cf.clientprojectgpten.submission.repository.QuestionnaireSubmission
 import uk.ac.cf.clientprojectgpten.submission.repository.SubmissionAnswerRepository;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import com.lowagie.text.pdf.PdfWriter;

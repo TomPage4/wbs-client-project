@@ -12,6 +12,8 @@ import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.question.repository.WBSViewQuestionRepository;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -248,5 +250,17 @@ public class WBSNewEditQuestionService {
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new RuntimeException("Category not found"));
         return category.getName();
+    }
+
+    public List<Question> findAvailableQuestions(List<Question> allQuestions, Long questionId) {
+
+        List<Question> availableQuestions = new ArrayList<>();
+        for (Question question : allQuestions) {
+            if (!question.getId().equals(questionId)) {
+                availableQuestions.add(question);
+            }
+        }
+
+        return availableQuestions;
     }
 }
