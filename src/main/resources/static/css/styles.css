@@ -1014,3 +1014,100 @@ h1 {
 .wbs-question-btn-delete:hover {
     background-color: #8a000b;
 }
+
+.wbs-category-new-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.wbs-category-new-title {
+    font-size: 2.1rem;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.wbs-category-new-intro {
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+    color: #444444;
+}
+
+.wbs-category-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.wbs-category-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.wbs-category-field label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.wbs-category-input {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cccccc;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.wbs-category-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 0.55rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cccccc;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.wbs-category-actions-row {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wbs-category-actions-right {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.wbs-category-btn {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wbs-category-btn-primary {
+    background-color: #1A171B;
+    color: #ffffff;
+}
+
+.wbs-category-cancel {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.wbs-category-btn-primary:hover {
+    background-color: #413F42;
+}
