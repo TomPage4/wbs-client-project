@@ -24,4 +24,40 @@ public class WBSNewEditCategoryService {
 
         return categoryRepository.save(newCategory);
     }
+
+    public Category buildEditForm(Long categoryId) {
+
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new IllegalArgumentException("Category not found"));
+
+        Category returnedCategory = new Category();
+
+        returnedCategory.setName(category.getName());
+        returnedCategory.setDescription(category.getDescription());
+
+        return returnedCategory;
+    }
+
+    public void updateCategory(
+            Long categoryId,
+            Category form
+    ) {
+
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new IllegalArgumentException("Category not found"));
+
+        category.setName(form.getName());
+        category.setDescription(form.getDescription());
+        category.setUpdatedAt(LocalDateTime.now());
+
+        categoryRepository.save(category);
+    }
+
+    public void deleteQuestion(Long categoryId) {
+
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new IllegalArgumentException("Category not found"));
+
+        categoryRepository.delete(category);
+    }
 }

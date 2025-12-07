@@ -1111,3 +1111,34 @@ h1 {
 .wbs-category-btn-primary:hover {
     background-color: #413F42;
 }
+
+.wbs-category-edit-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.wbs-category-edit-title {
+    font-size: 2.1rem;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.wbs-category-edit-intro {
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+    color: #444444;
+}
+
+.wbs-category-delete-form {
+    margin: 0;
+}
+
+.wbs-category-btn-delete {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.wbs-category-btn-delete:hover {
+    background-color: #8a000b;
+}

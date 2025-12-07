@@ -3,10 +3,7 @@ package uk.ac.cf.clientprojectgpten.category.controller;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import uk.ac.cf.clientprojectgpten.category.model.Category;
 import uk.ac.cf.clientprojectgpten.category.service.WBSNewEditCategoryService;
 
@@ -31,6 +28,40 @@ public class WBSNewEditCategoryController {
     ) {
 
         wbsNewEditCategoryService.createQuestion(categoryForm);
+        return "redirect:/wbs/categories";
+    }
+
+    @GetMapping("/categories/{categoryId}/edit")
+    public String editCategory(
+            @PathVariable Long categoryId,
+            Model model
+    ) {
+
+        Category categoryForm = wbsNewEditCategoryService.buildEditForm(categoryId);
+
+        model.addAttribute("categoryForm", categoryForm);
+
+        return "wbs/edit-category";
+    }
+
+    @PostMapping("/categories/{categoryId}")
+    public String updateCategory(
+            @PathVariable Long categoryId,
+            @ModelAttribute("categoryForm") Category categoryForm
+    ) {
+
+        wbsNewEditCategoryService.updateCategory(categoryId, categoryForm);
+
+        return "redirect:/wbs/categories";
+    }
+
+    @PostMapping("/categories/{categoryId}/delete")
+    public String deleteCategory(
+            @PathVariable Long categoryId
+    ) {
+
+        wbsNewEditCategoryService.deleteQuestion(categoryId);
+
         return "redirect:/wbs/categories";
     }
 }
