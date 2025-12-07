@@ -7,6 +7,7 @@
     <title layout:fragment="title">Base</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}" />
     <link rel="stylesheet" th:href="@{/css/dashboard.css}" />
+    <link rel="icon" th:href="@{/images/favicon.png}" sizes="any">
 </head>
 <body>
 
@@ -22,8 +23,15 @@
             <div layout:fragment="header_actions" class="header-actions">
                 <a th:href="@{/resources}">Resources</a>
 
-                <a th:href="@{/user/previous-submissions}"
-                   sec:authorize="hasRole('USER')">Previous Submissions</a>
+                <a sec:authorize="hasRole('HOSPITAL_USER')"
+                   th:href="@{/submissions}">
+                    Previous Submissions
+                </a>
+
+                <a sec:authorize="hasAnyRole('HOSPITAL_ADMIN')"
+                   th:href="@{/admin/submissions}">
+                    Previous Submissions
+                </a>
 
             </div>
         </div>

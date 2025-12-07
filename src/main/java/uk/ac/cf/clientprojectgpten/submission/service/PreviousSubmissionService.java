@@ -1,12 +1,17 @@
 package uk.ac.cf.clientprojectgpten.submission.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.clientprojectgpten.category.model.Category;
+import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.submission.dto.PreviousSubmissionDTO;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
 import uk.ac.cf.clientprojectgpten.submission.model.SubmissionStatus;
 import uk.ac.cf.clientprojectgpten.submission.repository.QuestionnaireSubmissionRepository;
+import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
+import uk.ac.cf.clientprojectgpten.user.security.CustomUserDetails;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -27,7 +32,9 @@ public class PreviousSubmissionService {
             String maxDate,
             List<String> categories
     ) {
-        List<QuestionnaireSubmission> submissions = questionnaireSubmissionRepository.findBySubmissionStatus(SubmissionStatus.COMPLETED);
+        Hospital hospital = getCurrentUserHospital();
+
+        List<QuestionnaireSubmission> submissions = questionnaireSubmissionRepository.findBySubmissionStatusAndHospital(SubmissionStatus.COMPLETED, hospital);
 
         LocalDate min = null;
         LocalDate max = null;
@@ -176,5 +183,23 @@ public class PreviousSubmissionService {
         }
 
         return available;
+    }
+
+    public Hospital getCurrentUserHospital() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated()) {
+            return null;
+        }
+
+        Object principal = auth.getPrincipal();
+
+        if (principal instanceof CustomUserDetails customerUserDetails) {
+            UserAccount user = customerUserDetails.getUser();
+            if (user != null) {
+                return user.getHospital();
+            }
+        }
+
+        return null;
     }
 }
