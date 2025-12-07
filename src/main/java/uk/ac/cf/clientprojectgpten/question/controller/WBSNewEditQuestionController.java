@@ -28,8 +28,7 @@ public class WBSNewEditQuestionController {
         WBSNewEditQuestionDTO form = new WBSNewEditQuestionDTO();
         String categoryName = wbsNewEditQuestionService.getCategoryName(categoryId);
 
-        List<Question> availableQuestions =
-                wbsViewQuestionRepository.findByCategoryId(categoryId);
+        List<Question> availableQuestions = wbsViewQuestionRepository.findByCategoryId(categoryId);
 
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("category", categoryName);
