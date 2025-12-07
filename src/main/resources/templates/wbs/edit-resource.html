@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Edit Resource</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <section class="wbs-resource-edit-container">
+
+        <h1 class="wbs-resource-edit-title">Edit Resource</h1>
+
+        <form id="editResourceForm"
+              th:action="@{'/wbs/resources/' + ${resourceId}}"
+              th:object="${resourceForm}"
+              method="post"
+              class="wbs-resource-form">
+
+            <div class="wbs-resource-field">
+                <label for="resourceTitle">Title *</label>
+                <textarea id="resourceTitle"
+                          th:field="*{title}"
+                          required
+                          class="wbs-resource-textarea"></textarea>
+            </div>
+
+            <div class="wbs-resource-field">
+                <label for="resourceUrl">URL *</label>
+                <textarea id="resourceUrl"
+                          th:field="*{url}"
+                          required
+                          class="wbs-resource-textarea"></textarea>
+            </div>
+
+        </form>
+
+        <div class="wbs-resource-actions-row">
+
+            <form th:action="@{'/wbs/resources/' + ${resourceId} + '/delete'}"
+                  method="post"
+                  class="wbs-resource-delete-form">
+                <button type="submit"
+                        class="wbs-resource-btn wbs-resource-btn-delete">
+                    Delete
+                </button>
+            </form>
+
+            <div class="wbs-resource-actions-right">
+                <button type="submit"
+                        form="editResourceForm"
+                        class="wbs-resource-btn wbs-resource-btn-primary">
+                    Save
+                </button>
+
+                <a th:href="@{'/wbs/resources'}"
+                   class="wbs-resource-btn wbs-resource-btn-primary">
+                    Cancel
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>
