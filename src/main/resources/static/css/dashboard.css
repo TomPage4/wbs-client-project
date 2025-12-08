@@ -9,17 +9,15 @@ html, body {
     height: 100%;
 }
 
-
-
-
 body {
-    /*font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;*/
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background: #ffffff;
     color: #222;
     display: flex;
     flex-direction: column;
 }
 
+/* --- Typography & Notifications --- */
 .live-mode-title {
     font-size: 40px !important;
     line-height: 1;
@@ -28,18 +26,15 @@ body {
 
 .notification {
     color: #b80010;
-    /*padding: 16px 20px;*/
     margin: 20px 0;
     border-radius: 4px;
     font-size: 14px;
 }
 
-
 .notification strong {
     color: #b80010;
     font-size: 16px;
 }
-
 
 .notification ul {
     color: #b80010;
@@ -53,7 +48,7 @@ body {
     line-height: 1.5;
 }
 
-
+/* --- Question Page Layout --- */
 .question-page {
     flex: 1;
     display: flex;
@@ -67,7 +62,7 @@ body {
     max-width: 900px;
     background: #ffffff;
     box-shadow: none;
-    padding: 10px 10px 10px;
+    padding: 10px;
 }
 
 .question-card-header {
@@ -98,7 +93,6 @@ body {
     color: #999;
 }
 
-
 .question-footer {
     display: flex;
     align-items: center;
@@ -107,6 +101,7 @@ body {
     font-size: 14px;
 }
 
+/* --- Navigation & Links --- */
 .nav-link {
     background: none;
     border: none;
@@ -120,7 +115,27 @@ body {
     text-decoration: underline;
 }
 
+.header-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
 
+.header-btn {
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+}
+
+.header-btn:hover {
+    text-decoration: underline;
+    color: #b80010;
+}
+
+/* --- Category Grid & Buttons --- */
 .category-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -128,15 +143,12 @@ body {
     margin-top: 20px;
 }
 
-
 .category-btn {
     display: flex;
     flex-direction: column;
-
     align-items: flex-start;
     justify-content: flex-start;
     text-align: left;
-
     padding: 24px;
     border: 1px solid #b31b1b;
     border-radius: 6px;
@@ -153,7 +165,6 @@ body {
     background-color: #fffbfb;
     transform: translateY(-2px);
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-
 }
 
 .category-btn:hover .category-title {
@@ -176,13 +187,29 @@ body {
     display: block;
 }
 
+.category-btn.disabled {
+    background-color: #f9f9f9;
+    border-color: #d0d0d0;
+    color: #777;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+.category-btn.disabled .category-title {
+    color: #888;
+}
+
+.category-btn.disabled .category-desc {
+    color: #aaa;
+}
+
+/* --- Resume & Action Panels --- */
 .resume-panel {
     background-color: #fff5f5;
-
     border: 1px solid #fcbdbd;
-
     color: #b80010;
-
     border-radius: 4px;
     padding: 16px;
     margin-bottom: 24px;
@@ -190,7 +217,6 @@ body {
     justify-content: space-between;
     align-items: center;
 }
-
 
 .resume-btn {
     background-color: #b80010;
@@ -208,7 +234,6 @@ body {
 .resume-btn:hover {
     background-color: #8a000c;
 }
-
 
 .discard-btn {
     background-color: transparent;
@@ -228,26 +253,6 @@ body {
     background-color: #fff0f0;
     border-color: #8a000c;
     color: #8a000c;
-}
-
-.header-actions {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-.header-btn {
-    text-decoration: none;
-    margin: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #555;
-    cursor: pointer;
-}
-
-.header-btn:hover {
-    text-decoration: underline;
-    color: #b80010;
 }
 
 .btn-education-black {
@@ -271,34 +276,13 @@ body {
     text-decoration: none;
 }
 
-
-.category-btn.disabled {
-    background-color: #f9f9f9;
-    border-color: #d0d0d0;
-    color: #777;
-    cursor: not-allowed;
-    pointer-events: none;
-    box-shadow: none;
-    opacity: 0.8;
-}
-
-.category-btn.disabled .category-title {
-    color: #888;
-}
-
-.category-btn.disabled .category-desc {
-    color: #aaa;
-}
-
 .section-divider {
     border: 0;
     height: 1px;
     background: #e0e0e0;
     margin: 20px 0;
 }
-
-
-/* Education mode*/
+/*Education mode*/
 body.education-mode {
     background-color: #b80010;
     min-height: 100vh;
@@ -371,7 +355,6 @@ body.education-mode .resume-panel strong {
     color: #b80010;
 }
 
-
 body.education-mode .welsh-text {
     color: rgba(255, 255, 255, 0.85) !important;
 }
@@ -380,7 +363,9 @@ body.education-mode .notification ul li {
     color: #ffffff !important;
 }
 
-/* --- WBS Dashboard Specific Styles --- */
+
+
+/* --- WBS Dashboard Specifics --- */
 .wbs-title {
     font-size: 40px !important;
     line-height: 1;
@@ -398,6 +383,7 @@ body.education-mode .notification ul li {
     margin-bottom: 20px;
     padding-bottom: 0;
 }
+
 .nav-anchor-links a {
     flex: 1;
     text-align: center;
@@ -421,12 +407,20 @@ body.education-mode .notification ul li {
 
 .section-header {
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     color: #b80010;
     margin-top: 30px;
     margin-bottom: 16px;
     display: flex;
     align-items: center;
+}
+
+/* --- Data Summary --- */
+.three-column-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
 }
 
 .data-summary-card {
@@ -452,8 +446,7 @@ body.education-mode .notification ul li {
     display: block;
 }
 
-/* --- Charts Section Styles --- */
-
+/* --- Charts Layout --- */
 .charts-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -469,30 +462,36 @@ body.education-mode .notification ul li {
     display: flex;
     flex-direction: column;
     min-height: 400px;
+    overflow: visible;
+    min-width: 0;
+}
+
+.chart-canvas-container {
+    position: relative;
+    flex: 1;
+    min-height: 300px;
+    width: 100%;
+    overflow: hidden;
 }
 
 .chart-header-row {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px;
     margin-bottom: 15px;
     border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
-}
-
-@media (min-width: 992px) {
-    .chart-header-row {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
+    padding-bottom: 15px;
+    position: relative;
+    z-index: 20;
 }
 
 .chart-title {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 600;
     color: #222;
     margin: 0;
+    width: 100%;
 }
 
 .chart-controls {
@@ -500,6 +499,113 @@ body.education-mode .notification ul li {
     gap: 8px;
     align-items: center;
 }
+
+.hidden {
+    display: none;
+}
+
+
+.custom-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.dropbtn {
+    background-color: white;
+    color: #555;
+    padding: 4px 10px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    height: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.dropbtn:hover {
+    border-color: #b80010;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.15);
+    z-index: 1000;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    top: 100%;
+    right: 0;
+    left: auto;
+    padding: 5px 0;
+    text-align: left;
+}
+
+.dropdown-content a {
+    color: #333;
+    padding: 8px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f3f5;
+    color: #b80010;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.sub-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.sub-dropbtn {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sub-dropdown-content {
+    display: none;
+    position: absolute;
+    right: 100%;
+    left: auto;
+    top: -5px;
+    background-color: #fff;
+    min-width: 240px;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.15);
+    z-index: 1001;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px 0;
+}
+
+.sub-dropdown:hover .sub-dropdown-content {
+    display: block;
+}
+
+
 
 .chart-select, .chart-input {
     padding: 4px 8px;
@@ -510,29 +616,30 @@ body.education-mode .notification ul li {
     background-color: #fff;
     height: 30px;
 }
-
 .chart-input {
     width: 140px;
 }
-
-.hidden {
-    display: none;
-}
-
 .chart-select:focus, .chart-input:focus {
     outline: none;
     border-color: #b80010;
 }
 
-.chart-canvas-container {
-    position: relative;
-    flex: 1;
-    min-height: 300px;
-    width: 100%;
-}
-.three-column-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 20px;
+#outcome-filter-btn,
+#usage-filter-btn,
+#outcome-period-btn,
+#usage-period-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+
+    padding: 4px 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    height: 30px;
+
+    width: auto;
+    min-width: 130px;
 }
