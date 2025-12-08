@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{wbs/layout/wbs_base}">
+
+<head>
+    <title>Manage Hospitals</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="wbs-page">
+
+    <!-- hospital list page -->
+    <div class="form-container">
+
+        <!-- page title + create button -->
+        <div class="list-header">
+            <h1>Manage Hospitals</h1>
+            <a class="btn-primary" th:href="@{/wbs/hospitals/new}">+ New</a>
+        </div>
+
+        <!-- simple search/filter -->
+        <form method="get" th:action="@{/wbs/hospitals}">
+            <input type="text"
+                   name="search"
+                   class="input-field"
+                   placeholder="Search hospitals"
+                   th:value="${search}">
+        </form>
+
+        <!-- results table -->
+        <table class="wbs-table">
+            <thead>
+            <tr>
+                <th>Hospital ID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Last updated</th>
+                <th></th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <!-- loop hospitals and show each row -->
+            <tr th:each="hospital : ${hospitals}">
+                <td th:text="'HS-' + ${hospital.id}">HS-783</td>
+                <td th:text="${hospital.name}">Hospital 1</td>
+                <td th:text="${hospital.address}">123 Cardiff Street</td>
+                <td th:text="${#temporals.format(hospital.updatedAt, 'dd/MM/yyyy')}">
+                    01/05/2025
+                </td>
+                <td>
+                    <a th:href="@{'/wbs/hospitals/' + ${hospital.id} + '/edit'}"
+                       class="btn-small">Edit</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+</body>
+</html>
