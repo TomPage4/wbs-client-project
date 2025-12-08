@@ -116,4 +116,3 @@ document.addEventListener('DOMContentLoaded', function () {
     setupBranch('yes');
     setupBranch('no');
 });
-

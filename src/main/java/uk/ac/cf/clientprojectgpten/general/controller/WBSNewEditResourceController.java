@@ -1,6 +1,7 @@
 package uk.ac.cf.clientprojectgpten.general.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +11,7 @@ import uk.ac.cf.clientprojectgpten.general.service.WBSNewEditResourceService;
 @Controller
 @RequestMapping("/wbs")
 @AllArgsConstructor
+@PreAuthorize("hasRole('WBS_ADMIN')")
 public class WBSNewEditResourceController {
 
     private final WBSNewEditResourceService wbsNewEditResourceService;
@@ -19,6 +21,9 @@ public class WBSNewEditResourceController {
             @PathVariable("resourceId") Long resourceId,
             Model model
     ) {
+        if (resourceId == null || resourceId <= 0) {
+            throw new IllegalArgumentException("Invalid resource ID");
+        }
 
         Resource form = wbsNewEditResourceService.buildEditForm(resourceId);
 
@@ -32,6 +37,10 @@ public class WBSNewEditResourceController {
             @PathVariable Long resourceId,
             @ModelAttribute("resourceForm") Resource resourceForm
     ) {
+        if (resourceId == null || resourceId <= 0) {
+            throw new IllegalArgumentException("Invalid resource ID");
+        }
+
         wbsNewEditResourceService.updateResource(resourceId, resourceForm);
         return "redirect:/wbs/resources";
     }
@@ -40,6 +49,10 @@ public class WBSNewEditResourceController {
     public String deleteResource(
             @PathVariable Long resourceId
     ) {
+        if (resourceId == null || resourceId <= 0) {
+            throw new IllegalArgumentException("Invalid resource ID");
+        }
+
         wbsNewEditResourceService.deleteResource(resourceId);
         return "redirect:/wbs/resources";
     }

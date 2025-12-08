@@ -1,6 +1,7 @@
 package uk.ac.cf.clientprojectgpten.category.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +11,7 @@ import uk.ac.cf.clientprojectgpten.category.service.WBSNewEditCategoryService;
 @Controller
 @RequestMapping("/wbs")
 @AllArgsConstructor
+@PreAuthorize("hasRole('WBS_ADMIN')")
 public class WBSNewEditCategoryController {
 
     private final WBSNewEditCategoryService wbsNewEditCategoryService;

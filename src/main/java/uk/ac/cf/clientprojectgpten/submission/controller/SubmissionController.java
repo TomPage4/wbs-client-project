@@ -32,7 +32,7 @@ public class SubmissionController {
     @GetMapping("/{submissionId}/complete")
     public String completeSubmissionGet(@PathVariable Long submissionId, Model model) {
         submissionViewService.populateModelForSubmission(submissionId, model);
-        return "result";
+        return "user/result";
     }
 
     @GetMapping("/{id}/download")
