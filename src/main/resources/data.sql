@@ -18,6 +18,9 @@ VALUES (1, 'Test', 'User', 'test@test.com', 'password', 'HOSPITAL_USER', 1, NOW(
 INSERT IGNORE INTO user_account (id, first_name, last_name, email, password, user_role, hospital_id, created_at, updated_at)
 VALUES (2, 'Test', 'Admin', 'admin@test.com', 'password', 'HOSPITAL_ADMIN', 1, NOW(), NOW());
 
+INSERT IGNORE INTO user_account (id, first_name, last_name, email, password, user_role, hospital_id, created_at, updated_at)
+VALUES (3, 'WBS', 'WBSAdmin', 'wbs@test.com', 'password', 'WBS_ADMIN', 1, NOW(), NOW());
+
 INSERT IGNORE INTO category (id, name, created_at, updated_at)
 VALUES (1, 'ABO Grouping', NOW(), NOW());
 
@@ -36,6 +39,18 @@ INSERT INTO outcome (id, category_id, default_explanation, complexity, created_a
                                                                                                           (6, 1, 'Dual population is supported by BMT/SCT information and can be managed locally.', 'NON_COMPLEX', NOW(), NOW()),
                                                                                                           (7, 1, 'Dual population is not supported by BMT/SCT information. Refer to RCI.', 'COMPLEX', NOW(), NOW());
 
+INSERT INTO outcome (id, category_id, default_explanation, complexity, created_at, updated_at) VALUES
+                                                                                                   (1, 1, 'Case can be managed locally. Dual population supported by transfusion history and no referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                   (2, 1, 'Valid ABO group with no dual population reactions. No referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                   (3, 1, 'ABO findings are explainable by patient age. Repeat testing at 6 months is advised.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                   (4, 1, 'Bone marrow / stem cell transplant history with non-identical transfusion. Refer to RCI for further investigation.', 'COMPLEX', NOW(), NOW()),
+                                                                                                   (5, 1, 'Dual population not fully explained by transfusion information. Refer to RCI.', 'COMPLEX', NOW(), NOW()),
+                                                                                                   (6, 1, 'Dual population is supported by BMT/SCT information and can be managed locally.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                   (7, 1, 'Dual population is not supported by BMT/SCT information. Refer to RCI.', 'COMPLEX', NOW(), NOW()),
+                                                                                                   (21, 2, 'Suspected variant D. Refer to RCI.', 'COMPLEX', NOW(), NOW()),
+                                                                                                   (31, 3, 'Multiple Antibodies detected.', 'COMPLEX', NOW(), NOW()),
+                                                                                                   (41, 4, 'Autoantibody interference.', 'COMPLEX', NOW(), NOW()),
+                                                                                                   (101, 101, 'Sample Error. Requires reference lab investigation.', 'COMPLEX', NOW(), NOW());
 /*
     QUESTIONS
 */
@@ -48,11 +63,11 @@ INSERT INTO question (id, category_id, text, info, is_start, created_at, updated
                                                                                          (5, 1, 'Has the patient received a Bone Marrow / Stem Cell Transplant?', NULL, 0, NOW(), NOW()),
                                                                                          (6, 1, 'Is the dual population supported by the transfusion information?', NULL, 0, NOW(), NOW()),
                                                                                          (7, 1, 'Is the dual population supported by BMT/ SCT information?', 'BMT/SCT patients have strict transfusion protocols.', 0, NOW(), NOW())
-ON DUPLICATE KEY UPDATE
-                     text      = VALUES(text),
-                     info      = VALUES(info),
-                     is_start  = VALUES(is_start),
-                     updated_at = VALUES(updated_at);
+    ON DUPLICATE KEY UPDATE
+                         text      = VALUES(text),
+                         info      = VALUES(info),
+                         is_start  = VALUES(is_start),
+                         updated_at = VALUES(updated_at);
 
 /*
     BRANCHING LOGIC
@@ -185,3 +200,62 @@ INSERT IGNORE INTO resource (
           (1, 'Welsh Blood Service', 'https://en.wikipedia.org/wiki/Welsh_Blood_Service', '2025-01-02 09:10:00'),
           (2, 'Blood', 'https://en.wikipedia.org/wiki/Blood', '2025-01-02 09:10:00'),
           (3, 'ABO', 'https://en.wikipedia.org/wiki/ABO_blood_group_system', '2025-01-02 09:10:00')
+
+
+
+-- wbs admin graphs data
+
+INSERT IGNORE INTO outcome (id, category_id, default_explanation, complexity, created_at, updated_at) VALUES
+(21, 2, 'Suspected variant D. Refer to RCI.', 'COMPLEX', NOW(), NOW()),
+(31, 3, 'Multiple Antibodies detected.', 'COMPLEX', NOW(), NOW()),
+(41, 4, 'Autoantibody interference.', 'COMPLEX', NOW(), NOW());
+
+
+INSERT IGNORE INTO special_case (id, outcome_id, updated_explanation, complexity_override, created_at, updated_at) VALUES
+(2, 5, 'Sample Label Mismatch', 'COMPLEX', NOW(), NOW()),
+(3, 21, 'Urgent: Neonatal Case', 'COMPLEX', NOW(), NOW()),
+(4, 41, 'Unknown Antibody History', 'COMPLEX', NOW(), NOW());
+
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                                             (101, 1, 1, 'COMPLETED', 1, NULL, 0, DATE_SUB(NOW(), INTERVAL 30 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 30 DAY)),
+                                                                                                                                                                                             (102, 1, 2, 'COMPLETED', 21, NULL, 0, DATE_SUB(NOW(), INTERVAL 25 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 25 DAY)),
+                                                                                                                                                                                             (103, 1, 1, 'COMPLETED', 1, NULL, 0, DATE_SUB(NOW(), INTERVAL 20 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 20 DAY)),
+                                                                                                                                                                                             (101, 1, 3, 'COMPLETED', 31, NULL, 0, DATE_SUB(NOW(), INTERVAL 14 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 14 DAY)),
+                                                                                                                                                                                             (101, 1, 4, 'COMPLETED', 41, NULL, 0, DATE_SUB(NOW(), INTERVAL 7 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 7 DAY));
+
+
+-- Trigger: History of Anti-D (SC ID 1)
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                                             (101, 1, 1, 'COMPLETED', 5, 1, 0, DATE_SUB(NOW(), INTERVAL 1 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 1 DAY)),
+                                                                                                                                                                                             (101, 1, 1, 'COMPLETED', 5, 1, 0, DATE_SUB(NOW(), INTERVAL 1 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Trigger: Sample Label Mismatch (SC ID 2)
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+    (102, 1, 1, 'COMPLETED', 5, 2, 0, DATE_SUB(NOW(), INTERVAL 1 DAY), NOW(), DATE_SUB(NOW(), INTERVAL 1 DAY));
+
+-- Trigger: Urgent: Neonatal Case (SC ID 3)
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                                             (103, 1, 2, 'COMPLETED', 21, 3, 0, NOW(), NOW(), NOW()),
+                                                                                                                                                                                             (103, 1, 2, 'COMPLETED', 21, 3, 0, NOW(), NOW(), NOW()),
+                                                                                                                                                                                             (103, 1, 2, 'COMPLETED', 21, 3, 0, NOW(), NOW(), NOW());
+
+-- Trigger: Unknown Antibody History (SC ID 4)
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+    (101, 1, 4, 'COMPLETED', 41, 4, 0, NOW(), NOW(), NOW());
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                                             (101, 1, 1, 'COMPLETED', 1, NULL, 0, NOW(), NOW(), NOW()),
+                                                                                                                                                                                             (101, 1, 1, 'COMPLETED', 2, NULL, 0, NOW(), NOW(), NOW());
+
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                                             (102, 1, 1, 'COMPLETED', 1, NULL, 0, NOW(), NOW(), NOW()),
+                                                                                                                                                                                             (102, 1, 1, 'COMPLETED', 2, NULL, 0, NOW(), NOW(), NOW()),
+                                                                                                                                                                                             (102, 1, 1, 'COMPLETED', 2, NULL, 0, NOW(), NOW(), NOW()),
+                                                                                                                                                                                             (102, 1, 1, 'COMPLETED', 3, NULL, 0, NOW(), NOW(), NOW());
+
+
+INSERT INTO questionnaire_submission (hospital_id, user_id, category_id, submission_status, final_outcome_id, applied_special_case_id, is_education, created_at, updated_at, started_at) VALUES
+                                                                                                                                                                                             (103, 1, 2, 'COMPLETED', 21, 3, 0, NOW(), NOW(), NOW()),
+                                                                                                                                                                                             (103, 1, 2, 'COMPLETED', 21, 3, 0, NOW(), NOW(), NOW());

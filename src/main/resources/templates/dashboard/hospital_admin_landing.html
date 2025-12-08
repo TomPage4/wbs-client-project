@@ -10,10 +10,10 @@
 </head>
 <body>
 
-<div layout:fragment="header_actions" class="header-nav-items">
-    <a th:href="@{/resources}" class="nav-link header-btn">
-        Resources
-    </a>
+<div layout:fragment="header_actions" class="header-right">
+
+    <a th:href="@{/resources}" class="header-link">Resources</a>
+
 </div>
 
 <div layout:fragment="content" class="question-page">
@@ -52,7 +52,7 @@
                 <div class="category-grid">
 
                     <div>
-                        <a th:href="@{/admin/previous-submissions}" class="category-btn">
+                        <a th:href="@{/admin/submissions}" class="category-btn">
                             <span class="category-title">Previous Submissions</span>
                             <span class="category-desc">View full case history with staff details</span>
                         </a>

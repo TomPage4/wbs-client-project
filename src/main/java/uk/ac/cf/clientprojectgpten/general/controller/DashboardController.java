@@ -25,7 +25,7 @@ public class DashboardController {
 
     @GetMapping({"/", "/UserLanding"})
     public String showDashboard(Model model, HttpSession session,
-                                @AuthenticationPrincipal CustomUserDetails userDetails) { // <--- 關鍵：注入登入者資訊
+                                @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         if (userDetails == null) {
             return "redirect:/login";
@@ -35,9 +35,9 @@ public class DashboardController {
         model.addAttribute("user", currentUser);
 
         if (currentUser.getUserRole() == UserRole.WBS_ADMIN) {
-            return "dashboard/wbs_landing";
+            return "forward:/wbs";
         } else if (currentUser.getUserRole() == UserRole.HOSPITAL_ADMIN) {
-            return "dashboard/hospital_landing";
+            return "forward:/admin";
         } else {
             return prepareUserDashboard(currentUser, model, session);
         }
