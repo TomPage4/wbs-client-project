@@ -45,7 +45,8 @@
 
             <form th:action="@{'/wbs/categories/' + ${categoryId} + '/delete'}"
                   method="post"
-                  class="wbs-category-delete-form">
+                  class="wbs-category-delete-form"
+                  onsubmit="return confirm('Are you sure you want to delete this category and all its questions?');">
                 <button type="submit"
                         class="wbs-category-btn wbs-category-btn-delete">
                     Delete
@@ -59,12 +60,11 @@
                     Save
                 </button>
 
-                <button class="wbs-category-btn wbs-category-btn-primary">
-                    <a th:href="@{'/wbs/categories'}"
-                    class="wbs-category-cancel">
+                <a th:href="@{'/wbs/categories'}" class="wbs-category-cancel">
+                    <button class="wbs-category-btn wbs-category-btn-primary">
                         Cancel
-                    </a>
-                </button>
+                    </button>
+                </a>
             </div>
         </div>
 

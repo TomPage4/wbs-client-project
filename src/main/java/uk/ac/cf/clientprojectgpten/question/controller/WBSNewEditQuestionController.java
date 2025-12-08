@@ -1,6 +1,7 @@
 package uk.ac.cf.clientprojectgpten.question.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -9,12 +10,12 @@ import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.question.repository.WBSViewQuestionRepository;
 import uk.ac.cf.clientprojectgpten.question.service.WBSNewEditQuestionService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 @RequestMapping("/wbs")
 @AllArgsConstructor
+@PreAuthorize("hasRole('WBS_ADMIN')")
 public class WBSNewEditQuestionController {
 
     private final WBSNewEditQuestionService wbsNewEditQuestionService;

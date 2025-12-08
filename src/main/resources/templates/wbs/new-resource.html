@@ -45,14 +45,15 @@
       <div class="wbs-resource-actions-right">
         <button type="submit"
                 form="newResourceForm"
-                class="wbs-resource-btn wbs-resource-btn-primary">
+                class="wbs-category-btn wbs-category-btn-primary">
           Create
         </button>
 
-        <a th:href="@{'/wbs/resources'}"
-           class="wbs-resource-btn wbs-resource-btn-primary">
-          Cancel
-        </a>
+        <button class="wbs-category-btn wbs-category-btn-primary">
+          <a th:href="@{'/wbs/resources'}" class="wbs-category-cancel">
+            Cancel
+          </a>
+        </button>
       </div>
     </div>
 

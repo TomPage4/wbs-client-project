@@ -42,9 +42,10 @@
 
             <form th:action="@{'/wbs/resources/' + ${resourceId} + '/delete'}"
                   method="post"
-                  class="wbs-resource-delete-form">
+                  class="wbs-resource-delete-form"
+                  onsubmit="return confirm('Are you sure you want to delete this resource?');">
                 <button type="submit"
-                        class="wbs-resource-btn wbs-resource-btn-delete">
+                        class="wbs-category-btn wbs-category-btn-delete">
                     Delete
                 </button>
             </form>
@@ -52,13 +53,14 @@
             <div class="wbs-resource-actions-right">
                 <button type="submit"
                         form="editResourceForm"
-                        class="wbs-resource-btn wbs-resource-btn-primary">
+                        class="wbs-category-btn wbs-category-btn-primary">
                     Save
                 </button>
 
-                <a th:href="@{'/wbs/resources'}"
-                   class="wbs-resource-btn wbs-resource-btn-primary">
-                    Cancel
+                <a th:href="@{'/wbs/resources'}" class="wbs-category-cancel">
+                    <button class="wbs-category-btn wbs-category-btn-primary">
+                        Cancel
+                    </button>
                 </a>
             </div>
         </div>
