@@ -1,6 +1,7 @@
 package uk.ac.cf.clientprojectgpten.specialcase.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.clientprojectgpten.outcome.model.Outcome;
 import uk.ac.cf.clientprojectgpten.outcome.repository.OutcomeRepository;
@@ -18,6 +19,7 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
+@PreAuthorize("hasRole('WBS_ADMIN')")
 public class WBSNewEditSpecialCaseService {
 
     private final SpecialCaseRepository specialCaseRepository;
@@ -25,7 +27,17 @@ public class WBSNewEditSpecialCaseService {
     private final WBSSpecialCaseDetailsService wbsSpecialCaseDetailsService;
     private final QuestionRepository questionRepository;
 
+
     public SpecialCase saveSpecialCase(SpecialCase formSpecialCase, int routeIndex) {
+
+        if (formSpecialCase == null || formSpecialCase.getOutcome() == null || formSpecialCase.getOutcome().getId() == null || formSpecialCase.getOutcome().getId() <= 0) {
+            throw new IllegalArgumentException("Invalid outcome data for special case.");
+        }
+
+        if (formSpecialCase.getUpdatedExplanation() != null
+                && formSpecialCase.getUpdatedExplanation().length() > 1000) {
+            throw new IllegalArgumentException("Updated explanation too long.");
+        }
 
         Long outcomeId = formSpecialCase.getOutcome().getId();
         Outcome outcome = outcomeRepository.findById(outcomeId)
@@ -41,6 +53,9 @@ public class WBSNewEditSpecialCaseService {
         newSpecialCase.setUpdatedAt(now);
 
         WBSSpecialCaseDetailDTO detail = wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId);
+        if (detail == null || detail.getRoutes() == null) {
+            throw new IllegalStateException("No routes available for outcome " + outcomeId);
+        }
 
         if (routeIndex < 0 || routeIndex >= detail.getRoutes().size()) {
             throw new IllegalArgumentException("Invalid route index " + routeIndex);
@@ -61,6 +76,10 @@ public class WBSNewEditSpecialCaseService {
             Long questionId = questionIds.get(i);
             Boolean expected = expectedAnswers.get(i);
 
+            if (questionId == null || questionId <= 0) {
+                throw new IllegalArgumentException("Invalid question id in route: " + questionId);
+            }
+
             Question question = questionRepository.findById(questionId)
                     .orElseThrow(() -> new IllegalArgumentException("Question not found: " + questionId));
 
@@ -78,11 +97,27 @@ public class WBSNewEditSpecialCaseService {
     }
 
     public SpecialCase findById(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Invalid special case id");
+        }
+
         return specialCaseRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
     }
 
     public SpecialCase updateSpecialCase(Long id, SpecialCase formSpecialCase) {
+
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Invalid special case id");
+        }
+        if (formSpecialCase == null) {
+            throw new IllegalArgumentException("Special case form must not be null");
+        }
+        if (formSpecialCase.getUpdatedExplanation() != null
+                && formSpecialCase.getUpdatedExplanation().length() > 1000) {
+            throw new IllegalArgumentException("Updated explanation too long.");
+        }
+
         SpecialCase existing = specialCaseRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
 
@@ -94,6 +129,11 @@ public class WBSNewEditSpecialCaseService {
     }
 
     public Long deleteAndReturnOutcomeId(Long id) {
+
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Invalid special case id");
+        }
+
         SpecialCase existing = specialCaseRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
 

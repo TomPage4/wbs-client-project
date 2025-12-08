@@ -65,8 +65,7 @@
                 <td th:text="${row.title}"></td>
                 <td th:text="${row.url}"></td>
                 <td>
-                    <a th:href="@{'/wbs/resources/' + ${row.id} + '/edit'}"
-                       class="resources-btn resources-btn-primary">
+                    <a th:href="@{'/wbs/resources/' + ${row.id} + '/edit'}" class="resources-view-link">
                         Edit
                     </a>
                 </td>

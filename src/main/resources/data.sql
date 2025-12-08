@@ -31,6 +31,15 @@ VALUES (1, 'ABO Grouping', NOW(), NOW());
 */
 
 INSERT INTO outcome (id, category_id, default_explanation, complexity, created_at, updated_at) VALUES
+                                                                                                          (1, 1, 'Case can be managed locally. Dual population supported by transfusion history and no referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (2, 1, 'Valid ABO group with no dual population reactions. No referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (3, 1, 'ABO findings are explainable by patient age. Repeat testing at 6 months is advised.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (4, 1, 'Bone marrow / stem cell transplant history with non-identical transfusion. Refer to RCI for further investigation.', 'COMPLEX', NOW(), NOW()),
+                                                                                                          (5, 1, 'Dual population not fully explained by transfusion information. Refer to RCI.', 'COMPLEX', NOW(), NOW()),
+                                                                                                          (6, 1, 'Dual population is supported by BMT/SCT information and can be managed locally.', 'NON_COMPLEX', NOW(), NOW()),
+                                                                                                          (7, 1, 'Dual population is not supported by BMT/SCT information. Refer to RCI.', 'COMPLEX', NOW(), NOW());
+
+INSERT INTO outcome (id, category_id, default_explanation, complexity, created_at, updated_at) VALUES
                                                                                                    (1, 1, 'Case can be managed locally. Dual population supported by transfusion history and no referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
                                                                                                    (2, 1, 'Valid ABO group with no dual population reactions. No referral to RCI required.', 'NON_COMPLEX', NOW(), NOW()),
                                                                                                    (3, 1, 'ABO findings are explainable by patient age. Repeat testing at 6 months is advised.', 'NON_COMPLEX', NOW(), NOW()),

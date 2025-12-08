@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<head>
+    <title layout:fragment="title">Manage Users</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+
+<body>
+
+<div layout:fragment="header_actions">
+    <a href="/resources">Resources</a>
+    <a href="/submissions">Previous Submissions</a>
+</div>
+
+<div layout:fragment="content">
+    <section class="users-section">
+        <h1 class="users-title">Manage Users</h1>
+
+        <div class="users-controls-row">
+            <button class="users-btn-primary" onclick="window.location.href='/admin/users/new'">
+                New User +
+            </button>
+
+            <div class="users-search-container">
+                <input type="text"
+                       id="userSearchInput"
+                       class="users-search-input"
+                       placeholder="Search user ID, name or email">
+            </div>
+        </div>
+
+        <!-- Sorting -->
+        <div class="users-sort-row">
+            <select id="userSortField" class="users-sort-select">
+                <option value="">Sort by</option>
+                <option value="id">ID</option>
+                <option value="firstName">First Name</option>
+                <option value="lastName">Last Name</option>
+                <option value="updatedAt">Last Updated</option>
+            </select>
+
+            <select id="userSortDir" class="users-sort-select">
+                <option value="asc">Asc</option>
+                <option value="desc">Desc</option>
+            </select>
+        </div>
+
+        <!-- Users Table -->
+        <table class="users-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Last Updated</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.firstName}"></td>
+                <td th:text="${u.lastName}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${#temporals.format(u.updatedAt, 'dd/MM/yyyy HH:mm')}"></td>
+                <td>
+                    <a th:href="@{/admin/users/{id}/edit(id=${u.id})}" class="users-btn-secondary">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<!-- JS for search + sort -->
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

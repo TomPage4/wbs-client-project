@@ -14,25 +14,65 @@
 <header class="main-header">
     <div class="header-inner">
         <div class="header-left">
-            <a th:href="@{/}">
+            <a sec:authorize="hasRole('HOSPITAL_USER')" th:href="@{/}">
+                <img th:src="@{/images/header-logo.png}" alt="WBS Logo" class="header-logo">
+            </a>
+            <a sec:authorize="hasRole('HOSPITAL_ADMIN')" th:href="@{/admin}">
+                <img th:src="@{/images/header-logo.png}" alt="WBS Logo" class="header-logo">
+            </a>
+            <a sec:authorize="hasRole('WBS_ADMIN')" th:href="@{/wbs}">
                 <img th:src="@{/images/header-logo.png}" alt="WBS Logo" class="header-logo">
             </a>
         </div>
 
         <div class="header-right">
             <div layout:fragment="header_actions" class="header-actions">
-                <a th:href="@{/resources}">Resources</a>
 
+<!--                HOSPITAL USER-->
+
+                <a sec:authorize="hasRole('HOSPITAL_USER')"
+                   th:href="@{/resources}">
+                    Resources
+                </a>
                 <a sec:authorize="hasRole('HOSPITAL_USER')"
                    th:href="@{/submissions}">
                     Previous Submissions
                 </a>
 
+<!--                HOSPITAL ADMIN-->
+
+                <a sec:authorize="hasRole('HOSPITAL_ADMIN')"
+                   th:href="@{/resources}">
+                    Resources
+                </a>
                 <a sec:authorize="hasAnyRole('HOSPITAL_ADMIN')"
                    th:href="@{/admin/submissions}">
                     Previous Submissions
                 </a>
+                <a sec:authorize="hasRole('HOSPITAL_ADMIN')"
+                   th:href="@{/admin/users}">
+                    Users
+                </a>
 
+
+<!--                WBS ADMIN-->
+
+                <a sec:authorize="hasRole('WBS_ADMIN')"
+                   th:href="@{/wbs/resources}">
+                    Resources
+                </a>
+                <a sec:authorize="hasRole('WBS_ADMIN')"
+                   th:href="@{/wbs/categories}">
+                    Categories/Questions
+                </a>
+                <a sec:authorize="hasRole('WBS_ADMIN')"
+                   th:href="@{/wbs/hospitals}">
+                    Hospitals
+                </a>
+                <a sec:authorize="hasRole('WBS_ADMIN')"
+                   th:href="@{/wbs/special-cases}">
+                    Special Cases
+                </a>
             </div>
         </div>
     </div>

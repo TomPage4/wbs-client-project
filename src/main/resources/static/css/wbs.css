@@ -1,0 +1,322 @@
+/* make page fill the screen */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* flex layout: header + main + footer */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER (old base styles) */
+.wbs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+}
+
+.wbs-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wbs-logo {
+    width: 38px;
+}
+
+.wbs-header-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+.wbs-welsh {
+    font-weight: 600;
+}
+
+.wbs-english {
+    font-size: 13px;
+}
+
+.wbs-nav a {
+    margin-left: 28px;
+    font-size: 15px;
+    text-decoration: none;
+    color: black;
+}
+
+.wbs-header-line {
+    border: none;
+    border-top: 1px solid #d4d4d4;
+    margin: 0;
+}
+
+/* main content area */
+.wbs-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 40px auto 80px;
+    padding: 0 40px;
+    flex: 1;
+}
+
+/* TABLE styling */
+.wbs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.wbs-table th {
+    background: #000;
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+}
+
+.wbs-table td {
+    border: 1px solid #c7c7c7;
+    padding: 10px;
+}
+
+/* generic inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 18px;
+    border: 1px solid #8b8b8b;
+    border-radius: 4px;
+}
+
+/* simple box for grouped sections */
+.wbs-section-box {
+    border: 1px solid #bebebe;
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+/* basic button styles */
+.button-save,
+.button-delete,
+.button-new {
+    padding: 8px 16px;
+    border-radius: 5px;
+    border: none;
+}
+
+.button-save {
+    background: #000;
+    color: #fff;
+}
+
+.button-delete {
+    background: #c42929;
+    color: white;
+}
+
+.button-new {
+    background: #000;
+    color: white;
+    float: right;
+    margin-bottom: 10px;
+}
+
+/* FOOTER base styles */
+.wbs-footer {
+    background: #b30000;
+    padding: 10px 0;
+    margin-top: 60px;
+    color: white;
+    text-align: left;
+}
+
+.wbs-footer-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 30px;
+}
+
+.footer-logo {
+    width: 32px;
+}
+
+/* content wrapper for WBS pages */
+.wbs-content-wrapper {
+    max-width: 960px;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+}
+
+/* form container and headings */
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-container h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* labels + input look */
+.form-container label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #c4c4c4;
+    border-radius: 2px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* validation messages */
+.error {
+    font-size: 12px;
+    color: #b00000;
+    margin-bottom: 8px;
+}
+
+/* box for “Hospital Admin 1” section */
+.section-box {
+    border: 1px solid #d0d0d0;
+    padding: 12px 14px;
+    margin-top: 14px;
+    margin-bottom: 18px;
+    background-color: #fafafa;
+}
+
+.section-box h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* two-column layout (first/last name) */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* right-aligned button row */
+.button-row-right {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.btn-save {
+    padding: 6px 16px;
+    font-size: 14px;
+    border: none;
+    border-radius: 2px;
+    background-color: #000000;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.btn-save:hover {
+    background-color: #333333;
+}
+
+/* small “+ New” style link */
+.new-link {
+    display: inline-block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* HEADER FIX (match Figma-style header) */
+.wbs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    height: 110px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* logo area in header */
+.wbs-header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* smaller logo image */
+.wbs-header-left img {
+    height: 70px;
+    width: auto;
+}
+
+/* main header title */
+.wbs-header-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* header nav links */
+.wbs-header-right {
+    display: flex;
+    gap: 40px;
+}
+
+.wbs-header-right a {
+    font-size: 16px;
+    color: black;
+    text-decoration: none;
+}
+
+.wbs-header-right a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER FIX (center text + stick to bottom) */
+.wbs-footer {
+    background-color: #b30000;
+    padding: 20px 10px;
+    text-align: center !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: auto;
+}
+
+.wbs-footer p {
+    margin: 0;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* final content layout tweak */
+.wbs-content {
+    max-width: 1200px;
+    margin: 40px auto 80px;
+    padding: 0 20px;
+}
+
+/* makes main grow so footer stays at bottom */
+.wbs-content {
+    flex: 1;
+}
