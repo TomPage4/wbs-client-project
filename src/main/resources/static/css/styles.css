@@ -898,23 +898,29 @@ h1 {
     color: #ffffff;
 }
 
-/* ---- New User Form ---- */
+/* Form layout */
 .users-form {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    max-width: 500px;   /* narrower to squash in the middle */
-    margin: 0 auto;     /* center horizontally */
-    padding: 1rem;      /* add inner padding for breathing room */
-    box-sizing: border-box;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 1rem;
 }
 
+/* Header */
+.users-form-header {
+    margin-bottom: 0.5rem;
+}
+
+/* Rows */
 .users-form-row {
     display: flex;
     gap: 1rem;
-    flex-wrap: wrap;    /* wrap on smaller screens */
+    flex-wrap: wrap;
 }
 
+/* Groups */
 .users-form-group {
     flex: 1;
     display: flex;
@@ -929,29 +935,31 @@ h1 {
 .users-form-group input {
     padding: 0.5rem;
     border-radius: 0.5rem;
-    border: 1px solid #cccccc;
+    border: 1px solid #ccc;
     font-size: 1rem;
-    font-family: var(--font);
     box-sizing: border-box;
 }
 
+/* Button width */
 .users-save-btn {
     margin-top: 1rem;
     width: 120px;
 }
 
-/* Cancel button next to Save */
-.users-form-buttons {
+/* Buttons row */
+.users-form-buttons-fullwidth {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.users-form-buttons-fullwidth > div {
     display: flex;
     gap: 1rem;
-    justify-content: flex-start;  /* aligns buttons to left */
-    flex-wrap: wrap;              /* wrap if screen too narrow */
 }
 
-
-.users-form-group input[type="password"] {
-    width: 100%;
-}
+/* Errors */
 .input-invalid {
     border: 2px solid #cc0000 !important;
 }
@@ -960,5 +968,20 @@ h1 {
     color: #cc0000;
     font-size: 0.85rem;
     margin-top: 0.3rem;
-    display: block;
 }
+
+/* Delete button */
+.users-btn-danger {
+    background-color: #cc0000;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.users-btn-danger:hover {
+    background-color: #a30000;
+}
+
