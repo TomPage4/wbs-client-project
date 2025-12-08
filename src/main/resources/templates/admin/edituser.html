@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<head>
+    <title layout:fragment="title">Edit User</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+
+<body>
+
+<div layout:fragment="header_actions">
+    <a href="/resources">Resources</a>
+    <a href="/submissions">Previous Submissions</a>
+</div>
+
+<div layout:fragment="content">
+    <section class="users-section">
+
+        <form th:action="@{'/admin/users/' + ${userId} + '/edit'}"
+              th:object="${userForm}"
+              method="post"
+              class="users-form"
+              novalidate>
+
+            <div class="users-form-header">
+                <h1 class="users-title">Edit User</h1>
+            </div>
+
+            <div class="users-form-row">
+                <div class="users-form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" th:field="*{firstName}" id="firstName" required />
+                    <small class="input-error"></small>
+                </div>
+
+                <div class="users-form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" th:field="*{lastName}" id="lastName" required />
+                    <small class="input-error"></small>
+                </div>
+            </div>
+
+            <div class="users-form-group">
+                <label for="email">Email</label>
+                <input type="email" th:field="*{email}" id="email" required />
+                <small class="input-error" th:text="${emailError}"></small>
+            </div>
+
+            <div class="users-form-group">
+                <label for="password">Update Password</label>
+                <input type="password" th:field="*{password}" id="password"
+                       placeholder="Leave blank to keep current password" />
+                <small class="input-error" th:text="${passwordError}"></small>
+            </div>
+
+            <div class="users-form-group">
+                <label for="confirmPassword">Confirm Updated Password</label>
+                <input type="password" th:field="*{confirmPassword}" id="confirmPassword"
+                       placeholder="Leave blank to keep current password" />
+                <small class="input-error" th:text="${passwordError}"></small>
+            </div>
+
+            <div class="users-form-buttons-fullwidth">
+                <div class="users-buttons-left">
+                    <button type="submit" class="users-btn-primary users-save-btn">Save</button>
+                    <a th:href="@{/admin/users}" class="users-btn-secondary users-save-btn">Cancel</a>
+                </div>
+
+                <div class="users-buttons-right">
+                    <button type="submit"
+                            form="deleteUserForm"
+                            class="users-btn-danger users-save-btn"
+                            onclick="return confirm('Are you sure? This will permanently delete this user.');">
+                        Delete
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+        <form id="deleteUserForm"
+              th:action="@{'/admin/users/' + ${userId} + '/delete'}"
+              method="post"
+              style="display:none;">
+        </form>
+
+    </section>
+</div>
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>
