@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div layout:fragment="header_actions" class="header-nav-items">
+    <a th:href="@{/resources}" class="nav-link header-btn">
+        Resources
+    </a>
+</div>
+
+<div layout:fragment="content" class="question-page">
+
+    <section class="question-card">
+
+        <header class="question-card-header">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h1 class="question-text live-mode-title">
+                    <strong>HOSPITAL ADMIN</strong>
+                </h1>
+            </div>
+
+            <h2 class="question-text" style="margin-bottom: 8px;">
+                Welcome, Admin
+            </h2>
+            <div style="margin-bottom: 20px;">
+                <p style="margin-bottom: 4px;">
+                    Manage your hospital's staff accounts and view detailed submission history.
+                </p>
+                <p class="welsh-text" style="font-style: italic; color: #777; font-size: 13px; margin-top: 2px;">
+                    Rheoli cyfrifon staff eich ysbyty a gweld hanes cyflwyno manwl.
+                </p>
+            </div>
+
+        </header>
+
+        <section class="question-body">
+
+            <div style="margin-top: 24px;">
+                <h2 class="question-text" style="font-size: 18px; border-bottom: none; margin-bottom: 16px;">
+                    Select an action:
+                </h2>
+
+                <div class="category-grid">
+
+                    <div>
+                        <a th:href="@{/admin/previous-submissions}" class="category-btn">
+                            <span class="category-title">Previous Submissions</span>
+                            <span class="category-desc">View full case history with staff details</span>
+                        </a>
+                    </div>
+
+                    <div>
+                        <a th:href="@{/admin/users}" class="category-btn">
+                            <span class="category-title">Manage Users</span>
+                            <span class="category-desc">Create and manage staff accounts</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </section>
+</div>
+
+</body>
+</html>

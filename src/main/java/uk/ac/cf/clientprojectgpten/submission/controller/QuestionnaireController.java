@@ -175,19 +175,16 @@ public class QuestionnaireController {
     }
 
     @PostMapping("/{submissionId}/restart")
-    public String restartQuestionnaire(@PathVariable Long submissionId, Model model) {
+    public String restartQuestionnaire(@PathVariable Long submissionId) {
 
         QuestionnaireSubmission submission = questionnaireService.getSubmission(submissionId);
 
-        Question startQuestion = questionnaireService.restartSubmission(submission);
+        // Delete submission + answers
+        questionnaireService.deleteSubmission(submission);
 
-        model.addAttribute("submission", submission);
-        model.addAttribute("question", startQuestion);
-        model.addAttribute("form", new AnswerForm());
-
-        return "questionnaire/question";
+        // Redirect
+        return "redirect:/";
     }
-
 
 
 }

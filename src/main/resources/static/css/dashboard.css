@@ -11,7 +11,7 @@ html, body {
 
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /*font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;*/
     background: #ffffff;
     color: #222;
     display: flex;
@@ -62,7 +62,7 @@ body {
 
 .question-card {
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
     background: #ffffff;
     box-shadow: none;
     padding: 10px 10px 10px;
@@ -367,4 +367,13 @@ body.education-mode .resume-panel {
 
 body.education-mode .resume-panel strong {
     color: #b80010;
+}
+
+
+body.education-mode .welsh-text {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+body.education-mode .notification ul li {
+    color: #ffffff !important;
 }

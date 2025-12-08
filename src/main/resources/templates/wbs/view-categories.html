@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Manage Question Categories</title>
+</head>
+<body>
+<div layout:fragment="content" class="wbs-categories">
+
+    <section class="wbs-categories-section">
+
+        <div class="wbs-categories-header">
+            <div>
+                <h1 class="wbs-categories-title">Manage Question Categories</h1>
+                <p class="wbs-categories-intro">Select a question category to view or edit.</p>
+            </div>
+
+            <div class="wbs-categories-header-right">
+                <a th:href="@{'/wbs/categories/new'}"
+                   class="wbs-categories-btn wbs-categories-btn-primary">
+                    + New
+                </a>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(categories)}">
+            <p>No categories available.</p>
+        </div>
+
+        <div class="wbs-categories-grid" th:if="${!#lists.isEmpty(categories)}">
+            <div th:each="category : ${categories}" class="category-card">
+                <div class="category-card-inner-line">
+                    <a th:href="@{'/wbs/categories/' + ${category.id} + '/edit'}"
+                       class="category-card-edit-btn">
+                        Edit
+                    </a>
+
+                    <p class="category-card-title"
+                       th:text="${category.name}"></p>
+
+                    <p class="category-card-description"
+                       th:text="${category.description}"></p>
+
+                    <a th:href="@{'/wbs/' + ${category.id} + '/questions'}"
+                       class="category-card-view-link">
+                        View Questions >
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>
