@@ -24,7 +24,7 @@ public class SecurityConfig {
         this.userDetailsService = userDetailsService;
     }
 
-    @Bean
+//    @Bean
 //    bring this back when not development
 //    public PasswordEncoder passwordEncoder() {
 //        // BCrypt – secure one-way hashing
@@ -32,8 +32,9 @@ public class SecurityConfig {
 //    }
 
     // use this for development
+    @Bean
     public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+        return org.springframework.security.crypto.password.NoOpPasswordEncoder.getInstance();
     }
 
     @Bean
