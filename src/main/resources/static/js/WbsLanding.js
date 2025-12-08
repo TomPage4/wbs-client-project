@@ -357,3 +357,94 @@ function renderHospitalBarChart(data) {
         }
     });
 }
+
+
+
+//export btns
+async function exportChartPDF(canvasId, fileName) {
+    if (!window.jspdf) {
+        alert("PDF library loading...");
+        return;
+    }
+
+    const originalCanvas = document.getElementById(canvasId);
+    if (!originalCanvas) return;
+
+    const scale = 3;
+
+    const highResCanvas = document.createElement('canvas');
+    highResCanvas.width = originalCanvas.width * scale;
+    highResCanvas.height = originalCanvas.height * scale;
+
+    const ctx = highResCanvas.getContext('2d');
+
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, highResCanvas.width / scale, highResCanvas.height / scale);
+
+    ctx.drawImage(originalCanvas, 0, 0);
+
+    const imgData = highResCanvas.toDataURL('image/jpeg', 1.0);
+
+    const { jsPDF } = window.jspdf;
+    const orientation = originalCanvas.width > originalCanvas.height ? 'landscape' : 'portrait';
+    const pdf = new jsPDF(orientation, 'mm', 'a4');
+
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const margin = 10; // 留邊 10mm
+
+    const maxImgWidth = pageWidth - (margin * 2);
+    const maxImgHeight = pageHeight - (margin * 2);
+
+    const imgRatio = highResCanvas.width / highResCanvas.height;
+
+    let finalWidth = maxImgWidth;
+    let finalHeight = finalWidth / imgRatio;
+
+    if (finalHeight > maxImgHeight) {
+        finalHeight = maxImgHeight;
+        finalWidth = finalHeight * imgRatio;
+    }
+
+    const xOffset = (pageWidth - finalWidth) / 2;
+    const yOffset = (pageHeight - finalHeight) / 2;
+
+    pdf.addImage(imgData, 'JPEG', xOffset, yOffset, finalWidth, finalHeight);
+    pdf.save(`${fileName}.pdf`);
+}
+
+function exportChartCSV(chartInstance, fileName) {
+    if (!chartInstance) {
+        console.error("Chart instance not found");
+        return;
+    }
+
+    let csvContent = "data:text/csv;charset=utf-8,";
+    const data = chartInstance.data;
+
+    let header = ["Label"];
+    data.datasets.forEach(dataset => {
+        header.push(dataset.label ? `"${dataset.label}"` : "Value");
+    });
+    csvContent += header.join(",") + "\r\n";
+
+    let labels = data.labels;
+    labels.forEach((label, index) => {
+        let row = [`"${label}"`];
+
+        data.datasets.forEach(dataset => {
+            let value = dataset.data[index];
+            row.push(value);
+        });
+        csvContent += row.join(",") + "\r\n";
+    });
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `${fileName}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}

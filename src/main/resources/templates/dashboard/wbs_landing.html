@@ -9,13 +9,14 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.1/dist/chartjs-adapter-moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
 </head>
 <body>
 
-<div layout:fragment="header_actions" class="header-nav-items">
-    <a th:href="@{/resources}" class="nav-link header-btn">Resources</a>
-</div>
+<!--<div layout:fragment="header_actions" class="header-nav-items">-->
+<!--    <a th:href="@{/resources}" class="nav-link header-btn">Resources</a>-->
+<!--</div>-->
 
 <div layout:fragment="content" class="question-page">
 
@@ -27,7 +28,7 @@
                 <a href="#quick-links">Quick links</a>
                 <a href="#data-summary">Data Summary</a>
                 <a href="#trends">Trends and Graphs</a>
-                <a href="#category-insights">Category Insights</a>
+                <a href="#category-referral-insights">Category and Referral</a>
                 <a href="#hospital-insights">Hospital Insights</a>
             </div>
         </header>
@@ -37,18 +38,22 @@
             <div id="quick-links">
                 <h2 class="section-header">Quick links:</h2>
                 <div class="three-column-grid">
-                    <a th:href="@{/wbs/view-questions}" class="category-btn">
+
+                    <a th:href="@{/wbs/categories}" class="category-btn">
                         <span class="category-title">Manage Categories / Questions</span>
                         <span class="category-desc">Edit question flow and logic.</span>
                     </a>
-                    <a href="#" class="category-btn">
+
+                    <a th:href="@{/wbs/hospitals}" class="category-btn">
                         <span class="category-title">Manage Hospitals</span>
                         <span class="category-desc">Add or remove hospital access.</span>
                     </a>
+
                     <a th:href="@{/wbs/special-cases}" class="category-btn">
                         <span class="category-title">Manage Special Cases</span>
                         <span class="category-desc">Configure custom rule overrides.</span>
                     </a>
+
                 </div>
             </div>
 
@@ -77,8 +82,16 @@
 
                     <div class="chart-card">
                         <div class="chart-header-row">
-                            <h3 class="chart-title">Outcome over time :</h3>
-
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Outcome over time :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('outcomeChart', 'Outcome_Trend')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(outcomeChartInstance, 'Outcome_Trend')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="custom-toolbar">
                                 <div class="dropdown">
                                     <button class="dropbtn" id="outcome-filter-btn">Filter: Overall ▼</button>
@@ -86,14 +99,11 @@
                                         <a onclick="selectOutcomeScope('overall')">Overall</a>
                                         <div class="sub-dropdown">
                                             <a class="sub-dropbtn">By Hospital ▶</a>
-                                            <div class="sub-dropdown-content" id="outcome-hospital-list">
-                                            </div>
+                                            <div class="sub-dropdown-content" id="outcome-hospital-list"></div>
                                         </div>
                                     </div>
                                 </div>
-
                                 <input type="hidden" id="outcome-period" value="overall">
-
                                 <div class="dropdown">
                                     <button class="dropbtn" id="outcome-period-btn">Period: Overall ▼</button>
                                     <div class="dropdown-content">
@@ -114,8 +124,16 @@
 
                     <div class="chart-card">
                         <div class="chart-header-row">
-                            <h3 class="chart-title">Usage Over Time : </h3>
-
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Usage Over Time :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('usageChart', 'Usage_Trend')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(usageChartInstance, 'Usage_Trend')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="custom-toolbar">
                                 <div class="dropdown">
                                     <button class="dropbtn" id="usage-filter-btn">Filter: Overall ▼</button>
@@ -127,9 +145,7 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <input type="hidden" id="usage-period" value="overall">
-
                                 <div class="dropdown">
                                     <button class="dropbtn" id="usage-period-btn">Period: Overall ▼</button>
                                     <div class="dropdown-content">
@@ -151,14 +167,23 @@
                 </div>
             </div>
 
-            <div id="deep-insights" style="margin-top: 40px;">
-                <h2 class="section-header">Deep Insights:</h2>
+            <div id="category-referral-insights" style="margin-top: 40px;">
+                <h2 class="section-header">Category and Referral Insights:</h2>
 
                 <div class="charts-grid">
 
                     <div class="chart-card">
                         <div class="chart-header-row">
-                            <h3 class="chart-title">Complexity by Category :</h3>
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Complexity by Category :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('categoryPieChart', 'Category_Distribution')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(categoryPieChartInstance, 'Category_Distribution')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="custom-toolbar">
                                 <div class="dropdown">
                                     <button class="dropbtn" id="category-filter-btn">Show: Complex ▼</button>
@@ -167,9 +192,7 @@
                                         <a onclick="updateCategoryChart('NON_COMPLEX', 'Non-Complex')">Non-Complex Cases</a>
                                     </div>
                                 </div>
-
                                 <input type="hidden" id="category-period" value="overall">
-
                                 <div class="dropdown">
                                     <button class="dropbtn" id="category-period-btn">Period: Overall ▼</button>
                                     <div class="dropdown-content">
@@ -189,11 +212,18 @@
 
                     <div class="chart-card">
                         <div class="chart-header-row">
-                            <h3 class="chart-title">Top Referral Triggers :</h3>
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Top Referral Triggers :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('triggersBarChart', 'Referral_Triggers')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(triggersChartInstance, 'Referral_Triggers')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="custom-toolbar">
-
                                 <input type="hidden" id="triggers-period" value="overall">
-
                                 <div class="dropdown">
                                     <button class="dropbtn" id="triggers-period-btn">Period: Overall ▼</button>
                                     <div class="dropdown-content">
@@ -220,11 +250,18 @@
                 <div class="charts-grid">
                     <div class="chart-card" style="grid-column: 1 / -1;">
                         <div class="chart-header-row">
-                            <h3 class="chart-title">Referrals by Hospital :</h3>
-
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Referrals by Hospital :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('hospitalBarChart', 'Hospital_Insights')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(hospitalChartInstance, 'Hospital_Insights')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="custom-toolbar">
                                 <input type="hidden" id="hospital-period" value="overall">
-
                                 <div class="dropdown">
                                     <button class="dropbtn" id="hospital-period-btn">Period: Overall ▼</button>
                                     <div class="dropdown-content">
