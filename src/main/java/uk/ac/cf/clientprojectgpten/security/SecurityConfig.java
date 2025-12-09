@@ -81,7 +81,7 @@ public class SecurityConfig {
                                 "/questionnaire/**",
                                 "/submissions/**",
                                 "/resources/**"
-                        ).hasAnyRole("HOSPITAL_USER", "HOSPITAL_ADMIN", "WBS_ADMIN")
+                        ).hasAnyRole("HOSPITAL_USER", "HOSPITAL_ADMIN")
 
                         .anyRequest().authenticated()
                 )
