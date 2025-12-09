@@ -21,7 +21,6 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 class AdminPreviousSubmissionServiceTest {
@@ -36,10 +35,11 @@ class AdminPreviousSubmissionServiceTest {
     private AdminPreviousSubmissionService adminPreviousSubmissionService;
 
     @Test
-    void findPreviousSubmissions_filtersByDateCategoryAndUserAndSortsByCompletionDateDescending() {
+    void findPreviousSubmissions_filtersByDateCategoryUserAndEducationAndSortsByIdAscending() {
 
 //        GIVEN
         Hospital hospital = new Hospital();
+        hospital.setId(1L);
         when(previousSubmissionService.getCurrentUserHospital()).thenReturn(hospital);
 
         Category aboCategory = new Category();
@@ -49,56 +49,43 @@ class AdminPreviousSubmissionServiceTest {
         rhesusCategory.setName("Rhesus");
 
         UserAccount firstUser = new UserAccount();
-        firstUser.setId(1L);
+        firstUser.setId(10L);
         firstUser.setFirstName("Alice");
         firstUser.setLastName("Smith");
 
         UserAccount secondUser = new UserAccount();
-        secondUser.setId(2L);
+        secondUser.setId(20L);
         secondUser.setFirstName("Bob");
         secondUser.setLastName("Jones");
 
         QuestionnaireSubmission firstSubmission = new QuestionnaireSubmission();
-        firstSubmission.setId(10L);
+        firstSubmission.setId(1L);
+        firstSubmission.setCompletedAt(LocalDateTime.of(2024, 1, 5, 10, 0));
         firstSubmission.setCategory(aboCategory);
-        firstSubmission.setCompletedAt(LocalDateTime.of(2024, 1, 1, 9, 0));
         firstSubmission.setEducation(false);
         firstSubmission.setUser(firstUser);
+        firstSubmission.setHospital(hospital);
 
         QuestionnaireSubmission secondSubmission = new QuestionnaireSubmission();
-        secondSubmission.setId(11L);
+        secondSubmission.setId(2L);
+        secondSubmission.setCompletedAt(LocalDateTime.of(2024, 1, 10, 10, 0));
         secondSubmission.setCategory(aboCategory);
-        secondSubmission.setCompletedAt(LocalDateTime.of(2024, 1, 3, 10, 0));
-        secondSubmission.setEducation(false);
+        secondSubmission.setEducation(true);
         secondSubmission.setUser(firstUser);
+        secondSubmission.setHospital(hospital);
 
-        QuestionnaireSubmission thirdSubmissionDifferentCategory = new QuestionnaireSubmission();
-        thirdSubmissionDifferentCategory.setId(12L);
-        thirdSubmissionDifferentCategory.setCategory(rhesusCategory);
-        thirdSubmissionDifferentCategory.setCompletedAt(LocalDateTime.of(2024, 1, 2, 9, 0));
-        thirdSubmissionDifferentCategory.setEducation(false);
-        thirdSubmissionDifferentCategory.setUser(firstUser);
-
-        QuestionnaireSubmission educationSubmission = new QuestionnaireSubmission();
-        educationSubmission.setId(13L);
-        educationSubmission.setCategory(aboCategory);
-        educationSubmission.setCompletedAt(LocalDateTime.of(2024, 1, 4, 9, 0));
-        educationSubmission.setEducation(true);
-        educationSubmission.setUser(firstUser);
-
-        QuestionnaireSubmission differentUserSubmission = new QuestionnaireSubmission();
-        differentUserSubmission.setId(14L);
-        differentUserSubmission.setCategory(aboCategory);
-        differentUserSubmission.setCompletedAt(LocalDateTime.of(2024, 1, 3, 9, 0));
-        differentUserSubmission.setEducation(false);
-        differentUserSubmission.setUser(secondUser);
+        QuestionnaireSubmission thirdSubmission = new QuestionnaireSubmission();
+        thirdSubmission.setId(3L);
+        thirdSubmission.setCompletedAt(LocalDateTime.of(2024, 1, 7, 10, 0));
+        thirdSubmission.setCategory(rhesusCategory);
+        thirdSubmission.setEducation(false);
+        thirdSubmission.setUser(secondUser);
+        thirdSubmission.setHospital(hospital);
 
         List<QuestionnaireSubmission> storedSubmissions = Arrays.asList(
-                firstSubmission,
+                thirdSubmission,
                 secondSubmission,
-                thirdSubmissionDifferentCategory,
-                educationSubmission,
-                differentUserSubmission
+                firstSubmission
         );
 
 //        WHEN
@@ -107,86 +94,67 @@ class AdminPreviousSubmissionServiceTest {
                 eq(hospital)
         )).thenReturn(storedSubmissions);
 
-        String minDate = LocalDate.of(2024, 1, 1).toString();
-        String maxDate = LocalDate.of(2024, 1, 4).toString();
+        String minDate = LocalDate.of(2024, 1, 5).toString();
+        String maxDate = LocalDate.of(2024, 1, 8).toString();
         List<String> categories = Collections.singletonList("ABO Grouping");
-        List<Long> userIds = Collections.singletonList(1L);
+        List<Long> userIds = Collections.singletonList(10L);
 
         List<AdminPreviousSubmissionDTO> result = adminPreviousSubmissionService.findPreviousSubmissions(
-                "completionDate",
-                "desc",
+                null,
+                null,
                 minDate,
                 maxDate,
                 categories,
                 userIds
         );
 
-//       THEN
+//        THEN
         assertNotNull(result);
-        assertEquals(2, result.size());
+        assertEquals(1, result.size());
 
-        AdminPreviousSubmissionDTO firstResult = result.get(0);
-        AdminPreviousSubmissionDTO secondResult = result.get(1);
-
-        assertEquals(11L, firstResult.getSubmissionId());
-        assertEquals(1L, firstResult.getUserId());
-        assertEquals("Alice Smith", firstResult.getUserName());
-        assertEquals("ABO Grouping", firstResult.getCategory());
-        assertEquals("03/01/2024", firstResult.getCompletionDate());
-
-        assertEquals(10L, secondResult.getSubmissionId());
-        assertEquals(1L, secondResult.getUserId());
-        assertEquals("Alice Smith", secondResult.getUserName());
-        assertEquals("ABO Grouping", secondResult.getCategory());
-        assertEquals("01/01/2024", secondResult.getCompletionDate());
-
-        verify(previousSubmissionService).getCurrentUserHospital();
-        verify(questionnaireSubmissionRepository).findBySubmissionStatusAndHospital(
-                eq(SubmissionStatus.COMPLETED),
-                eq(hospital)
-        );
+        AdminPreviousSubmissionDTO dto = result.get(0);
+        assertEquals(1L, dto.getSubmissionId());
+        assertEquals(10L, dto.getUserId());
+        assertEquals("Alice Smith", dto.getUserName());
+        assertEquals("ABO Grouping", dto.getCategory());
+        assertEquals("05/01/2024", dto.getCompletionDate());
     }
 
     @Test
-    void findPreviousSubmissions_invalidDatesAndEmptyFiltersReturnAllNonEducationSubmissionsSortedById() {
+    void findPreviousSubmissions_invalidDatesAreIgnoredAndSortedByCompletionDateDescending() {
 
 //        GIVEN
         Hospital hospital = new Hospital();
+        hospital.setId(2L);
         when(previousSubmissionService.getCurrentUserHospital()).thenReturn(hospital);
 
         Category category = new Category();
         category.setName("ABO Grouping");
 
-        UserAccount firstUser = new UserAccount();
-        firstUser.setId(1L);
-        firstUser.setFirstName("Alice");
-        firstUser.setLastName("Smith");
+        UserAccount user = new UserAccount();
+        user.setId(30L);
+        user.setFirstName("Charlie");
+        user.setLastName("Stone");
 
-        QuestionnaireSubmission firstSubmission = new QuestionnaireSubmission();
-        firstSubmission.setId(5L);
-        firstSubmission.setCategory(category);
-        firstSubmission.setCompletedAt(LocalDateTime.of(2024, 2, 1, 9, 0));
-        firstSubmission.setEducation(false);
-        firstSubmission.setUser(firstUser);
+        QuestionnaireSubmission earlierSubmission = new QuestionnaireSubmission();
+        earlierSubmission.setId(5L);
+        earlierSubmission.setCompletedAt(LocalDateTime.of(2024, 2, 1, 9, 0));
+        earlierSubmission.setCategory(category);
+        earlierSubmission.setEducation(false);
+        earlierSubmission.setUser(user);
+        earlierSubmission.setHospital(hospital);
 
-        QuestionnaireSubmission secondSubmissionEducation = new QuestionnaireSubmission();
-        secondSubmissionEducation.setId(6L);
-        secondSubmissionEducation.setCategory(category);
-        secondSubmissionEducation.setCompletedAt(LocalDateTime.of(2024, 2, 2, 9, 0));
-        secondSubmissionEducation.setEducation(true);
-        secondSubmissionEducation.setUser(firstUser);
-
-        QuestionnaireSubmission thirdSubmission = new QuestionnaireSubmission();
-        thirdSubmission.setId(7L);
-        thirdSubmission.setCategory(category);
-        thirdSubmission.setCompletedAt(LocalDateTime.of(2024, 2, 3, 9, 0));
-        thirdSubmission.setEducation(false);
-        thirdSubmission.setUser(firstUser);
+        QuestionnaireSubmission laterSubmission = new QuestionnaireSubmission();
+        laterSubmission.setId(6L);
+        laterSubmission.setCompletedAt(LocalDateTime.of(2024, 2, 3, 9, 0));
+        laterSubmission.setCategory(category);
+        laterSubmission.setEducation(false);
+        laterSubmission.setUser(user);
+        laterSubmission.setHospital(hospital);
 
         List<QuestionnaireSubmission> storedSubmissions = Arrays.asList(
-                secondSubmissionEducation,
-                firstSubmission,
-                thirdSubmission
+                earlierSubmission,
+                laterSubmission
         );
 
 //        WHEN
@@ -196,8 +164,8 @@ class AdminPreviousSubmissionServiceTest {
         )).thenReturn(storedSubmissions);
 
         List<AdminPreviousSubmissionDTO> result = adminPreviousSubmissionService.findPreviousSubmissions(
-                null,
-                null,
+                "completionDate",
+                "desc",
                 "not-a-date",
                 "also-not-a-date",
                 null,
@@ -207,36 +175,45 @@ class AdminPreviousSubmissionServiceTest {
 //        THEN
         assertNotNull(result);
         assertEquals(2, result.size());
-        assertEquals(5L, result.get(0).getSubmissionId());
-        assertEquals(7L, result.get(1).getSubmissionId());
+        assertEquals(6L, result.get(0).getSubmissionId());
+        assertEquals(5L, result.get(1).getSubmissionId());
     }
 
     @Test
-    void getAvailablePreviousSubmissionCategories_ignoresNullsAndDuplicates() {
+    void getAvailablePreviousSubmissionCategories_returnsUniqueNonNullCategoryNames() {
 
 //        GIVEN
-        AdminPreviousSubmissionDTO firstDto = new AdminPreviousSubmissionDTO();
-        firstDto.setCategory("ABO Grouping");
+        Category aboCategory = new Category();
+        aboCategory.setName("ABO Grouping");
 
-        AdminPreviousSubmissionDTO secondDto = new AdminPreviousSubmissionDTO();
-        secondDto.setCategory("Rhesus");
+        Category rhesusCategory = new Category();
+        rhesusCategory.setName("Rhesus");
 
-        AdminPreviousSubmissionDTO thirdDtoDuplicate = new AdminPreviousSubmissionDTO();
-        thirdDtoDuplicate.setCategory("ABO Grouping");
+        QuestionnaireSubmission firstSubmission = new QuestionnaireSubmission();
+        firstSubmission.setCategory(aboCategory);
 
-        AdminPreviousSubmissionDTO nullCategoryDto = new AdminPreviousSubmissionDTO();
-        nullCategoryDto.setCategory(null);
+        QuestionnaireSubmission secondSubmission = new QuestionnaireSubmission();
+        secondSubmission.setCategory(rhesusCategory);
 
-        List<AdminPreviousSubmissionDTO> previousSubmissions = Arrays.asList(
-                firstDto,
-                secondDto,
-                thirdDtoDuplicate,
-                nullCategoryDto,
+        QuestionnaireSubmission thirdSubmission = new QuestionnaireSubmission();
+        thirdSubmission.setCategory(aboCategory);
+
+        QuestionnaireSubmission nullCategorySubmission = new QuestionnaireSubmission();
+        nullCategorySubmission.setCategory(null);
+
+        List<QuestionnaireSubmission> storedSubmissions = Arrays.asList(
+                firstSubmission,
+                secondSubmission,
+                thirdSubmission,
+                nullCategorySubmission,
                 null
         );
 
 //        WHEN
-        List<String> availableCategories = adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories(previousSubmissions);
+        when(questionnaireSubmissionRepository.findBySubmissionStatus(SubmissionStatus.COMPLETED))
+                .thenReturn(storedSubmissions);
+
+        List<String> availableCategories = adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories();
 
 //        THEN
         assertNotNull(availableCategories);
@@ -246,60 +223,71 @@ class AdminPreviousSubmissionServiceTest {
     }
 
     @Test
-    void getAvailablePreviousSubmissionCategories_nullInputReturnsEmptyList() {
-
-//        GIVEN / WHEN
-        List<String> availableCategories = adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories(null);
-
-//        THEN
-        assertNotNull(availableCategories);
-        assertTrue(availableCategories.isEmpty());
-    }
-
-    @Test
-    void getAvailablePreviousSubmissionUsers_buildsDistinctUserAccountDtoList() {
+    void getAvailablePreviousSubmissionUsers_returnsUniqueUsersForCurrentHospital() {
 
 //        GIVEN
-        AdminPreviousSubmissionDTO firstDto = new AdminPreviousSubmissionDTO();
-        firstDto.setUserId(1L);
-        firstDto.setUserName("Alice Smith");
+        Hospital currentHospital = new Hospital();
+        currentHospital.setId(1L);
 
-        AdminPreviousSubmissionDTO secondDto = new AdminPreviousSubmissionDTO();
-        secondDto.setUserId(2L);
-        secondDto.setUserName("Bob Jones");
+        Hospital otherHospital = new Hospital();
+        otherHospital.setId(2L);
 
-        AdminPreviousSubmissionDTO thirdDtoDuplicateUser = new AdminPreviousSubmissionDTO();
-        thirdDtoDuplicateUser.setUserId(1L);
-        thirdDtoDuplicateUser.setUserName("Alice Smith");
+        UserAccount firstUser = new UserAccount();
+        firstUser.setId(10L);
+        firstUser.setFirstName("Alice");
+        firstUser.setLastName("Smith");
 
-        AdminPreviousSubmissionDTO nullUserDto = new AdminPreviousSubmissionDTO();
-        nullUserDto.setUserId(null);
-        nullUserDto.setUserName("Nobody");
+        UserAccount secondUser = new UserAccount();
+        secondUser.setId(20L);
+        secondUser.setFirstName("Bob");
+        secondUser.setLastName("Jones");
 
-        List<AdminPreviousSubmissionDTO> previousSubmissions = Arrays.asList(
-                firstDto,
-                secondDto,
-                thirdDtoDuplicateUser,
-                nullUserDto,
+        QuestionnaireSubmission firstSubmission = new QuestionnaireSubmission();
+        firstSubmission.setHospital(currentHospital);
+        firstSubmission.setUser(firstUser);
+
+        QuestionnaireSubmission duplicateUserSubmission = new QuestionnaireSubmission();
+        duplicateUserSubmission.setHospital(currentHospital);
+        duplicateUserSubmission.setUser(firstUser);
+
+        QuestionnaireSubmission secondSubmission = new QuestionnaireSubmission();
+        secondSubmission.setHospital(currentHospital);
+        secondSubmission.setUser(secondUser);
+
+        QuestionnaireSubmission otherHospitalSubmission = new QuestionnaireSubmission();
+        otherHospitalSubmission.setHospital(otherHospital);
+        otherHospitalSubmission.setUser(firstUser);
+
+        List<QuestionnaireSubmission> storedSubmissions = Arrays.asList(
+                firstSubmission,
+                duplicateUserSubmission,
+                secondSubmission,
+                otherHospitalSubmission,
                 null
         );
 
 //        WHEN
-        List<UserAccountDTO> availableUsers = adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(previousSubmissions);
+        when(questionnaireSubmissionRepository.findBySubmissionStatus(SubmissionStatus.COMPLETED))
+                .thenReturn(storedSubmissions);
+
+        List<UserAccountDTO> availableUsers = adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(currentHospital);
 
 //        THEN
         assertNotNull(availableUsers);
         assertEquals(2, availableUsers.size());
+
         UserAccountDTO firstUserDto = availableUsers.get(0);
         UserAccountDTO secondUserDto = availableUsers.get(1);
-        assertEquals(1L, firstUserDto.getUserId());
+
+        assertEquals(10L, firstUserDto.getUserId());
         assertEquals("Alice Smith", firstUserDto.getUserName());
-        assertEquals(2L, secondUserDto.getUserId());
+
+        assertEquals(20L, secondUserDto.getUserId());
         assertEquals("Bob Jones", secondUserDto.getUserName());
     }
 
     @Test
-    void getAvailablePreviousSubmissionUsers_nullInputReturnsEmptyList() {
+    void getAvailablePreviousSubmissionUsers_returnsEmptyListWhenHospitalIsNull() {
 
 //        GIVEN / WHEN
         List<UserAccountDTO> availableUsers = adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(null);

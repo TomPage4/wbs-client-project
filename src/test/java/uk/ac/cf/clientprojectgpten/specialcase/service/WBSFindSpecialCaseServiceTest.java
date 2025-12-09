@@ -27,7 +27,6 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class WBSFindSpecialCaseServiceTest {
 
-
     @Mock
     private QuestionRepository questionRepository;
 
