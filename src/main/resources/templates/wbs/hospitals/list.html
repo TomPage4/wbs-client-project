@@ -2,35 +2,59 @@
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{wbs/layout/wbs_base}">
+      layout:decorate="~{base}">
 
 <head>
-    <title>Manage Hospitals</title>
+    <title layout:fragment="title">Manage Hospitals</title>
 </head>
 
 <body>
-<div layout:fragment="content" class="wbs-page">
+<div layout:fragment="content" class="wbs-hospitals-page">
 
-    <!-- hospital list page -->
-    <div class="form-container">
+    <section class="wbs-hospitals-section">
 
-        <!-- page title + create button -->
-        <div class="list-header">
-            <h1>Manage Hospitals</h1>
-            <a class="btn-primary" th:href="@{/wbs/hospitals/new}">+ New</a>
+        <div class="wbs-hospitals-header">
+            <div>
+                <h1 class="wbs-hospitals-title">Manage Hospitals</h1>
+                <p class="wbs-hospitals-intro">Search, view and edit hospitals.</p>
+            </div>
+
+            <a class="wbs-hospitals-btn wbs-hospitals-btn-primary"
+               th:href="@{/wbs/hospitals/new}">
+                + New
+            </a>
         </div>
 
-        <!-- simple search/filter -->
-        <form method="get" th:action="@{/wbs/hospitals}">
-            <input type="text"
-                   name="search"
-                   class="input-field"
-                   placeholder="Search hospitals"
-                   th:value="${search}">
+        <form method="get"
+              th:action="@{/wbs/hospitals}"
+              class="resources-filters">
+
+            <div class="filters-row">
+
+                <div class="filter-group filter-group-wide">
+                    <span class="filter-label">Search</span>
+                    <input type="text"
+                           name="search"
+                           class="resources-search-input resources-search-wide"
+                           placeholder="Search hospitals..."
+                           th:value="${search}">
+                </div>
+
+                <div class="filter-actions resources-filter-actions">
+                    <button type="submit"
+                            class="resources-btn resources-btn-primary">
+                        Apply
+                    </button>
+                    <a href="/wbs/hospitals"
+                       class="resources-btn resources-btn-primary">
+                        Clear
+                    </a>
+                </div>
+
+            </div>
         </form>
 
-        <!-- results table -->
-        <table class="wbs-table">
+        <table class="wbs-hospitals-table">
             <thead>
             <tr>
                 <th>Hospital ID</th>
@@ -42,23 +66,26 @@
             </thead>
 
             <tbody>
-            <!-- loop hospitals and show each row -->
+            <tr th:if="${#lists.isEmpty(hospitals)}">
+                <td colspan="5">No hospitals found.</td>
+            </tr>
+
             <tr th:each="hospital : ${hospitals}">
-                <td th:text="'HS-' + ${hospital.id}">HS-783</td>
-                <td th:text="${hospital.name}">Hospital 1</td>
-                <td th:text="${hospital.address}">123 Cardiff Street</td>
-                <td th:text="${#temporals.format(hospital.updatedAt, 'dd/MM/yyyy')}">
-                    01/05/2025
-                </td>
+                <td th:text="'HS-' + ${hospital.id}"></td>
+                <td th:text="${hospital.name}"></td>
+                <td th:text="${hospital.address}"></td>
+                <td th:text="${#temporals.format(hospital.updatedAt, 'dd/MM/yyyy')}"></td>
                 <td>
                     <a th:href="@{'/wbs/hospitals/' + ${hospital.id} + '/edit'}"
-                       class="btn-small">Edit</a>
+                       class="wbs-hospitals-edit-link">
+                        Edit
+                    </a>
                 </td>
             </tr>
             </tbody>
         </table>
 
-    </div>
+    </section>
 
 </div>
 </body>

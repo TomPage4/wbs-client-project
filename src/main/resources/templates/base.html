@@ -36,7 +36,7 @@
                 </a>
                 <a sec:authorize="hasRole('HOSPITAL_USER')"
                    th:href="@{/submissions}">
-                    Previous Submissions
+                    Submissions
                 </a>
 
 <!--                HOSPITAL ADMIN-->
@@ -47,7 +47,7 @@
                 </a>
                 <a sec:authorize="hasAnyRole('HOSPITAL_ADMIN')"
                    th:href="@{/admin/submissions}">
-                    Previous Submissions
+                    Submissions
                 </a>
                 <a sec:authorize="hasRole('HOSPITAL_ADMIN')"
                    th:href="@{/admin/users}">
@@ -72,6 +72,10 @@
                 <a sec:authorize="hasRole('WBS_ADMIN')"
                    th:href="@{/wbs/special-cases}">
                     Special Cases
+                </a>
+                <a sec:authorize="hasRole('WBS_ADMIN')"
+                   th:href="@{/wbs/submissions}">
+                    Submissions
                 </a>
             </div>
         </div>
