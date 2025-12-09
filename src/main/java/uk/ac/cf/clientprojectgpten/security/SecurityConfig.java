@@ -3,6 +3,8 @@ package uk.ac.cf.clientprojectgpten.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -12,6 +14,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import uk.ac.cf.clientprojectgpten.user.security.RoleBasedAuthenticationSuccessHandler;
 @Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final UserDetailsService userDetailsService;
@@ -20,10 +24,17 @@ public class SecurityConfig {
         this.userDetailsService = userDetailsService;
     }
 
+//    @Bean
+//    bring this back when not development
+//    public PasswordEncoder passwordEncoder() {
+//        // BCrypt – secure one-way hashing
+//        return new BCryptPasswordEncoder();
+//    }
+
+    // use this for development
     @Bean
     public PasswordEncoder passwordEncoder() {
-        // BCrypt – secure one-way hashing
-        return new BCryptPasswordEncoder();
+        return org.springframework.security.crypto.password.NoOpPasswordEncoder.getInstance();
     }
 
     @Bean
@@ -55,6 +66,23 @@ public class SecurityConfig {
                                 "/css/**",
                                 "/images/**"
                         ).permitAll()
+                        // WBS admin pages – ONLY WBS_ADMIN may see these
+                        .requestMatchers("/wbs/**")
+                        .hasRole("WBS_ADMIN")
+
+                        // Hospital admin pages – ONLY HOSPITAL_ADMIN may see these
+                        .requestMatchers("/admin/**")
+                        .hasRole("HOSPITAL_ADMIN")
+
+                        // Clinical / live-mode pages – all logged-in roles allowed
+                        .requestMatchers(
+                                "/",
+                                "/category",
+                                "/questionnaire/**",
+                                "/submissions/**",
+                                "/resources/**"
+                        ).hasAnyRole("HOSPITAL_USER", "HOSPITAL_ADMIN")
+
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

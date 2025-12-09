@@ -21,10 +21,19 @@
       </div>
     </div>
 
-    <!-- UI placeholder for save/exit (not functional yet) -->
-    <button type="button" class="btn-secondary btn-save-exit">
-      Save and exit
-    </button>
+    <form class="save-exit-form"
+          th:action="@{'/questionnaire/' + ${submission.id} + '/save-and-exit'}"
+          method="post">
+
+      <input type="hidden"
+             th:if="${_csrf != null}"
+             th:name="${_csrf.parameterName}"
+             th:value="${_csrf.token}" />
+
+      <button type="submit" class="btn-secondary btn-save-exit">
+        Save and exit
+      </button>
+    </form>
   </div>
 </header>
 
@@ -140,6 +149,16 @@
 
       </form>
     </section>
+
+    <div>
+      <form th:action="@{'/questionnaire/' + ${submission.id} + '/restart'}"
+            method="post"
+            class="restart-form">
+
+        <button type="submit" class="btn-secondary">Restart</button>
+      </form>
+
+    </div>
 
   </section>
 </main>

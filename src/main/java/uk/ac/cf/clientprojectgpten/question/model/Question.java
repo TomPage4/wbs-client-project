@@ -39,11 +39,11 @@ public class Question {
     @JoinColumn(name = "no_next_question_id")
     private Question noNextQuestion;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "yes_outcome_id")
     private Outcome yesOutcome;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "no_outcome_id")
     private Outcome noOutcome;
 

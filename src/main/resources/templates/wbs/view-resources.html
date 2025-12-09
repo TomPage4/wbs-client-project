@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Manage Resources</title>
+</head>
+<body>
+<div layout:fragment="content" class="resources-page">
+
+    <section class="resources-section">
+
+        <div class="resources-header">
+            <h1 class="resources-title">Manage Resources</h1>
+
+            <a th:href="@{/wbs/resources/new}"
+               class="resources-btn resources-btn-accent resources-add-btn">
+                + New
+            </a>
+        </div>
+
+        <form method="get"
+              th:action="@{/wbs/resources}"
+              class="resources-filters">
+
+            <div class="filters-row">
+
+                <div class="filter-group filter-group-wide">
+                    <span class="filter-label">Search</span>
+                    <input type="text"
+                           name="searchResources"
+                           class="resources-search-input resources-search-wide"
+                           placeholder="Search title"
+                           th:value="${searchResources}">
+                </div>
+
+                <div class="filter-actions resources-filter-actions">
+                    <button type="submit"
+                            class="resources-btn resources-btn-primary">
+                        Apply
+                    </button>
+                    <a href="/wbs/resources"
+                       class="resources-btn resources-btn-primary">
+                        Clear
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <table class="resources-table">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>URL</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(resources)}">
+                <td colspan="3">No resources available.</td>
+            </tr>
+            <tr th:each="row : ${resources}">
+                <td th:text="${row.title}"></td>
+                <td th:text="${row.url}"></td>
+                <td>
+                    <a th:href="@{'/wbs/resources/' + ${row.id} + '/edit'}" class="resources-view-link">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </section>
+</div>
+</body>
+</html>

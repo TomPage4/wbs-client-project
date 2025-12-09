@@ -12,7 +12,7 @@ import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
 import uk.ac.cf.clientprojectgpten.submission.service.QuestionnaireService;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
-
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import java.util.ArrayList;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -48,7 +48,7 @@ class QuestionnaireControllerWebMvcTest {
         question.setCategory(category);
         question.setText("Do you have a valid ABO?");
 
-        given(questionnaireService.startNewSubmission(eq(1L), any(UserAccount.class), any(Hospital.class)))
+        given(questionnaireService.startNewSubmission(eq(1L), any(UserAccount.class), any(Hospital.class), anyBoolean()))
                 .willReturn(submission);
         given(questionnaireService.getStartQuestion(category)).willReturn(question);
 

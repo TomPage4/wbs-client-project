@@ -13,7 +13,6 @@ import java.util.Collection;
 public class RoleBasedAuthenticationSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
 
     @Override
-    // redirecting after login based on the user's role
     public void onAuthenticationSuccess(HttpServletRequest request,
                                         HttpServletResponse response,
                                         Authentication authentication)
@@ -23,7 +22,6 @@ public class RoleBasedAuthenticationSuccessHandler extends SimpleUrlAuthenticati
         getRedirectStrategy().sendRedirect(request, response, targetUrl);
     }
 
-    // choosing the correct landing page for the logged-in user
     private String determineTargetUrl(Authentication authentication) {
         Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
 
@@ -42,7 +40,6 @@ public class RoleBasedAuthenticationSuccessHandler extends SimpleUrlAuthenticati
             return "/";
         }
 
-        // fallback
         return "/";
     }
 }

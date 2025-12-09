@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">New Category</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <section class="wbs-category-new-container">
+
+        <h1 class="wbs-category-new-title">New Category</h1>
+        <p class="wbs-category-new-intro">
+            Create a new question category for the decision tree.
+        </p>
+
+        <form id="newCategoryForm"
+              th:action="@{'/wbs/categories'}"
+              th:object="${categoryForm}"
+              method="post"
+              class="wbs-category-form">
+
+            <div class="wbs-category-field">
+                <label for="categoryName">Name *</label>
+                <input id="categoryName"
+                       type="text"
+                       th:field="*{name}"
+                       required
+                       class="wbs-category-input"/>
+            </div>
+
+            <div class="wbs-category-field">
+                <label for="categoryDescription">Description (optional)</label>
+                <textarea id="categoryDescription"
+                          th:field="*{description}"
+                          class="wbs-category-textarea"></textarea>
+            </div>
+
+        </form>
+
+        <div class="wbs-category-actions-row">
+            <div></div>
+
+            <div class="wbs-category-actions-right">
+                <button type="submit"
+                        form="newCategoryForm"
+                        class="wbs-category-btn wbs-category-btn-primary">
+                    Create
+                </button>
+
+                <a th:href="@{'/wbs/categories'}" class="wbs-category-cancel">
+                    <button class="wbs-category-btn wbs-category-btn-primary">
+                        Cancel
+                    </button>
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>

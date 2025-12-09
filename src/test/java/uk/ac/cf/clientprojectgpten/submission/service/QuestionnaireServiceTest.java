@@ -72,7 +72,7 @@ class QuestionnaireServiceTest {
                 .willAnswer(invocation -> invocation.getArgument(0));
 
         QuestionnaireSubmission created =
-                service.startNewSubmission(1L, user, hospital);
+                service.startNewSubmission(1L, user, hospital, false);
 
         assertThat(created.getCategory()).isEqualTo(cat);
         assertThat(created.getUser()).isEqualTo(user);

@@ -1,5 +1,6 @@
 package uk.ac.cf.clientprojectgpten.submission.controller;
 
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.http.*;
 import org.springframework.stereotype.Controller;
@@ -12,7 +13,12 @@ import uk.ac.cf.clientprojectgpten.submission.repository.QuestionnaireSubmission
 import uk.ac.cf.clientprojectgpten.submission.service.RecommendationService;
 import uk.ac.cf.clientprojectgpten.submission.repository.SubmissionAnswerRepository;
 import uk.ac.cf.clientprojectgpten.submission.service.SubmissionService;
+import uk.ac.cf.clientprojectgpten.submission.service.SubmissionViewService;
 
+import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 @Controller
@@ -20,49 +26,20 @@ import java.util.List;
 @AllArgsConstructor
 public class SubmissionController {
 
-    private final RecommendationService recommendationService;
-    private final QuestionnaireSubmissionRepository questionnaireSubmissionRepository;
-    private final SubmissionAnswerRepository submissionAnswerRepository;
     private final SubmissionService submissionService;
+    private final SubmissionViewService submissionViewService;
 
     @GetMapping("/{submissionId}/complete")
     public String completeSubmissionGet(@PathVariable Long submissionId, Model model) {
-
-        QuestionnaireSubmission submission = questionnaireSubmissionRepository.findById(submissionId)
-                .orElseThrow(() -> new IllegalArgumentException("Submission not found: " + submissionId));
-
-        if (submission.getFinalOutcome() == null) {
-            throw new IllegalStateException("Submission " + submissionId + " has no final outcome yet");
-        }
-
-        Long outcomeId = submission.getFinalOutcome().getId();
-
-        RecommendationResultDTO result = recommendationService.createRecommendation(outcomeId, submissionId);
-
-        List<SubmissionAnswer> answers = submissionAnswerRepository.findByQuestionnaireSubmissionIdOrderByAnswerOrderAsc(submissionId);
-
-        model.addAttribute("recommendation", result);
-        model.addAttribute("submission", submission);
-        model.addAttribute("categoryName", submission.getCategory().getName());
-        model.addAttribute("answers", answers);
-
-        return "result";
+        submissionViewService.populateModelForSubmission(submissionId, model);
+        return "user/result";
     }
 
-    @GetMapping("{id}/download")
-    public ResponseEntity<byte[]> downloadSubmission(@PathVariable("id") Long submissionId) {
+    @GetMapping("/{id}/download")
+    public void downloadPdf(@PathVariable("id") Long submissionId, HttpServletResponse response) throws IOException {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=\"submission-" + submissionId + ".pdf\"");
 
-        byte[] fileBytes = submissionService.createSubmissionDownloadFile(submissionId);
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.TEXT_PLAIN);
-        headers.setContentDisposition(
-                ContentDisposition
-                        .attachment()
-                        .filename("submission-" + submissionId + ".txt")
-                        .build()
-        );
-
-        return new ResponseEntity<>(fileBytes, headers, HttpStatus.OK);
+        submissionService.createSubmissionDownloadFile(submissionId, response);
     }
 }

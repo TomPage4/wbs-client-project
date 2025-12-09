@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Edit Category</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <section class="wbs-category-edit-container">
+
+        <h1 class="wbs-category-edit-title">Edit Category</h1>
+        <p class="wbs-category-edit-intro">
+            Update the name and description for this question category.
+        </p>
+
+        <form id="editCategoryForm"
+              th:action="@{'/wbs/categories/' + ${categoryId}}"
+              th:object="${categoryForm}"
+              method="post"
+              class="wbs-category-form">
+
+            <div class="wbs-category-field">
+                <label for="categoryName">Name *</label>
+                <input id="categoryName"
+                       type="text"
+                       th:field="*{name}"
+                       required
+                       class="wbs-category-input"/>
+            </div>
+
+            <div class="wbs-category-field">
+                <label for="categoryDescription">Description (optional)</label>
+                <textarea id="categoryDescription"
+                          th:field="*{description}"
+                          class="wbs-category-textarea"></textarea>
+            </div>
+
+        </form>
+
+        <div class="wbs-category-actions-row">
+
+            <form th:action="@{'/wbs/categories/' + ${categoryId} + '/delete'}"
+                  method="post"
+                  class="wbs-category-delete-form"
+                  onsubmit="return confirm('Are you sure you want to delete this category and all its questions?');">
+                <button type="submit"
+                        class="wbs-category-btn wbs-category-btn-delete">
+                    Delete
+                </button>
+            </form>
+
+            <div class="wbs-category-actions-right">
+                <button type="submit"
+                        form="editCategoryForm"
+                        class="wbs-category-btn wbs-category-btn-primary">
+                    Save
+                </button>
+
+                <a th:href="@{'/wbs/categories'}" class="wbs-category-cancel">
+                    <button class="wbs-category-btn wbs-category-btn-primary">
+                        Cancel
+                    </button>
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>

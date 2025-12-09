@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">WBS Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/wbs.css}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="wbs-header">
+    <div class="wbs-header-left">
+        <img th:src="@{/images/header-logo.png}" alt="WBS Logo">
+
+        <div class="wbs-header-text">
+            <div class="wbs-welsh">Gwasanaethau Gwaed Cymru</div>
+            <div class="wbs-english">Welsh Blood Service</div>
+        </div>
+    </div>
+
+    <nav class="wbs-nav">
+        <a href="/resources">Resources</a>
+        <a href="/submissions">Previous Submissions</a>
+    </nav>
+</header>
+
+<hr class="wbs-header-line"/>
+
+<!-- MAIN CONTENT -->
+<main class="wbs-content">
+    <div layout:fragment="content"></div>
+</main>
+
+<!-- FOOTER -->
+<footer class="wbs-footer">
+    <div class="wbs-footer-inner">
+        <p>***This tool provides guidance only and does not replace clinical judgement.***</p>
+    </div>
+</footer>
+
+</body>
+</html>

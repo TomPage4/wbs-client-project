@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+  <meta charset="UTF-8">
+  <title layout:fragment="title">Questionnaire Results</title>
+</head>
+<body>
+<div layout:fragment="content" class="result-page">
+  <div class="result-container">
+
+    <h1 class="results-heading">Questionnaire Results</h1>
+
+    <section class="admin-user-details">
+      <p><strong>Admin Info:</strong></p>
+      <p><strong>User ID:</strong> <span th:text="${user.id}"></span></p>
+      <p><strong>Name:</strong>
+        <span th:text="${user.firstName}"></span>
+        <span th:text="${user.lastName}"></span>
+      </p>
+      <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+    </section>
+
+    <section class="result-section">
+      <p class="section-heading label-accent">Category:</p>
+      <p class="section-body">
+        <span th:text="${categoryName}"></span>
+      </p>
+    </section>
+
+    <section class="result-section">
+      <p class="section-heading label-accent">Final Recommendation:</p>
+      <div class="section-body final-rec">
+        <span th:class="'rec-icon ' + (${recommendation.complex} ? 'icon-warning' : 'icon-tick')"></span>
+        <span th:text="${recommendation.complex} ?
+                                'Referral to WBS recommended' :
+                                'No referral to WBS required'">
+                    Referral to WBS recommended
+                </span>
+      </div>
+    </section>
+
+    <section class="result-section">
+      <p class="section-heading label-accent">Explanation:</p>
+      <p class="section-body" th:text="${recommendation.explanation}"></p>
+    </section>
+
+    <section class="result-section">
+      <p class="section-heading label-accent">Summary:</p>
+      <p class="section-body"
+         th:if="${recommendation.complex}"
+         th:text="'The responses provided indicate that this case requires specialist review by the Welsh Blood Service. Please submit the sample following your local referral procedures.'">
+      </p>
+      <p class="section-body"
+         th:if="${!recommendation.complex}"
+         th:text="'Based on the information provided, the findings are explainable by local transfusion history and do not currently require specialist investigation from the Welsh Blood Service.'">
+      </p>
+    </section>
+
+    <section class="result-section">
+      <p class="section-heading label-accent">Your Answers:</p>
+      <ul class="section-body answers-list">
+        <li th:each="answer, stat : ${answers}">
+          <span th:text="'Q' + ${stat.index + 1} + ': '"></span>
+          <span th:text="${answer.question.text}"></span>
+          <span> > </span>
+          <span class="answer-bold" th:text="${answer.answer} ? 'Yes' : 'No'"></span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="button-row">
+      <a class="result-btn home-btn" th:href="@{'/'}">Home</a>
+
+      <a class="result-btn download-btn" th:href="@{'/admin/submissions/' + ${submission.id} + '/download'}">Download</a>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

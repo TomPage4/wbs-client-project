@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">WBS Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.1/dist/chartjs-adapter-moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<div layout:fragment="content" class="question-page">
+
+    <section class="question-card">
+        <header class="question-card-header">
+            <h1 class="question-text wbs-title">WBS Dashboard</h1>
+
+            <div class="nav-anchor-links">
+                <a href="#quick-links">Quick links</a>
+                <a href="#data-summary">Data Summary</a>
+                <a href="#trends">Trends and Graphs</a>
+                <a href="#category-referral-insights">Category and Referral</a>
+                <a href="#hospital-insights">Hospital Insights</a>
+            </div>
+        </header>
+
+        <section class="question-body" style="border-top: none; padding-top: 0;">
+
+            <div id="quick-links">
+                <h2 class="section-header">Quick links:</h2>
+                <div class="three-column-grid">
+
+                    <a th:href="@{/wbs/categories}" class="category-btn">
+                        <span class="category-title">Manage Categories / Questions</span>
+                        <span class="category-desc">Edit question flow and logic.</span>
+                    </a>
+
+                    <a th:href="@{/wbs/hospitals}" class="category-btn">
+                        <span class="category-title">Manage Hospitals</span>
+                        <span class="category-desc">Add or remove hospital access.</span>
+                    </a>
+
+                    <a th:href="@{/wbs/special-cases}" class="category-btn">
+                        <span class="category-title">Manage Special Cases</span>
+                        <span class="category-desc">Configure custom rule overrides.</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <div id="data-summary">
+                <h2 class="section-header">Data Summary:</h2>
+                <div class="three-column-grid">
+                    <div class="data-summary-card">
+                        <span class="data-number" th:text="${totalCount}">0</span>
+                        <span class="category-desc">Total Completed Assessments</span>
+                    </div>
+                    <div class="data-summary-card">
+                        <span class="data-number" th:text="${complexCount}">0</span>
+                        <span class="category-desc">Complex Outcomes</span>
+                    </div>
+                    <div class="data-summary-card">
+                        <span class="data-number" th:text="${specialCaseCount}">0</span>
+                        <span class="category-desc">Special Case Triggered</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trends">
+                <h2 class="section-header">Trends and Graphs:</h2>
+
+                <div class="charts-grid">
+
+                    <div class="chart-card">
+                        <div class="chart-header-row">
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Outcome over time :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('outcomeChart', 'Outcome_Trend')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(outcomeChartInstance, 'Outcome_Trend')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="custom-toolbar">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="outcome-filter-btn">Filter: Overall ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="selectOutcomeScope('overall')">Overall</a>
+                                        <div class="sub-dropdown">
+                                            <a class="sub-dropbtn">By Hospital ▶</a>
+                                            <div class="sub-dropdown-content" id="outcome-hospital-list"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="outcome-period" value="overall">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="outcome-period-btn">Period: Overall ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="selectOutcomePeriod('overall', 'Overall')">Overall</a>
+                                        <a onclick="selectOutcomePeriod('1m', 'Past 1 Month')">Past 1 Month</a>
+                                        <a onclick="selectOutcomePeriod('3m', 'Past 3 Months')">Past 3 Months</a>
+                                        <a onclick="selectOutcomePeriod('6m', 'Past 6 Months')">Past 6 Months</a>
+                                        <a onclick="selectOutcomePeriod('1y', 'Past Year')">Past Year</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-canvas-container">
+                            <canvas id="outcomeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header-row">
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Usage Over Time :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('usageChart', 'Usage_Trend')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(usageChartInstance, 'Usage_Trend')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="custom-toolbar">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="usage-filter-btn">Filter: Overall ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="selectUsageScope('overall')">Overall</a>
+                                        <div class="sub-dropdown">
+                                            <a class="sub-dropbtn">By Hospital ▶</a>
+                                            <div class="sub-dropdown-content" id="usage-hospital-list"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="usage-period" value="overall">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="usage-period-btn">Period: Overall ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="selectUsagePeriod('overall', 'Overall')">Overall</a>
+                                        <a onclick="selectUsagePeriod('1m', 'Past 1 Month')">Past 1 Month</a>
+                                        <a onclick="selectUsagePeriod('3m', 'Past 3 Months')">Past 3 Months</a>
+                                        <a onclick="selectUsagePeriod('6m', 'Past 6 Months')">Past 6 Months</a>
+                                        <a onclick="selectUsagePeriod('1y', 'Past Year')">Past Year</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-canvas-container">
+                            <canvas id="usageChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="category-referral-insights" style="margin-top: 40px;">
+                <h2 class="section-header">Category and Referral Insights:</h2>
+
+                <div class="charts-grid">
+
+                    <div class="chart-card">
+                        <div class="chart-header-row">
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Complexity by Category :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('categoryPieChart', 'Category_Distribution')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(categoryPieChartInstance, 'Category_Distribution')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="custom-toolbar">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="category-filter-btn">Show: Complex ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="updateCategoryChart('COMPLEX', 'Complex')">Complex Cases</a>
+                                        <a onclick="updateCategoryChart('NON_COMPLEX', 'Non-Complex')">Non-Complex Cases</a>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="category-period" value="overall">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="category-period-btn">Period: Overall ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="selectCategoryPeriod('overall', 'Overall')">Overall</a>
+                                        <a onclick="selectCategoryPeriod('1m', 'Past 1 Month')">Past 1 Month</a>
+                                        <a onclick="selectCategoryPeriod('3m', 'Past 3 Months')">Past 3 Months</a>
+                                        <a onclick="selectCategoryPeriod('6m', 'Past 6 Months')">Past 6 Months</a>
+                                        <a onclick="selectCategoryPeriod('1y', 'Past Year')">Past Year</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-canvas-container">
+                            <canvas id="categoryPieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header-row">
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Top Referral Triggers :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('triggersBarChart', 'Referral_Triggers')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(triggersChartInstance, 'Referral_Triggers')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="custom-toolbar">
+                                <input type="hidden" id="triggers-period" value="overall">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="triggers-period-btn">Period: Overall ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="selectTriggersPeriod('overall', 'Overall')">Overall</a>
+                                        <a onclick="selectTriggersPeriod('1m', 'Past 1 Month')">Past 1 Month</a>
+                                        <a onclick="selectTriggersPeriod('3m', 'Past 3 Months')">Past 3 Months</a>
+                                        <a onclick="selectTriggersPeriod('6m', 'Past 6 Months')">Past 6 Months</a>
+                                        <a onclick="selectTriggersPeriod('1y', 'Past Year')">Past Year</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-canvas-container">
+                            <canvas id="triggersBarChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="hospital-insights" style="margin-top: 40px; margin-bottom: 40px;">
+                <h2 class="section-header">Hospital Insights:</h2>
+
+                <div class="charts-grid">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <div class="chart-header-row">
+                            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                                <h3 class="chart-title">Referrals by Hospital :</h3>
+                                <div class="dropdown" style="margin-left: auto;">
+                                    <button class="export-btn">Export Data ▼</button>
+                                    <div class="dropdown-content" style="right: 0; left: auto;">
+                                        <a onclick="exportChartPDF('hospitalBarChart', 'Hospital_Insights')">Export as PDF</a>
+                                        <a onclick="exportChartCSV(hospitalChartInstance, 'Hospital_Insights')">Export as Excel File</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="custom-toolbar">
+                                <input type="hidden" id="hospital-period" value="overall">
+                                <div class="dropdown">
+                                    <button class="dropbtn" id="hospital-period-btn">Period: Overall ▼</button>
+                                    <div class="dropdown-content">
+                                        <a onclick="selectHospitalPeriod('overall', 'Overall')">Overall</a>
+                                        <a onclick="selectHospitalPeriod('1m', 'Past 1 Month')">Past 1 Month</a>
+                                        <a onclick="selectHospitalPeriod('3m', 'Past 3 Months')">Past 3 Months</a>
+                                        <a onclick="selectHospitalPeriod('6m', 'Past 6 Months')">Past 6 Months</a>
+                                        <a onclick="selectHospitalPeriod('1y', 'Past Year')">Past Year</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-canvas-container">
+                            <canvas id="hospitalBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </section>
+
+    <script th:src="@{/js/WbsLanding.js}"></script>
+
+</div>
+</body>
+</html>

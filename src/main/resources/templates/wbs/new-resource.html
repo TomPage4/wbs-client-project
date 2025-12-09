@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+  <meta charset="UTF-8">
+  <title layout:fragment="title">New Resource</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+  <section class="wbs-resource-new-container">
+
+    <h1 class="wbs-resource-new-title">New Resource</h1>
+
+    <form id="newResourceForm"
+          th:action="@{'/wbs/resources'}"
+          th:object="${resourceForm}"
+          method="post"
+          class="wbs-resource-form">
+
+      <div class="wbs-resource-field">
+        <label for="resourceTitle">Title *</label>
+        <textarea id="resourceTitle"
+                  th:field="*{title}"
+                  required
+                  class="wbs-resource-textarea"></textarea>
+      </div>
+
+      <div class="wbs-resource-field">
+        <label for="resourceUrl">URL *</label>
+        <textarea id="resourceUrl"
+                  th:field="*{url}"
+                  required
+                  class="wbs-resource-textarea"></textarea>
+      </div>
+
+    </form>
+
+    <div class="wbs-resource-actions-row">
+
+      <div></div>
+
+      <div class="wbs-resource-actions-right">
+        <button type="submit"
+                form="newResourceForm"
+                class="wbs-category-btn wbs-category-btn-primary">
+          Create
+        </button>
+
+        <button class="wbs-category-btn wbs-category-btn-primary">
+          <a th:href="@{'/wbs/resources'}" class="wbs-category-cancel">
+            Cancel
+          </a>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+</body>
+</html>

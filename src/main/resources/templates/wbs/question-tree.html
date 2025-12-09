@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Question Tree</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <section class="question-tree">
+
+        <h1 class="question-tree-title">Question Tree</h1>
+
+        <p class="question-tree-meta"
+           th:text="'Category: ' + ${category}">
+        </p>
+
+        <div class="question-tree-graph-wrapper">
+        <pre class="mermaid question-tree-graph"
+             th:utext="${mermaidString}">
+        </pre>
+        </div>
+
+    </section>
+
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+        mermaid.initialize({
+            theme: 'base',
+            startOnLoad: true,
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            themeVariables: {
+                fontFamily: '\'Inter\', sans-serif',
+                primaryColor: '#fff',
+                primaryTextColor: '#1A171B',
+                primaryBorderColor: '#B80010',
+                lineColor: '#1A171B',
+                fontSize: '14px'
+            }
+        });
+    </script>
+
+</div>
+</body>
+</html>

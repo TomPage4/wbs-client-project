@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body th:classappend="${isEducationMode} ? 'education-mode' : ''">
+
+<!--<div layout:fragment="header_actions" class="header-nav-items">-->
+<!--    <a th:href="@{/user/previous-submissions}" class="nav-link header-btn">-->
+<!--        Previous Submissions-->
+<!--    </a>-->
+<!--    <a th:href="@{/resources}" class="nav-link header-btn">-->
+<!--        Resources-->
+<!--    </a>-->
+<!--</div>-->
+
+<div layout:fragment="content" class="question-page">
+
+    <section class="question-card">
+
+        <header class="question-card-header">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h1 class="question-text live-mode-title">
+                    <strong th:text="${isEducationMode} ? 'EDUCATION MODE' : 'LIVE MODE'">LIVE MODE</strong>
+                </h1>
+                <a th:if="${!isEducationMode}" href="/education/switch" class="btn-education-black">
+                    Switch to Education Mode
+                </a>
+                <a th:if="${isEducationMode}" href="/education/exit" class="btn-education-black">
+                    Exit Education Mode
+                </a>
+            </div>
+
+            <h2 class="question-text" style="margin-bottom: 8px;">
+                Welcome back, <span th:text="${user.firstName}">User</span>
+                <span th:if="${isEducationMode}">(Training)</span>
+            </h2>
+            <p class="questionnaire-id muted">
+                <span th:text="${user.hospital.name}">Hospital</span>
+            </p>
+
+            <div style="margin-bottom: 20px;">
+                <p style="margin-bottom: 4px; ">
+                    This tool guides hospital transfusion staff through a structured
+                    decision pathway to help determine whether a patient case requires
+                    referral to the Welsh Blood Service RCI laboratory.
+                    Select a category below to begin.
+                </p>
+                <p class="welsh-text" style="font-style: italic; color: #777; font-size: 13px; margin-top: 2px;">
+                    Mae'r offeryn hwn yn arwain staff trallwysiadau ysbyty trwy lwybr penderfynu strwythuredig
+                    i helpu i benderfynu a oes angen atgyfeirio achos claf i laboratori RCI Gwasanaeth Gwaed Cymru.
+                    Dewiswch gategori isod i ddechrau.
+                </p>
+            </div>
+
+            <div class="notification">
+                <div th:if="${isEducationMode}">
+                    <p><strong>TRAINING SESSION ACTIVE / <span class="welsh-text">SESIWN HYFFORDDI YN WEITHREDOL</span></strong></p>
+                    <p>
+                        You are in a simulated environment. Submissions created here will
+                        <strong>NOT</strong> be recorded as official clinical records.
+                    </p>
+                </div>
+
+                <div th:unless="${isEducationMode}">
+
+                    <p style="font-size: 16px; margin-bottom: 8px;">
+                        <strong>IMPORTANT / <span class="welsh-text" style="font-style: italic;">PWYSIG</span></strong>
+                    </p>
+
+                    <p style="margin-bottom: 8px; line-height: 1.4;">
+                        Before starting any assessment, please review the patient's record for the following:
+                        <br>
+                        <span class="welsh-text" style="font-style: italic; font-weight: normal; opacity: 0.85;">
+                            Cyn dechrau unrhyw asesiad, adolygwch gofnod y claf ar gyfer y canlynol:
+                        </span>
+                    </p>
+
+                    <ul style="margin-bottom: 0; padding-left: 20px;">
+                        <li style="margin-bottom: 4px;">
+                            Transfusion history / <span class="welsh-text" style="font-style: italic;">Hanes trallwysiadau</span>
+                        </li>
+                        <li style="margin-bottom: 4px;">
+                            Bone Marrow & Stem Cell Transplant history / <span class="welsh-text" style="font-style: italic;">Hanes Trawsblaniad Mêr Esgyrn a Bôn-gelloedd</span>
+                        </li>
+                        <li style="margin-bottom: 4px;">
+                            Monoclonal Antibody therapies / <span class="welsh-text" style="font-style: italic;">Therapïau Gwrthgyrff Monoclonaidd</span>
+                        </li>
+                        <li style="margin-bottom: 4px;">
+                            Pregnancy history / <span class="welsh-text" style="font-style: italic;">Hanes beichiogrwydd</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="question-body">
+
+            <div style="margin-top: 24px;">
+                <h2 class="question-text" style="font-size: 18px; border-bottom: none; margin-bottom: 16px;">
+                    Which category would you like to access?
+                </h2>
+
+                <div th:if="${inProgressSubmission != null}">
+                    <div class="resume-panel">
+                        <div>
+                            <div style="font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                                <span>Questionnaire in Progress</span>
+                            </div>
+                            <div style="font-size: 14px; margin-top: 4px;">
+                                Category: <strong th:text="${inProgressSubmission.category.name}">ABO</strong>
+
+                                <span style="margin-left: 12px; font-weight: 600; color: #b80010;">
+                                    ID: QN-<span th:text="${inProgressSubmission.id}">8</span>
+                                </span>
+
+                                <span style="margin-left: 12px; opacity: 0.8; border-left: 1px solid #ccc; padding-left: 12px;">
+                                    Started: <span th:text="${#temporals.format(inProgressSubmission.startedAt, 'dd/MM/yyyy HH:mm')}">Date</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center;">
+                            <form th:action="@{'/questionnaire/discard/' + ${inProgressSubmission.id}}"
+                                  method="post"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Are you sure you want to discard this assessment? All progress will be lost.');">
+                                <button type="submit" class="discard-btn">
+                                    Discard
+                                </button>
+                            </form>
+
+                            <a th:href="@{'/questionnaire/resume/' + ${inProgressSubmission.id}}"
+                               class="resume-btn">
+                                Continue &gt;
+                            </a>
+                        </div>
+                    </div>
+
+                    <hr class="section-divider">
+                </div>
+
+                <div class="category-grid">
+                    <div th:each="category : ${categories}">
+                        <a th:href="@{'/questionnaire/start/' + ${category.id}}"
+                           class="category-btn"
+                           th:classappend="${inProgressSubmission != null} ? 'disabled' : ''">
+
+                            <span class="category-title" th:text="${category.name}">Category Name</span>
+                            <span class="category-desc" th:text="${category.description}">Description</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </section>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Manage Questions</title>
+</head>
+<body>
+<div layout:fragment="content" class="wbs-questions">
+
+    <section class="wbs-questions-section">
+
+        <div class="wbs-questions-header">
+            <div class="wbs-questions-header-left">
+                <h1 class="wbs-questions-title">Manage Questions</h1>
+                <p class="wbs-questions-intro"
+                   th:text="'Category: ' + ${category}"></p>
+            </div>
+
+            <div class="wbs-questions-header-right">
+                <a th:href="@{'/wbs/' + ${categoryId} + '/questions/tree'}"
+                   class="wbs-questions-btn wbs-questions-btn-primary">
+                    View Question Tree
+                </a>
+
+                <a th:href="@{'/wbs/' + ${categoryId} + '/questions/new'}"
+                   class="wbs-questions-btn wbs-questions-btn-secondary">
+                    + New
+                </a>
+            </div>
+        </div>
+
+        <table class="wbs-questions-table">
+            <thead>
+            <tr>
+                <th>Question ID</th>
+                <th>Question</th>
+                <th>Last Updated</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(questions)}">
+                <td colspan="4">No questions available.</td>
+            </tr>
+            <tr th:each="row : ${questions}">
+                <td th:text="${row.questionId}"></td>
+                <td th:text="${row.question}"></td>
+                <td th:text="${row.lastUpdated != null ? row.lastUpdated : '-'}"></td>
+                <td>
+                    <a th:href="@{'/wbs/' + ${categoryId} + '/questions/' + ${row.questionId} + '/edit'}"
+                       class="wbs-questions-view-link">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</div>
+</body>
+</html>
