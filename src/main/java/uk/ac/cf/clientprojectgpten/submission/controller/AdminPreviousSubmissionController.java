@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import uk.ac.cf.clientprojectgpten.submission.dto.AdminPreviousSubmissionDTO;
 import uk.ac.cf.clientprojectgpten.submission.service.AdminPreviousSubmissionService;
+import uk.ac.cf.clientprojectgpten.submission.service.PreviousSubmissionService;
 import uk.ac.cf.clientprojectgpten.user.dto.UserAccountDTO;
 
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.List;
 public class AdminPreviousSubmissionController {
 
     private final AdminPreviousSubmissionService adminPreviousSubmissionService;
+    private final PreviousSubmissionService previousSubmissionService;
 
     @GetMapping("/submissions")
     public String adminShowPreviousSubmissions(
@@ -32,7 +34,7 @@ public class AdminPreviousSubmissionController {
             String maxDate,
             @RequestParam(required = false)
             List<String> categories,
-            @RequestParam(required = false)
+            @RequestParam(required = false, name = "users")
             List<Long> userIds
     ) {
 
@@ -45,9 +47,8 @@ public class AdminPreviousSubmissionController {
                 userIds
         );
 
-        List<String> availableCategories = adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories(previousSubmissions);
-
-        List<UserAccountDTO> availableUsers = adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(previousSubmissions);
+        List<String> availableCategories = adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories();
+        List<UserAccountDTO> availableUsers = adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(previousSubmissionService.getCurrentUserHospital());
 
         model.addAttribute("previousSubmissions", previousSubmissions);
         model.addAttribute("sort", sort);

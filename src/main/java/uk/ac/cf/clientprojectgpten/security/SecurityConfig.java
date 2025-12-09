@@ -72,7 +72,7 @@ public class SecurityConfig {
 
                         // Hospital admin pages – ONLY HOSPITAL_ADMIN may see these
                         .requestMatchers("/admin/**")
-                        .hasRole("HOSPITAL_ADMIN")
+                        .hasAnyRole("HOSPITAL_ADMIN", "WBS_ADMIN")
 
                         // Clinical / live-mode pages – all logged-in roles allowed
                         .requestMatchers(

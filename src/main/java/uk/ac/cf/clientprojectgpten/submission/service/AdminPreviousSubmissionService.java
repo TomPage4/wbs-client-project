@@ -181,49 +181,60 @@ public class AdminPreviousSubmissionService {
         return result;
     }
 
-    public List<String> getAvailablePreviousSubmissionCategories(
-            List<AdminPreviousSubmissionDTO> previousSubmissions
-    ) {
+    public List<String> getAvailablePreviousSubmissionCategories() {
+        List<QuestionnaireSubmission> submissions =
+                questionnaireSubmissionRepository.findBySubmissionStatus(SubmissionStatus.COMPLETED);
+
         List<String> available = new ArrayList<>();
         Set<String> seen = new HashSet<>();
 
-        if (previousSubmissions == null) {
-            return available;
-        }
+        for (QuestionnaireSubmission submission : submissions) {
+            if (submission == null) continue;
 
-        for (AdminPreviousSubmissionDTO dto : previousSubmissions) {
-            if (dto == null) {
-                continue;
-            }
+            Category category = submission.getCategory();
+            if (category == null) continue;
 
-            String category = dto.getCategory();
-            if (category != null && !seen.contains(category)) {
-                seen.add(category);
-                available.add(category);
+            String categoryName = category.getName();
+            if (categoryName != null && !seen.contains(categoryName)) {
+                seen.add(categoryName);
+                available.add(categoryName);
             }
         }
 
         return available;
     }
 
-    public List<UserAccountDTO> getAvailablePreviousSubmissionUsers(
-            List<AdminPreviousSubmissionDTO> previousSubmissions
-    ) {
+    public List<UserAccountDTO> getAvailablePreviousSubmissionUsers(Hospital currentUserHospital) {
+
+        List<QuestionnaireSubmission> submissions =
+                questionnaireSubmissionRepository.findBySubmissionStatus(SubmissionStatus.COMPLETED);
+
         List<UserAccountDTO> available = new ArrayList<>();
         Set<Long> seen = new HashSet<>();
 
-        if (previousSubmissions == null) {
-            return available;
+        if (currentUserHospital == null) {
+            return available; // safety
         }
 
-        for (AdminPreviousSubmissionDTO dto : previousSubmissions) {
-            if (dto == null) continue;
+        Long hospitalId = currentUserHospital.getId();
 
-            Long userId = dto.getUserId();
-            String userName = dto.getUserName();
+        for (QuestionnaireSubmission submission : submissions) {
+            if (submission == null) continue;
+
+            Hospital submissionHospital = submission.getHospital();
+            if (submissionHospital == null || !submissionHospital.getId().equals(hospitalId)) {
+                continue;
+            }
+
+            UserAccount user = submission.getUser();
+            if (user == null) continue;
+
+            Long userId = user.getId();
 
             if (userId != null && !seen.contains(userId)) {
                 seen.add(userId);
+
+                String userName = user.getFirstName() + " " + user.getLastName();
                 available.add(new UserAccountDTO(userId, userName));
             }
         }
