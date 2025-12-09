@@ -6,8 +6,10 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.submission.dto.AdminPreviousSubmissionDTO;
 import uk.ac.cf.clientprojectgpten.submission.service.AdminPreviousSubmissionService;
+import uk.ac.cf.clientprojectgpten.submission.service.PreviousSubmissionService;
 import uk.ac.cf.clientprojectgpten.user.dto.UserAccountDTO;
 
 import java.util.Arrays;
@@ -29,9 +31,12 @@ class AdminPreviousSubmissionControllerTest {
     @MockitoBean
     private AdminPreviousSubmissionService adminPreviousSubmissionService;
 
+    @MockitoBean
+    private PreviousSubmissionService previousSubmissionService;
+
     @Test
-    @WithMockUser(roles = "HOSPITAL_ADMIN")
-    void adminShowPreviousSubmissions_withParametersPopulatesModelAndReturnsView() throws Exception {
+    @WithMockUser
+    void adminShowPreviousSubmissions_withAllParametersPopulatesModelAndReturnsView() throws Exception {
 
 //        GIVEN
         String sort = "category";
@@ -39,21 +44,13 @@ class AdminPreviousSubmissionControllerTest {
         String minDate = "2024-01-01";
         String maxDate = "2024-01-31";
         List<String> categories = Arrays.asList("ABO Grouping", "Rhesus");
-        List<Long> userIds = Arrays.asList(1L, 2L);
+        List<Long> userIds = Arrays.asList(10L, 20L);
 
         AdminPreviousSubmissionDTO firstSubmissionDto = new AdminPreviousSubmissionDTO();
-        firstSubmissionDto.setSubmissionId(10L);
-        firstSubmissionDto.setUserId(1L);
-        firstSubmissionDto.setUserName("Alice Smith");
-        firstSubmissionDto.setCategory("ABO Grouping");
-        firstSubmissionDto.setCompletionDate("01/01/2024");
+        firstSubmissionDto.setSubmissionId(1L);
 
         AdminPreviousSubmissionDTO secondSubmissionDto = new AdminPreviousSubmissionDTO();
-        secondSubmissionDto.setSubmissionId(11L);
-        secondSubmissionDto.setUserId(2L);
-        secondSubmissionDto.setUserName("Bob Jones");
-        secondSubmissionDto.setCategory("Rhesus");
-        secondSubmissionDto.setCompletionDate("02/01/2024");
+        secondSubmissionDto.setSubmissionId(2L);
 
         List<AdminPreviousSubmissionDTO> previousSubmissions = Arrays.asList(
                 firstSubmissionDto,
@@ -61,7 +58,13 @@ class AdminPreviousSubmissionControllerTest {
         );
 
         List<String> availableCategories = Collections.singletonList("ABO Grouping");
-        List<UserAccountDTO> availableUsers = Collections.singletonList(new UserAccountDTO(1L, "Alice Smith"));
+
+        UserAccountDTO firstUserDto = new UserAccountDTO(10L, "Alice Smith");
+        UserAccountDTO secondUserDto = new UserAccountDTO(20L, "Bob Jones");
+        List<UserAccountDTO> availableUsers = Arrays.asList(firstUserDto, secondUserDto);
+
+        Hospital currentHospital = new Hospital();
+        currentHospital.setId(1L);
 
 //        WHEN
         when(adminPreviousSubmissionService.findPreviousSubmissions(
@@ -73,10 +76,12 @@ class AdminPreviousSubmissionControllerTest {
                 eq(userIds)
         )).thenReturn(previousSubmissions);
 
-        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories(previousSubmissions))
+        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories())
                 .thenReturn(availableCategories);
 
-        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(previousSubmissions))
+        when(previousSubmissionService.getCurrentUserHospital()).thenReturn(currentHospital);
+
+        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(eq(currentHospital)))
                 .thenReturn(availableUsers);
 
 //        THEN
@@ -86,7 +91,7 @@ class AdminPreviousSubmissionControllerTest {
                         .param("minDate", minDate)
                         .param("maxDate", maxDate)
                         .param("categories", "ABO Grouping", "Rhesus")
-                        .param("userIds", "1", "2"))
+                        .param("users", "10", "20"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("admin/prev-submissions"))
                 .andExpect(model().attribute("previousSubmissions", previousSubmissions))
@@ -108,18 +113,22 @@ class AdminPreviousSubmissionControllerTest {
                 eq(userIds)
         );
 
-        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionCategories(previousSubmissions);
-        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionUsers(previousSubmissions);
+        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionCategories();
+        verify(previousSubmissionService).getCurrentUserHospital();
+        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionUsers(eq(currentHospital));
     }
 
     @Test
-    @WithMockUser(roles = "HOSPITAL_ADMIN")
-    void adminShowPreviousSubmissions_withoutParametersUsesDefaultsAndReturnsView() throws Exception {
+    @WithMockUser
+    void adminShowPreviousSubmissions_withMissingParametersUsesDefaults() throws Exception {
 
 //        GIVEN
         List<AdminPreviousSubmissionDTO> previousSubmissions = Collections.emptyList();
         List<String> availableCategories = Collections.emptyList();
         List<UserAccountDTO> availableUsers = Collections.emptyList();
+
+        Hospital currentHospital = new Hospital();
+        currentHospital.setId(2L);
 
 //        WHEN
         when(adminPreviousSubmissionService.findPreviousSubmissions(
@@ -131,10 +140,12 @@ class AdminPreviousSubmissionControllerTest {
                 eq(null)
         )).thenReturn(previousSubmissions);
 
-        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories(previousSubmissions))
+        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionCategories())
                 .thenReturn(availableCategories);
 
-        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(previousSubmissions))
+        when(previousSubmissionService.getCurrentUserHospital()).thenReturn(currentHospital);
+
+        when(adminPreviousSubmissionService.getAvailablePreviousSubmissionUsers(eq(currentHospital)))
                 .thenReturn(availableUsers);
 
 //        THEN
@@ -160,7 +171,8 @@ class AdminPreviousSubmissionControllerTest {
                 eq(null)
         );
 
-        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionCategories(previousSubmissions);
-        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionUsers(previousSubmissions);
+        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionCategories();
+        verify(previousSubmissionService).getCurrentUserHospital();
+        verify(adminPreviousSubmissionService).getAvailablePreviousSubmissionUsers(eq(currentHospital));
     }
 }
