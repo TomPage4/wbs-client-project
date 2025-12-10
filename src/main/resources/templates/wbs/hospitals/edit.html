@@ -82,6 +82,37 @@
                     <div class="error" th:errors="*{adminPasswordConfirm}"></div>
                 </div>
             </div>
+                <!-- Admin 2 -->
+                <div class="section-box">
+                    <h3>Hospital Admin 2</h3>
+
+                    <div class="two-columns">
+                        <div>
+                            <label>First Name</label>
+                            <input type="text" th:field="*{admin2FirstName}" class="input-field">
+                            <div class="error" th:errors="*{admin2FirstName}"></div>
+                        </div>
+
+                        <div>
+                            <label>Last Name</label>
+                            <input type="text" th:field="*{admin2LastName}" class="input-field">
+                            <div class="error" th:errors="*{admin2LastName}"></div>
+                        </div>
+                    </div>
+
+                    <label>Email</label>
+                    <input type="email" th:field="*{admin2Email}" class="input-field">
+                    <div class="error" th:errors="*{admin2Email}"></div>
+
+                    <label>Password</label>
+                    <input type="password" th:field="*{admin2Password}" class="input-field">
+
+                    <label>Confirm password</label>
+                    <input type="password" th:field="*{admin2PasswordConfirm}" class="input-field">
+                    <div class="error" th:errors="*{admin2PasswordConfirm}"></div>
+                </div>
+
+
 
             <div class="button-row">
                 <a th:href="@{'/wbs/hospitals/' + ${hospitalId} + '/delete'}"
