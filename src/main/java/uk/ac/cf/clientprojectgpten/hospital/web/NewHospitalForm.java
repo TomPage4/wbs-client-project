@@ -39,4 +39,11 @@ public class NewHospitalForm {
     // confirm password field (must match in controller)
     @NotBlank
     private String adminPasswordConfirm;
+
+    // Admin 2 (OPTIONAL – no @NotBlank)
+    private String admin2FirstName;
+    private String admin2LastName;
+    private String admin2Email;
+    private String admin2Password;
+    private String admin2PasswordConfirm;
 }

@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.StringUtils;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
@@ -62,6 +63,18 @@ public class WbsHospitalAdminController {
                     "Passwords do not match");
         }
 
+        // Admin 2 password match (only if second admin fields used)
+        if (StringUtils.hasText(form.getAdmin2Email()) ||
+                StringUtils.hasText(form.getAdmin2Password()) ||
+                StringUtils.hasText(form.getAdmin2PasswordConfirm())) {
+
+            if (!StringUtils.hasText(form.getAdmin2Password()) ||
+                    !form.getAdmin2Password().equals(form.getAdmin2PasswordConfirm())) {
+                bindingResult.rejectValue("admin2PasswordConfirm", "password.mismatch",
+                        "Passwords do not match");
+            }
+        }
+
         if (bindingResult.hasErrors()) {
             return "wbs/hospitals/new";
         }
@@ -98,11 +111,24 @@ public class WbsHospitalAdminController {
                                  BindingResult bindingResult,
                                  Model model) {
 
-        // only check password if user tries to change it
-        if (form.getAdminPassword() != null && !form.getAdminPassword().isBlank()
-                && !form.getAdminPassword().equals(form.getAdminPasswordConfirm())) {
-            bindingResult.rejectValue("adminPasswordConfirm", "password.mismatch",
-                    "Passwords do not match");
+        // Admin 1 password check
+        if (StringUtils.hasText(form.getAdminPassword()) ||
+                StringUtils.hasText(form.getAdminPasswordConfirm())) {
+
+            if (!form.getAdminPassword().equals(form.getAdminPasswordConfirm())) {
+                bindingResult.rejectValue("adminPasswordConfirm", "password.mismatch",
+                        "Passwords do not match");
+            }
+        }
+
+        // Admin 2 password check
+        if (StringUtils.hasText(form.getAdmin2Password()) ||
+                StringUtils.hasText(form.getAdmin2PasswordConfirm())) {
+
+            if (!form.getAdmin2Password().equals(form.getAdmin2PasswordConfirm())) {
+                bindingResult.rejectValue("admin2PasswordConfirm", "password.mismatch",
+                        "Passwords do not match");
+            }
         }
 
         if (bindingResult.hasErrors()) {

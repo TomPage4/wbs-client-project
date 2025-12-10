@@ -35,4 +35,11 @@ public class EditHospitalForm {
 
     // confirm password only if changing it
     private String adminPasswordConfirm;
+
+    // Admin 2 (all optional)
+    private String admin2FirstName;
+    private String admin2LastName;
+    private String admin2Email;
+    private String admin2Password;
+    private String admin2PasswordConfirm;
 }

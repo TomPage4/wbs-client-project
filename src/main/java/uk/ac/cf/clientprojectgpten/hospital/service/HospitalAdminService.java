@@ -11,6 +11,7 @@ import uk.ac.cf.clientprojectgpten.hospital.web.NewHospitalForm;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
 import uk.ac.cf.clientprojectgpten.user.model.UserRole;
 import uk.ac.cf.clientprojectgpten.user.repository.UserAccountRepository;
+import java.util.Comparator;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -42,17 +43,35 @@ public class HospitalAdminService {
 
         Hospital savedHospital = hospitalRepository.save(hospital);
 
-        UserAccount admin = new UserAccount();
-        admin.setHospital(savedHospital);
-        admin.setFirstName(form.getAdminFirstName());
-        admin.setLastName(form.getAdminLastName());
-        admin.setEmail(form.getAdminEmail());
-        admin.setUserRole(UserRole.HOSPITAL_ADMIN);
-        admin.setCreatedAt(LocalDateTime.now());
-        admin.setUpdatedAt(LocalDateTime.now());
-        admin.setPassword(passwordEncoder.encode(form.getAdminPassword()));
+        UserAccount admin1 = new UserAccount();
+        admin1.setHospital(savedHospital);
+        admin1.setFirstName(form.getAdminFirstName());
+        admin1.setLastName(form.getAdminLastName());
+        admin1.setEmail(form.getAdminEmail());
+        admin1.setUserRole(UserRole.HOSPITAL_ADMIN);
+        admin1.setCreatedAt(LocalDateTime.now());
+        admin1.setUpdatedAt(LocalDateTime.now());
+        admin1.setPassword(passwordEncoder.encode(form.getAdminPassword()));
 
-        userAccountRepository.save(admin);
+        userAccountRepository.save(admin1);
+
+        // -------- Admin 2 (optional) ----------
+        if (form.getAdmin2Email() != null && !form.getAdmin2Email().isBlank()) {
+            UserAccount admin2 = new UserAccount();
+            admin2.setHospital(savedHospital);
+            admin2.setFirstName(form.getAdmin2FirstName());
+            admin2.setLastName(form.getAdmin2LastName());
+            admin2.setEmail(form.getAdmin2Email());
+            admin2.setUserRole(UserRole.HOSPITAL_ADMIN);
+            admin2.setCreatedAt(LocalDateTime.now());
+            admin2.setUpdatedAt(LocalDateTime.now());
+
+            if (form.getAdmin2Password() != null && !form.getAdmin2Password().isBlank()) {
+                admin2.setPassword(passwordEncoder.encode(form.getAdmin2Password()));
+            }
+
+            userAccountRepository.save(admin2);
+        }
 
         return savedHospital;
     }
@@ -73,6 +92,20 @@ public class HospitalAdminService {
         return userAccountRepository
                 .findFirstByHospitalAndUserRoleOrderByCreatedAtAsc(hospital, UserRole.HOSPITAL_ADMIN)
                 .orElse(null);
+    }
+    public UserAccount getSecondaryAdmin(Hospital hospital) {
+        List<UserAccount> admins =
+                userAccountRepository.findByHospitalAndUserRole(hospital, UserRole.HOSPITAL_ADMIN);
+
+        if (admins.isEmpty()) {
+            return null;
+        }
+
+        // oldest first
+        admins.sort(Comparator.comparing(UserAccount::getCreatedAt));
+
+        // second admin if present
+        return admins.size() >= 2 ? admins.get(1) : null;
     }
 
     // simple in-memory search on name, address, or HS-{id}
@@ -97,17 +130,45 @@ public class HospitalAdminService {
         hospital.setAddress(form.getAddress());
         hospital.setUpdatedAt(LocalDateTime.now());
 
-        UserAccount admin = getPrimaryAdmin(hospital);
-        if (admin != null) {
-            admin.setFirstName(form.getAdminFirstName());
-            admin.setLastName(form.getAdminLastName());
-            admin.setEmail(form.getAdminEmail());
-            admin.setUpdatedAt(LocalDateTime.now());
+        UserAccount admin1 = getPrimaryAdmin(hospital);
+        if (admin1 != null) {
+            admin1.setFirstName(form.getAdminFirstName());
+            admin1.setLastName(form.getAdminLastName());
+            admin1.setEmail(form.getAdminEmail());
+            admin1.setUpdatedAt(LocalDateTime.now());
 
             // only change password if a new one was entered
             if (form.getAdminPassword() != null && !form.getAdminPassword().isBlank()) {
-                admin.setPassword(passwordEncoder.encode(form.getAdminPassword()));
+                admin1.setPassword(passwordEncoder.encode(form.getAdminPassword()));
             }
+        }
+
+        // -------- Admin 2 (optional) ----------
+        boolean admin2FormProvided =
+                (form.getAdmin2Email() != null && !form.getAdmin2Email().isBlank()) ||
+                        (form.getAdmin2FirstName() != null && !form.getAdmin2FirstName().isBlank()) ||
+                        (form.getAdmin2LastName() != null && !form.getAdmin2LastName().isBlank());
+
+        if (admin2FormProvided) {
+            UserAccount admin2 = getSecondaryAdmin(hospital);
+
+            if (admin2 == null) {
+                admin2 = new UserAccount();
+                admin2.setHospital(hospital);
+                admin2.setUserRole(UserRole.HOSPITAL_ADMIN);
+                admin2.setCreatedAt(LocalDateTime.now());
+            }
+
+            admin2.setFirstName(form.getAdmin2FirstName());
+            admin2.setLastName(form.getAdmin2LastName());
+            admin2.setEmail(form.getAdmin2Email());
+            admin2.setUpdatedAt(LocalDateTime.now());
+
+            if (form.getAdmin2Password() != null && !form.getAdmin2Password().isBlank()) {
+                admin2.setPassword(passwordEncoder.encode(form.getAdmin2Password()));
+            }
+
+            userAccountRepository.save(admin2);
         }
     }
 }
