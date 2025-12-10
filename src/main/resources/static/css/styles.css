@@ -79,12 +79,43 @@ h1 {
     padding: 1rem 1rem;
 }
 
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
 .footer-text {
     color: #ffffff;
     text-align: center;
     margin: 0;
     font-weight: 700;
     font-size: 0.9rem;
+    width: 100%;
+}
+
+.logout-form {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.footer-logout-btn {
+    background: #1A171B;
+    color: #ffffff;
+    padding: 0.4rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease-in-out;
+}
+
+.footer-logout-btn:hover {
+    background: #333034;
 }
 
 .results-heading {
