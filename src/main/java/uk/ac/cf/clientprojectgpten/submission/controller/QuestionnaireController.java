@@ -2,8 +2,8 @@ package uk.ac.cf.clientprojectgpten.submission.controller;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -15,6 +15,7 @@ import uk.ac.cf.clientprojectgpten.submission.model.SubmissionAnswer;
 import uk.ac.cf.clientprojectgpten.submission.service.QuestionnaireService;
 import uk.ac.cf.clientprojectgpten.submission.dto.AnswerForm;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
+import uk.ac.cf.clientprojectgpten.user.security.CustomUserDetails;
 
 import java.util.List;
 
@@ -50,17 +51,37 @@ public class QuestionnaireController {
     }
 
     // Temp user mock
+//    private UserAccount resolveCurrentUser() {
+//        UserAccount user = new UserAccount();
+//        user.setId(1L);
+//
+//        Hospital hospital = new Hospital();
+//        hospital.setId(1L);
+//        hospital.setName("Test Hospital");
+//        user.setHospital(hospital);
+//
+//        return user;
+//    }
+
     private UserAccount resolveCurrentUser() {
+
+        CustomUserDetails principal =
+                (CustomUserDetails) SecurityContextHolder.getContext()
+                        .getAuthentication()
+                        .getPrincipal();
+
+        UserAccount loggedIn = principal.getUser();
+
         UserAccount user = new UserAccount();
-        user.setId(1L);
+        user.setId(loggedIn.getId());
 
         Hospital hospital = new Hospital();
-        hospital.setId(1L);
-        hospital.setName("Test Hospital");
+        hospital.setId(loggedIn.getHospital().getId());
         user.setHospital(hospital);
 
         return user;
     }
+
 
     // Resume questionnaire
     @GetMapping("/resume/{submissionId}")

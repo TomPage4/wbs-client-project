@@ -2,50 +2,60 @@
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{wbs/layout/wbs_base}">
+      layout:decorate="~{base}">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Add Hospital</title>
+    <title layout:fragment="title">New Hospital</title>
 </head>
 
 <body>
-<section layout:fragment="content" class="wbs-content-wrapper">
+<div layout:fragment="content" class="wbs-hospitals-page">
 
-    <!-- showing the create-hospital form -->
-    <div class="form-container">
+    <section class="wbs-hospitals-section wbs-hospital-edit-section">
 
-        <h1>Add Hospital</h1>
+        <div class="wbs-hospital-edit-header">
+            <div>
+                <h1 class="wbs-hospital-edit-title">Add Hospital</h1>
+                <p class="wbs-hospital-edit-intro">
+                    Create a new hospital and its primary admin account.
+                </p>
+            </div>
 
-        <!-- posting to /wbs/hospitals/new -->
+            <a th:href="@{/wbs/hospitals}"
+               class="wbs-hospitals-btn wbs-hospitals-btn-primary wbs-hospital-edit-back">
+                Back to list
+            </a>
+        </div>
+
         <form th:action="@{/wbs/hospitals/new}"
               th:object="${form}"
-              method="post">
+              method="post"
+              class="wbs-hospital-edit-form">
 
-            <!-- hospital name -->
-            <label for="name">Name *</label>
-            <input id="name" type="text" th:field="*{name}" class="input-field">
-            <div class="error" th:errors="*{name}"></div>
+            <div class="wbs-form-group">
+                <label for="name">Name *</label>
+                <input id="name" type="text" th:field="*{name}" class="input-field">
+                <div class="error" th:errors="*{name}"></div>
+            </div>
 
-            <!-- hospital address -->
-            <label for="address">Address *</label>
-            <input id="address" type="text" th:field="*{address}" class="input-field">
-            <div class="error" th:errors="*{address}"></div>
+            <div class="wbs-form-group">
+                <label for="address">Address *</label>
+                <input id="address" type="text" th:field="*{address}" class="input-field">
+                <div class="error" th:errors="*{address}"></div>
+            </div>
 
-            <!-- admin section -->
             <div class="section-box">
                 <h3>Hospital Admin 1 *</h3>
 
-                <!-- admin first/last name -->
                 <div class="two-columns">
-                    <div>
+                    <div class="wbs-form-group">
                         <label for="adminFirstName">First Name *</label>
                         <input id="adminFirstName" type="text"
                                th:field="*{adminFirstName}" class="input-field">
                         <div class="error" th:errors="*{adminFirstName}"></div>
                     </div>
 
-                    <div>
+                    <div class="wbs-form-group">
                         <label for="adminLastName">Last Name *</label>
                         <input id="adminLastName" type="text"
                                th:field="*{adminLastName}" class="input-field">
@@ -53,32 +63,40 @@
                     </div>
                 </div>
 
-                <!-- admin email -->
-                <label for="adminEmail">Email *</label>
-                <input id="adminEmail" type="email"
-                       th:field="*{adminEmail}" class="input-field">
-                <div class="error" th:errors="*{adminEmail}"></div>
+                <div class="wbs-form-group">
+                    <label for="adminEmail">Email *</label>
+                    <input id="adminEmail" type="email"
+                           th:field="*{adminEmail}" class="input-field">
+                    <div class="error" th:errors="*{adminEmail}"></div>
+                </div>
 
-                <!-- admin passwords -->
-                <label for="adminPassword">Password *</label>
-                <input id="adminPassword" type="password"
-                       th:field="*{adminPassword}" class="input-field">
+                <div class="wbs-form-group">
+                    <label for="adminPassword">Password *</label>
+                    <input id="adminPassword" type="password"
+                           th:field="*{adminPassword}" class="input-field">
+                </div>
 
-                <label for="adminPasswordConfirm">Confirm Password *</label>
-                <input id="adminPasswordConfirm" type="password"
-                       th:field="*{adminPasswordConfirm}" class="input-field">
-                <div class="error" th:errors="*{adminPasswordConfirm}"></div>
+                <div class="wbs-form-group">
+                    <label for="adminPasswordConfirm">Confirm Password *</label>
+                    <input id="adminPasswordConfirm" type="password"
+                           th:field="*{adminPasswordConfirm}" class="input-field">
+                    <div class="error" th:errors="*{adminPasswordConfirm}"></div>
+                </div>
             </div>
 
-            <!-- save button -->
             <div class="button-row-right">
-                <button type="submit" class="btn-save">Create</button>
+                <a th:href="@{/wbs/hospitals}" class="btn-primary-action">Cancel</a>
+
+                <button type="submit"
+                        class="btn-primary-action">
+                    Create
+                </button>
             </div>
 
         </form>
 
-    </div>
+    </section>
 
-</section>
+</div>
 </body>
 </html>
