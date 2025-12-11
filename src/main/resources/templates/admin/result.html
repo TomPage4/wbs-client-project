@@ -2,6 +2,7 @@
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       layout:decorate="~{base}">
 <head>
   <meta charset="UTF-8">
@@ -72,7 +73,9 @@
     </section>
 
     <div class="button-row">
-      <a class="result-btn home-btn" th:href="@{'/'}">Home</a>
+      <a class="result-btn home-btn" sec:authorize="hasRole('HOSPITAL_ADMIN')" th:href="@{'/admin'}">Home</a>
+
+      <a class="result-btn home-btn" sec:authorize="hasRole('WBS_ADMIN')" th:href="@{'/wbs'}">Home</a>
 
       <a class="result-btn download-btn" th:href="@{'/admin/submissions/' + ${submission.id} + '/download'}">Download</a>
     </div>
