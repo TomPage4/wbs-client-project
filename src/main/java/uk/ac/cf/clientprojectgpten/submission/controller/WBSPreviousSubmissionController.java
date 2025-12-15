@@ -6,7 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import uk.ac.cf.clientprojectgpten.hospital.DTO.HospitalAccountDTO;
+import uk.ac.cf.clientprojectgpten.hospital.dto.HospitalAccountDTO;
 import uk.ac.cf.clientprojectgpten.submission.dto.WBSPreviousSubmissionDTO;
 import uk.ac.cf.clientprojectgpten.submission.service.WBSPreviousSubmissionService;
 import uk.ac.cf.clientprojectgpten.user.dto.UserAccountDTO;

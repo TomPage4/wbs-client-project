@@ -1,4 +1,4 @@
-package uk.ac.cf.clientprojectgpten.hospital.DTO;
+package uk.ac.cf.clientprojectgpten.hospital.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

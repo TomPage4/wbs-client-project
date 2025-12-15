@@ -25,7 +25,6 @@ public class SecurityConfig {
     }
 
 //    @Bean
-//    bring this back when not development
 //    public PasswordEncoder passwordEncoder() {
 //        // BCrypt – secure one-way hashing
 //        return new BCryptPasswordEncoder();

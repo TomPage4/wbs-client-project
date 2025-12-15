@@ -1,25 +1,18 @@
 package uk.ac.cf.clientprojectgpten.submission.service;
 
-import jakarta.servlet.ServletOutputStream;
-import jakarta.servlet.http.HttpServletResponse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import uk.ac.cf.clientprojectgpten.category.model.Category;
 import uk.ac.cf.clientprojectgpten.outcome.model.Outcome;
 import uk.ac.cf.clientprojectgpten.submission.dto.RecommendationResultDTO;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
-import uk.ac.cf.clientprojectgpten.submission.model.SubmissionAnswer;
 import uk.ac.cf.clientprojectgpten.submission.repository.QuestionnaireSubmissionRepository;
 import uk.ac.cf.clientprojectgpten.submission.repository.SubmissionAnswerRepository;
 import uk.ac.cf.clientprojectgpten.user.model.UserAccount;
 import uk.ac.cf.clientprojectgpten.user.repository.UserAccountRepository;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.util.Collections;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;

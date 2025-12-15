@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Edit Hospital</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="wbs-new-hospital-page">
+
+    <section class="wbs-new-hospital-section">
+
+        <div class="wbs-new-hospital-header">
+            <div>
+                <h1 class="wbs-new-hospital-title">Edit Hospital</h1>
+                <p class="wbs-new-hospital-intro">
+                    Update hospital details and admin accounts.
+                </p>
+            </div>
+        </div>
+
+        <form method="post"
+              id="editHospitalForm"
+              th:action="@{'/wbs/hospitals/' + ${hospitalId}}"
+              th:object="${hospitalForm}"
+              class="wbs-new-hospital-form">
+
+            <input type="hidden" th:field="*{adminOneId}">
+            <input type="hidden" th:field="*{adminTwoId}">
+
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">Hospital details</h2>
+
+                <div class="wbs-new-hospital-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="hospitalName">Hospital name</label>
+                        <input id="hospitalName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{hospitalName}"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="hospitalAddress">Address</label>
+                        <input id="hospitalAddress"
+                               type="text"
+                               class="form-input"
+                               th:field="*{hospitalAddress}"
+                               maxlength="255"
+                               required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">Primary admin (required)</h2>
+
+                <div class="wbs-new-hospital-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneFirstName">First name</label>
+                        <input id="adminOneFirstName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminOneFirstName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneLastName">Last name</label>
+                        <input id="adminOneLastName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminOneLastName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneEmail">Email</label>
+                        <input id="adminOneEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminOneEmail}"
+                               maxlength="255"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneConfirmEmail">Confirm email</label>
+                        <input id="adminOneConfirmEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminOneConfirmEmail}"
+                               maxlength="255"
+                               required>
+                    </div>
+                </div>
+                <div class="password-reset-container">
+                    <button type="submit"
+                            form="resetAdminOneForm"
+                            class="wbs-hospital-btn wbs-hospital-btn-delete">
+                        Reset password
+                    </button>
+                </div>
+            </div>
+
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">Second admin (optional)</h2>
+
+                <p class="wbs-new-hospital-hint">
+                    Leave all fields blank if you don’t want to store a second admin.
+                </p>
+
+                <div class="wbs-new-hospital-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoFirstName">First name</label>
+                        <input id="adminTwoFirstName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminTwoFirstName}"
+                               maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoLastName">Last name</label>
+                        <input id="adminTwoLastName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminTwoLastName}"
+                               maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoEmail">Email</label>
+                        <input id="adminTwoEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminTwoEmail}"
+                               maxlength="255">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoConfirmEmail">Confirm email</label>
+                        <input id="adminTwoConfirmEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminTwoConfirmEmail}"
+                               maxlength="255">
+                    </div>
+                </div>
+                <div class="password-reset-container">
+                    <button th:if="*{adminTwoId != null}"
+                            type="submit"
+                            form="resetAdminTwoForm"
+                            class="wbs-hospital-btn wbs-hospital-btn-delete">
+                        Reset password
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <form id="resetAdminOneForm"
+              method="post"
+              th:action="@{'/wbs/hospitals/' + ${hospitalId} + '/admins/' + ${hospitalForm.adminOneId} + '/reset-password'}"
+              onsubmit="return confirm('Reset this admin password and email them a new one?');">
+        </form>
+
+        <form th:if="${hospitalForm.adminTwoId != null}"
+              id="resetAdminTwoForm"
+              method="post"
+              th:action="@{'/wbs/hospitals/' + ${hospitalId} + '/admins/' + ${hospitalForm.adminTwoId} + '/reset-password'}"
+              onsubmit="return confirm('Reset this admin password and email them a new one?');">
+        </form>
+
+        <div class="wbs-hospital-actions-row">
+            <form th:action="@{'/wbs/hospitals/' + ${hospitalId} + '/delete'}"
+                  method="post"
+                  class="wbs-hospital-delete-form"
+                  onsubmit="return confirm('Are you sure you want to delete this hospital and all associated admins?');">
+                <button type="submit"
+                        class="wbs-hospital-btn wbs-hospital-btn-delete">
+                    Delete
+                </button>
+            </form>
+
+            <div class="wbs-hospital-actions-right">
+                <button type="submit"
+                        form="editHospitalForm"
+                        class="wbs-hospital-btn wbs-hospital-btn-primary">
+                    Save
+                </button>
+
+                <a th:href="@{'/wbs/hospitals'}" class="wbs-hospital-cancel">
+                    <button type="button"
+                            class="wbs-hospital-btn wbs-hospital-btn-primary">
+                        Cancel
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
