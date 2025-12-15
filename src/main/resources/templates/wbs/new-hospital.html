@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">New Hospital</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="wbs-new-hospital-page">
+
+    <section class="wbs-new-hospital-section">
+
+        <div class="wbs-new-hospital-header">
+            <div>
+                <h1 class="wbs-new-hospital-title">Add Hospital</h1>
+                <p class="wbs-new-hospital-intro">
+                    Create a new hospital and its primary admin account.
+                </p>
+            </div>
+        </div>
+
+        <form method="post"
+              th:action="@{/wbs/hospitals}"
+              th:object="${hospitalForm}"
+              class="wbs-new-hospital-form">
+
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">Hospital details</h2>
+
+                <div class="wbs-new-hospital-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="hospitalName">Hospital name</label>
+                        <input id="hospitalName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{hospitalName}"
+                               maxlength="150"
+                               placeholder="e.g. University Hospital of Wales"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="hospitalAddress">Address</label>
+                        <input id="hospitalAddress"
+                               type="text"
+                               class="form-input"
+                               th:field="*{hospitalAddress}"
+                               maxlength="255"
+                               placeholder="e.g. Heath Park, Cardiff"
+                               required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">Primary admin (required)</h2>
+
+                <div class="wbs-new-hospital-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneFirstName">First name</label>
+                        <input id="adminOneFirstName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminOneFirstName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneLastName">Last name</label>
+                        <input id="adminOneLastName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminOneLastName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneEmail">Email</label>
+                        <input id="adminOneEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminOneEmail}"
+                               maxlength="255"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminOneConfirmEmail">Confirm email</label>
+                        <input id="adminOneConfirmEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminOneConfirmEmail}"
+                               maxlength="255"
+                               required>
+                    </div>
+                </div>
+
+                <p class="wbs-new-hospital-hint">
+                    A password will be emailed to the admin after creation.
+                </p>
+            </div>
+
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">Second admin (optional)</h2>
+
+                <p class="wbs-new-hospital-hint">
+                    Leave all fields blank if you don’t want to add a second admin.
+                </p>
+
+                <div class="wbs-new-hospital-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoFirstName">First name</label>
+                        <input id="adminTwoFirstName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminTwoFirstName}"
+                               maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoLastName">Last name</label>
+                        <input id="adminTwoLastName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{adminTwoLastName}"
+                               maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoEmail">Email</label>
+                        <input id="adminTwoEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminTwoEmail}"
+                               maxlength="255">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminTwoConfirmEmail">Confirm email</label>
+                        <input id="adminTwoConfirmEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{adminTwoConfirmEmail}"
+                               maxlength="255">
+                    </div>
+                </div>
+            </div>
+
+            <div class="wbs-new-hospital-actions">
+                <a th:href="@{/wbs/hospitals}" class="wbs-new-hospital-btn wbs-new-hospital-btn-primary">
+                    Cancel
+                </a>
+                <button type="submit" class="wbs-new-hospital-btn wbs-new-hospital-btn-primary">
+                    Create hospital
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+</div>
+</body>
+</html>

@@ -6,7 +6,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import uk.ac.cf.clientprojectgpten.hospital.DTO.HospitalAccountDTO;
+import uk.ac.cf.clientprojectgpten.hospital.dto.HospitalAccountDTO;
 import uk.ac.cf.clientprojectgpten.submission.dto.WBSPreviousSubmissionDTO;
 import uk.ac.cf.clientprojectgpten.submission.service.WBSPreviousSubmissionService;
 import uk.ac.cf.clientprojectgpten.user.dto.UserAccountDTO;

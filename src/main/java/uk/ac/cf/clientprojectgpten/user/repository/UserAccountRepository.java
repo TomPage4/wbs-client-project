@@ -12,6 +12,8 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
 
     Optional<UserAccount> findByEmail(String email);
 
+    List<UserAccount> findByHospital(Hospital hospital);
+
     List<UserAccount> findByHospitalAndUserRole(Hospital hospital, UserRole role);
 
     Optional<UserAccount> findFirstByHospitalAndUserRoleOrderByCreatedAtAsc(Hospital hospital, UserRole role);

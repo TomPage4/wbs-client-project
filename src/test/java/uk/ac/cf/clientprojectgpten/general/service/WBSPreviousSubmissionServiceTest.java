@@ -6,7 +6,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.ac.cf.clientprojectgpten.category.model.Category;
-import uk.ac.cf.clientprojectgpten.hospital.DTO.HospitalAccountDTO;
+import uk.ac.cf.clientprojectgpten.hospital.dto.HospitalAccountDTO;
 import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.submission.dto.WBSPreviousSubmissionDTO;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;

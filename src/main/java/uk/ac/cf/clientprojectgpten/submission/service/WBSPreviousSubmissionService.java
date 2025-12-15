@@ -3,7 +3,7 @@ package uk.ac.cf.clientprojectgpten.submission.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.clientprojectgpten.category.model.Category;
-import uk.ac.cf.clientprojectgpten.hospital.DTO.HospitalAccountDTO;
+import uk.ac.cf.clientprojectgpten.hospital.dto.HospitalAccountDTO;
 import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.submission.dto.WBSPreviousSubmissionDTO;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;

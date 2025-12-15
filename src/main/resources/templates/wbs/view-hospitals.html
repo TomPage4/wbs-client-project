@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Manage Hospitals</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="wbs-hospitals-page">
+
+    <section class="wbs-hospitals-section">
+        <div class="wbs-hospitals-header">
+            <div>
+                <h1 class="wbs-hospitals-title">Manage Hospitals</h1>
+                <p class="wbs-hospitals-intro">View and manage registered hospitals.</p>
+            </div>
+
+            <a th:href="@{/wbs/hospitals/new}" class="wbs-hospitals-btn wbs-hospitals-btn-primary">
+                + Add
+            </a>
+        </div>
+
+        <form method="get" th:action="@{/wbs/hospitals}" class="wbs-hospitals-filters">
+            <div class="filter-group">
+                <span class="filter-label">Sort by</span>
+                <select name="sort" class="filter-select">
+                    <option value="id" th:selected="${sort == 'id'}">ID</option>
+                    <option value="name" th:selected="${sort == 'name'}">Name</option>
+                    <option value="lastupdated" th:selected="${sort == 'lastupdated'}">Last updated</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-label">Direction</span>
+                <select name="direction" class="filter-select">
+                    <option value="asc" th:selected="${direction == 'asc'}">Ascending</option>
+                    <option value="desc" th:selected="${direction == 'desc'}">Descending</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="wbs-hospitals-btn  wbs-hospitals-btn-primary">Apply</button>
+                <a th:href="@{/wbs/hospitals}" class="wbs-hospitals-btn  wbs-hospitals-btn-primary">Reset</a>
+            </div>
+        </form>
+
+        <div class="wbs-hospitals-table-wrap">
+            <table class="wbs-hospitals-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Last updated</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(hospitals)}">
+                    <td colspan="5" class="empty-row">No hospitals found.</td>
+                </tr>
+
+                <tr th:each="h : ${hospitals}">
+                    <td th:text="${h.id}">1</td>
+                    <td th:text="${h.name}">Cardiff Hospital</td>
+                    <td th:text="${h.address}">Cardiff</td>
+                    <td th:text="${h.updatedAt != null ? #temporals.format(h.updatedAt, 'dd MMM yyyy HH:mm') : '-'}">-</td>
+                    <td class="col-actions">
+                        <a th:href="@{'/wbs/hospitals/' + ${h.id} + '/edit'}" class="link-btn">Edit</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+</div>
+</body>
+</html>
