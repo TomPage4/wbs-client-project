@@ -303,3 +303,27 @@ document.addEventListener('DOMContentLoaded', function () {
         initPdfPrintButton();
     }
 })();
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const infoIcons = document.querySelectorAll(".info-icon");
+
+    infoIcons.forEach(infoIcon => {
+        const infoPanel = infoIcon.closest(".question-body")
+            ?.querySelector(".info-panel");
+
+        if (!infoPanel) return;
+
+        const closeBtn = infoPanel.querySelector(".info-close");
+
+        infoIcon.addEventListener("click", () => {
+            infoPanel.classList.add("is-open");
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener("click", () => {
+                infoPanel.classList.remove("is-open");
+            });
+        }
+    });
+});
