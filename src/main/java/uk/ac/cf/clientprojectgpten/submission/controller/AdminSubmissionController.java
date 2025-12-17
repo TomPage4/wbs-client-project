@@ -37,4 +37,13 @@ public class AdminSubmissionController {
         UserAccount user = adminSubmissionService.findUserBySubmissionId(submissionId);
         adminSubmissionService.adminCreateSubmissionDownloadFile(submissionId, user, response);
     }
+
+    @GetMapping("/submissions/{id}/pdf")
+    public void viewPdf(@PathVariable("id") Long submissionId, HttpServletResponse response) throws IOException {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "inline; filename=\"submission-" + submissionId + ".pdf\"");
+
+        UserAccount user = adminSubmissionService.findUserBySubmissionId(submissionId);
+        adminSubmissionService.adminCreateSubmissionDownloadFile(submissionId, user, response);
+    }
 }
