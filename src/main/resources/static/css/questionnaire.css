@@ -9,191 +9,232 @@ html, body {
 }
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: 'Inter', sans-serif;
     background: #f5f5f5;
     color: #222;
-    display: flex;
-    flex-direction: column;
 }
 
-/* Header */
-
-.wbs-header {
-    background: #ffffff;
-    border-bottom: 1px solid #e0e0e0;
-}
-
-.wbs-header-inner {
-    max-width: 1200px;       /* wider header */
+/* ONE container for everything */
+.questionnaire-container {
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    padding: 0.8rem 1.1rem 2.5rem;
 }
 
-
-.wbs-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.wbs-logo-heart {
-    color: #d0021b;
-    font-size: 26px;
-}
-
-.wbs-logo-text {
-    font-size: 13px;
-    line-height: 1.3;
-}
-
-.wbs-logo-line.bold {
-    font-weight: 600;
-}
-
-/* Clinical reminder banner */
-
+/* Banner stays inside container */
 .clinical-banner {
-    max-width: 1200px;       /* match header width */
-    margin: 8px auto 0;
-    padding: 6px 16px;
-    font-size: 12px;
-    color: #b00000;
+    margin: 0.6rem 0 0.9rem;
+    padding: 0.6rem 1rem 0.12rem;
+    font-size: 0.8rem;
+    color: #B80010;
     text-align: center;
 }
 
-/* Page layout: main grows to fill the remaining height */
-
+/* No max-width here anymore (container handles it) */
 .question-page {
-    flex: 1;                                 /* fill remaining height under header+banner */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 24px 32px;
+    margin: 0;
+    padding: 0;
 }
-
-/* Main card */
 
 .question-card {
-    width: 100%;
-    max-width: 1200px;                       /* big, nearly full screen */
-    background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    padding: 24px 32px 24px;
+    background: transparent;
+    padding: 0;
 }
 
-/* Card header */
+/* Top actions stacked: Save & Exit then Restart */
+.questionnaire-top-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+}
 
+.save-exit-form,
+.restart-form {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Category + ID stacked (ID under title) */
 .question-card-header {
-    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.9rem;
 }
 
-/* Question body */
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
 
-.question-body {
-    border-top: 1px solid #eee;
-    padding-top: 18px;
+.header-actions {
+    display: flex;
+    flex-direction: column;   /* stack buttons */
+    align-items: flex-end;    /* keep them on the right */
+    gap: 0.6rem;
+}
+
+.save-exit-form,
+.restart-form {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.category-label {
+    font-size: 2.5rem;
+    line-height: 1.1;
 }
 
 .questionnaire-id {
-    margin-top: 4px;
-    font-size: 13px;
-    color: #777;
+    font-size: 1rem;
+    color: #888;
 }
 
 .questionnaire-id .muted {
-    color: #999;
+    color: #9b9b9b;
 }
 
-/* Question text */
+/* Buttons: FIXED (no more min-width: 1100px) */
+.btn-primary,
+.btn-secondary {
+    border-radius: 0.6rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    min-width: 0;      /* important: remove the full-width forcing */
+    width: auto;
+}
+
+.btn-secondary {
+    background: #141414;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #000;
+}
+
+.btn-primary {
+    background: #B80010;
+    color: #fff;
+}
+
+.btn-save-exit,
+.btn-restart {
+    border-radius: 0.6rem;
+}
+
+.btn-restart {
+    background: #B80010;
+}
+
+.btn-restart:hover {
+    background: #7a0000;
+}
 
 .question-body {
-    border-top: 1px solid #eee;
-    padding-top: 18px;
+    margin-top: 0.6rem;
 }
 
 .question-text {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 14px;
+    font-size: 1.2rem;
     display: flex;
     align-items: center;
-    gap: 4px;
-}
-
-.question-number {
-    margin-right: 4px;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    margin-bottom: 1rem;
 }
 
 .info-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    margin-left: 6px;
-    border-radius: 50%;
-    border: 1px solid #d0021b;
-    color: #d0021b;
-    font-size: 11px;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    border: 2px solid #B80010;
+    color: #B80010;
+    font-size: 0.7rem;
+    cursor: pointer;
+    user-select: none;
 }
 
-/* Info panel */
+.info-icon:hover {
+    background: #fff2f2;
+}
 
 .info-panel {
-    border: 1px solid #f5c1c1;
-    background: #fff6f6;
-    border-radius: 4px;
-    padding: 10px 12px;
-    margin-bottom: 16px;
-    font-size: 13px;
+    display: none;
+    border: 2px solid #d96b6b;
+    background: #fff;
+    border-radius: 0.5rem;
+    padding: 0.9rem 1rem;
+    margin: 0.4rem 0 1.1rem;
+}
+
+.info-panel.is-open {
+    display: block;
 }
 
 .info-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 6px;
-    font-weight: 500;
-    color: #b00000;
+    margin-bottom: 0.6rem;
+    color: #B80010;
 }
 
 .info-icon-circle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 1px solid #b00000;
-    font-size: 11px;
-    margin-right: 6px;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    border: 2px solid #B80010;
+    font-size: 0.7rem;
 }
 
 .info-close {
-    font-size: 14px;
-    cursor: default;
+    font-size: 1.9rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #111;
+    user-select: none;
 }
 
-/* Answer options */
+.info-close:hover {
+    opacity: 0.7;
+}
 
-.answer-form {
-    margin-top: 8px;
+.info-panel p {
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.35;
 }
 
 .error-message {
-    color: #b00000;
-    font-size: 13px;
-    margin-bottom: 8px;
+    color: #B80010;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
 }
 
 .answer-options {
     display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+.choice-option {
+    flex: 1;
 }
 
 .choice-option input {
@@ -203,102 +244,80 @@ body {
 .choice-option label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-width: 120px;
-    justify-content: center;
-    padding: 10px 20px;
-    border-radius: 3px;
-    border: 1px solid #cfcfcf;
+    gap: 0.8rem;
+    padding: 0.6rem;
+    border-radius: 0.2rem;
+    border: 2px solid #cfcfcf;
+    background: #fff;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 1.2rem;
 }
-
-/* Base state */
-.choice-option label {
-    background: #ffffff;
-}
-
-/* Selected state */
-.choice-option input:checked + label {
-    color: #ffffff;
-    border-color: #0b7d28;
-    background: #0f9d32;
-}
-
-.answer-options .choice-option:nth-child(2) input:checked + label {
-    border-color: #555;
-    background: #555;
-}
-
-/* Icon placeholder inside button */
 
 .choice-icon {
-    width: 16px;
-    text-align: center;
-}
-
-/* Buttons */
-
-.btn-primary,
-.btn-secondary {
-    border-radius: 3px;
-    padding: 8px 14px;
-    font-size: 14px;
-    border: none;
-    cursor: pointer;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 999px;
+    border: 2px solid #9b9b9b;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-size: 0.95rem;
+    background: transparent;
+    color: transparent;
 }
 
-.btn-primary {
+.choice-option input:checked + label .choice-icon {
+    background: #fff;
+    color: #fff;
+    border-color: #fff;
+}
+
+.choice-option:first-child input:checked + label .choice-icon {
+    color: #0f9d32;
+}
+
+.choice-option:nth-child(2) input:checked + label .choice-icon {
+    color: #B80010;
+}
+
+.choice-option input:checked + label {
+    border-color: #000;
+}
+
+.choice-option:first-child input:checked + label {
     background: #0f9d32;
-    color: #ffffff;
+    color: #fff;
 }
 
-.btn-primary:hover {
-    background: #0b7d28;
+.choice-option:nth-child(2) input:checked + label {
+    background: #B80010;
+    color: #fff;
 }
 
-.btn-secondary {
-    background: #000000;
-    color: #ffffff;
-}
-
-.btn-save-exit {
-    padding-inline: 18px;
-}
-
-/* Footer navigation */
-
+/* Footer nav */
 .question-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 10px;
-    font-size: 14px;
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
 }
 
-.nav-left,
-.nav-right {
-    display: flex;
-    align-items: center;
+.nav-link:hover {
+    opacity: 0.75;
 }
 
-.nav-link {
-    background: none;
+.nav-next,
+.nav-prev {
+    text-decoration: none;
+    color: #222;
+    background: transparent;
     border: none;
-    color: #555;
-    cursor: default;
-    font-size: 14px;
+    font-size: 1.2rem;
+    cursor: pointer;
 }
 
-/* Clinical footer */
-
-.clinical-footer {
-    background: #b00000;
-    color: #ffffff;
-    padding: 12px 16px;
-    width: 100%;
-    text-align: center;
+.nav-next:disabled {
+    cursor: not-allowed;
+    color: #bdbdbd;
 }
