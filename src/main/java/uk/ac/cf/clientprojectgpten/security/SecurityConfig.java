@@ -63,7 +63,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/login",
                                 "/css/**",
-                                "/images/**"
+                                "/images/**",
+                                "/error",
+                                "/error/**"
                         ).permitAll()
                         // WBS admin pages – ONLY WBS_ADMIN may see these
                         .requestMatchers("/wbs/**")
@@ -95,7 +97,15 @@ public class SecurityConfig {
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
+                )
+                .exceptionHandling(ex -> ex
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            request.setAttribute("jakarta.servlet.error.status_code", 404);
+                            response.setStatus(404);
+                            request.getRequestDispatcher("/error").forward(request, response);
+                        })
                 );
+
 
         return http.build();
     }
