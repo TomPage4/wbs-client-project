@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Page Not Found</title>
+</head>
+<body>
+<div layout:fragment="content" class="error-page">
+    <div class="result-container">
+        <h1 class="results-heading">404</h1>
+        <p>The page does not exist or you do not have permission to view it.</p>
+    </div>
+</div>
+</body>
+</html>
