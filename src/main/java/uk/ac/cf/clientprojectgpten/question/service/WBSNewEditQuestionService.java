@@ -13,8 +13,7 @@ import uk.ac.cf.clientprojectgpten.question.model.Question;
 import uk.ac.cf.clientprojectgpten.question.repository.WBSViewQuestionRepository;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Service
 @AllArgsConstructor
@@ -155,7 +154,6 @@ public class WBSNewEditQuestionService {
         Question question = wbsViewQuestionRepository.findById(questionId)
                 .orElseThrow(() -> new RuntimeException("Question not found"));
 
-        Long categoryId = question.getCategory().getId();
         wbsViewQuestionRepository.delete(question);
     }
 
@@ -179,12 +177,13 @@ public class WBSNewEditQuestionService {
             if (nextQuestionId <= 0) {
                 throw new IllegalArgumentException("Invalid next question ID");
             }
-            Question next = wbsViewQuestionRepository.findById(nextQuestionId)
+            Question nextQuestion = wbsViewQuestionRepository.findById(nextQuestionId)
                     .orElseThrow(() -> new RuntimeException("Next question not found"));
+
             if (isYes) {
-                question.setYesNextQuestion(next);
+                question.setYesNextQuestion(nextQuestion);
             } else {
-                question.setNoNextQuestion(next);
+                question.setNoNextQuestion(nextQuestion);
             }
         } else if (outcomeSet) {
             if (outcomeComplexity == null || outcomeExplanation == null || outcomeExplanation.isBlank()) {
@@ -232,14 +231,23 @@ public class WBSNewEditQuestionService {
                 throw new IllegalArgumentException("Invalid next question ID");
             }
 
-            Question next = wbsViewQuestionRepository.findById(nextQuestionId)
+            if (question.getId() != null && question.getId().equals(nextQuestionId)) {
+                throw new IllegalArgumentException("That next question would create a loop.");
+            }
+
+            Question nextQuestion = wbsViewQuestionRepository.findById(nextQuestionId)
                     .orElseThrow(() -> new RuntimeException("Next question not found"));
 
+            List<Question> allQuestions = wbsViewQuestionRepository.findAll();
+            if (question.getId() != null && wouldCreateLoop(question.getId(), nextQuestionId, allQuestions)) {
+                throw new IllegalArgumentException("That next question would create a loop.");
+            }
+
             if (isYes) {
-                question.setYesNextQuestion(next);
+                question.setYesNextQuestion(nextQuestion);
                 question.setYesOutcome(null);
             } else {
-                question.setNoNextQuestion(next);
+                question.setNoNextQuestion(nextQuestion);
                 question.setNoOutcome(null);
             }
         } else if (outcomeSet) {
@@ -304,13 +312,130 @@ public class WBSNewEditQuestionService {
             return availableQuestions;
         }
 
+        if (questionId == null) {
+            for (Question question : allQuestions) {
+                if (question != null && question.getId() != null) {
+                    availableQuestions.add(question);
+                }
+            }
+            return availableQuestions;
+        }
+
+        Map<Long, List<Long>> reverseGraph = new HashMap<>();
         for (Question question : allQuestions) {
-            if (question != null && question.getId() != null && !question.getId().equals(questionId)) {
+            if (question == null || question.getId() == null) {
+                continue;
+            }
+            addReverseEdge(reverseGraph, question.getId(), question.getYesNextQuestion());
+            addReverseEdge(reverseGraph, question.getId(), question.getNoNextQuestion());
+        }
+
+        Set<Long> forbiddenQuestionIds = collectAncestors(questionId, reverseGraph);
+
+        for (Question question : allQuestions) {
+            if (question == null || question.getId() == null) {
+                continue;
+            }
+            if (!forbiddenQuestionIds.contains(question.getId())) {
                 availableQuestions.add(question);
             }
         }
 
         return availableQuestions;
+    }
+
+    private void addReverseEdge(Map<Long, List<Long>> reverseGraph, Long fromQuestionId, Question toQuestion) {
+        if (toQuestion == null || toQuestion.getId() == null) {
+            return;
+        }
+        reverseGraph.computeIfAbsent(toQuestion.getId(), key -> new ArrayList<>()).add(fromQuestionId);
+    }
+
+    private Set<Long> collectAncestors(Long targetQuestionId, Map<Long, List<Long>> reverseGraph) {
+        Set<Long> visitedQuestionIds = new HashSet<>();
+        Deque<Long> stack = new ArrayDeque<>();
+        stack.push(targetQuestionId);
+
+        while (!stack.isEmpty()) {
+            Long currentQuestionId = stack.pop();
+            if (!visitedQuestionIds.add(currentQuestionId)) {
+                continue;
+            }
+
+            List<Long> parentQuestionIds = reverseGraph.getOrDefault(currentQuestionId, Collections.emptyList());
+            for (Long parentQuestionId : parentQuestionIds) {
+                if (!visitedQuestionIds.contains(parentQuestionId)) {
+                    stack.push(parentQuestionId);
+                }
+            }
+        }
+
+        return visitedQuestionIds;
+    }
+
+    private boolean wouldCreateLoop(Long fromQuestionId, Long candidateNextQuestionId, List<Question> allQuestions) {
+        if (fromQuestionId == null || candidateNextQuestionId == null) {
+            return false;
+        }
+        if (fromQuestionId.equals(candidateNextQuestionId)) {
+            return true;
+        }
+
+        Map<Long, List<Long>> adjacencyGraph = buildAdjacencyGraph(allQuestions);
+        return canReach(candidateNextQuestionId, fromQuestionId, adjacencyGraph);
+    }
+
+    private Map<Long, List<Long>> buildAdjacencyGraph(List<Question> allQuestions) {
+        Map<Long, List<Long>> adjacencyGraph = new HashMap<>();
+        if (allQuestions == null) {
+            return adjacencyGraph;
+        }
+
+        for (Question question : allQuestions) {
+            if (question == null || question.getId() == null) {
+                continue;
+            }
+
+            List<Long> nextQuestionIds = adjacencyGraph.computeIfAbsent(question.getId(), key -> new ArrayList<>());
+
+            if (question.getYesNextQuestion() != null && question.getYesNextQuestion().getId() != null) {
+                nextQuestionIds.add(question.getYesNextQuestion().getId());
+            }
+            if (question.getNoNextQuestion() != null && question.getNoNextQuestion().getId() != null) {
+                nextQuestionIds.add(question.getNoNextQuestion().getId());
+            }
+        }
+
+        return adjacencyGraph;
+    }
+
+    private boolean canReach(Long startQuestionId, Long targetQuestionId, Map<Long, List<Long>> adjacencyGraph) {
+        if (startQuestionId == null || targetQuestionId == null) {
+            return false;
+        }
+
+        Set<Long> visitedQuestionIds = new HashSet<>();
+        Deque<Long> stack = new ArrayDeque<>();
+        stack.push(startQuestionId);
+
+        while (!stack.isEmpty()) {
+            Long currentQuestionId = stack.pop();
+            if (!visitedQuestionIds.add(currentQuestionId)) {
+                continue;
+            }
+            if (currentQuestionId.equals(targetQuestionId)) {
+                return true;
+            }
+
+            List<Long> nextQuestionIds = adjacencyGraph.getOrDefault(currentQuestionId, Collections.emptyList());
+            for (Long nextQuestionId : nextQuestionIds) {
+                if (nextQuestionId != null && !visitedQuestionIds.contains(nextQuestionId)) {
+                    stack.push(nextQuestionId);
+                }
+            }
+        }
+
+        return false;
     }
 
     private void validateQuestionForm(WBSNewEditQuestionDTO form) {
