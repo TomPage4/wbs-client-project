@@ -1,4 +1,4 @@
-package uk.ac.cf.clientprojectgpten.submission.web;
+package uk.ac.cf.clientprojectgpten.submission.controller;
 
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Controller;
