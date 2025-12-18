@@ -5,77 +5,95 @@
       layout:decorate="~{base}">
 
 <head>
-    <title layout:fragment="title">Add New User</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Add User</title>
 </head>
 
 <body>
+<div layout:fragment="content" class="wbs-new-hospital-page">
 
-<div layout:fragment="content">
-    <section class="users-section">
+    <section class="wbs-new-hospital-section">
 
+        <div class="wbs-new-hospital-header">
+            <div>
+                <h1 class="wbs-new-hospital-title">Add User</h1>
+                <p class="wbs-new-hospital-intro">
+                    Create a hospital user account. A password will be generated and emailed automatically.
+                </p>
+            </div>
+        </div>
 
-        <form id="userForm"
+        <form method="post"
               th:action="@{/admin/users/new}"
               th:object="${userForm}"
-              method="post"
-              class="users-form"
-              novalidate>
+              class="wbs-new-hospital-form">
 
-            <div class="users-form-header">
-                <h1 class="users-title">Add New User</h1>
-            </div>
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">User details</h2>
 
-            <div class="users-form-row">
-                <div class="users-form-group">
-                    <label for="firstName">First Name</label>
-                    <input type="text" th:field="*{firstName}" id="firstName" required />
-                    <small class="input-error"></small>
+                <div class="wbs-new-hospital-grid">
+
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First name</label>
+                        <input id="firstName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{firstName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last name</label>
+                        <input id="lastName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{lastName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input id="email"
+                               type="email"
+                               class="form-input"
+                               th:field="*{email}"
+                               maxlength="255"
+                               required>
+                        <small class="input-error" th:text="${emailError}"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmEmail">Confirm email</label>
+                        <input id="confirmEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{confirmEmail}"
+                               maxlength="255"
+                               required>
+                        <small class="input-error" th:text="${emailError}"></small>
+                    </div>
+
                 </div>
 
-                <div class="users-form-group">
-                    <label for="lastName">Last Name</label>
-                    <input type="text" th:field="*{lastName}" id="lastName" required />
-                    <small class="input-error"></small>
-                </div>
+                <p class="wbs-new-hospital-hint">
+                    The user will receive their login password by email.
+                </p>
             </div>
 
-            <div class="users-form-group">
-                <label for="email">Email</label>
-                <input type="email" th:field="*{email}" id="email" required />
-                <small class="input-error" th:text="${emailError}"></small>
-            </div>
+            <div class="wbs-new-hospital-actions">
+                <a th:href="@{/admin/users}" class="wbs-new-hospital-btn wbs-new-hospital-btn-primary">
+                    Cancel
+                </a>
 
-            <div class="users-form-group">
-                <label for="password">Password</label>
-                <input type="password"
-                       th:field="*{password}"
-                       id="password"
-                       placeholder="Enter password"
-                       required />
-                <small class="input-error" th:text="${passwordError}"></small>
+                <button type="submit"
+                        class="wbs-new-hospital-btn wbs-new-hospital-btn-primary">
+                    Create user
+                </button>
             </div>
-
-            <div class="users-form-group">
-                <label for="confirmPassword">Confirm Password</label>
-                <input type="password"
-                       th:field="*{confirmPassword}"
-                       id="confirmPassword"
-                       placeholder="Confirm password"
-                       required />
-                <small class="input-error" th:text="${passwordError}"></small>
-            </div>
-
-            <div class="users-form-buttons">
-                <button type="submit" class="users-btn-primary users-save-btn">Save</button>
-                <a th:href="@{/admin/users}" class="users-btn-secondary users-save-btn">Cancel</a>
-            </div>
-
         </form>
-
     </section>
 </div>
-
-<script th:src="@{/js/script.js}"></script>
 </body>
 </html>

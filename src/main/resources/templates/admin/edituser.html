@@ -5,87 +5,124 @@
       layout:decorate="~{base}">
 
 <head>
+    <meta charset="UTF-8">
     <title layout:fragment="title">Edit User</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}" />
 </head>
 
 <body>
+<div layout:fragment="content" class="wbs-new-hospital-page">
 
-<div layout:fragment="content">
-    <section class="users-section">
+    <section class="wbs-new-hospital-section">
 
-        <form th:action="@{'/admin/users/' + ${userId} + '/edit'}"
+        <div class="wbs-new-hospital-header">
+            <div>
+                <h1 class="wbs-new-hospital-title">Edit User</h1>
+                <p class="wbs-new-hospital-intro">
+                    Update user details or reset their password.
+                </p>
+            </div>
+        </div>
+
+        <form method="post"
+              id="editUserForm"
+              th:action="@{'/admin/users/' + ${userId} + '/edit'}"
               th:object="${userForm}"
-              method="post"
-              class="users-form"
-              novalidate>
+              class="wbs-new-hospital-form">
 
-            <div class="users-form-header">
-                <h1 class="users-title">Edit User</h1>
-            </div>
+            <div class="wbs-new-hospital-card">
+                <h2 class="wbs-new-hospital-card-title">User details</h2>
 
-            <div class="users-form-row">
-                <div class="users-form-group">
-                    <label for="firstName">First Name</label>
-                    <input type="text" th:field="*{firstName}" id="firstName" required />
-                    <small class="input-error"></small>
+                <div class="wbs-new-hospital-grid">
+
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First name</label>
+                        <input id="firstName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{firstName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last name</label>
+                        <input id="lastName"
+                               type="text"
+                               class="form-input"
+                               th:field="*{lastName}"
+                               maxlength="50"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input id="email"
+                               type="email"
+                               class="form-input"
+                               th:field="*{email}"
+                               maxlength="255"
+                               required>
+                        <small class="input-error" th:text="${emailError}"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmEmail">Confirm email</label>
+                        <input id="confirmEmail"
+                               type="email"
+                               class="form-input"
+                               th:field="*{confirmEmail}"
+                               maxlength="255"
+                               required>
+                        <small class="input-error" th:text="${emailError}"></small>
+                    </div>
                 </div>
 
-                <div class="users-form-group">
-                    <label for="lastName">Last Name</label>
-                    <input type="text" th:field="*{lastName}" id="lastName" required />
-                    <small class="input-error"></small>
-                </div>
-            </div>
-
-            <div class="users-form-group">
-                <label for="email">Email</label>
-                <input type="email" th:field="*{email}" id="email" required />
-                <small class="input-error" th:text="${emailError}"></small>
-            </div>
-
-            <div class="users-form-group">
-                <label for="password">Update Password</label>
-                <input type="password" th:field="*{password}" id="password"
-                       placeholder="Leave blank to keep current password" />
-                <small class="input-error" th:text="${passwordError}"></small>
-            </div>
-
-            <div class="users-form-group">
-                <label for="confirmPassword">Confirm Updated Password</label>
-                <input type="password" th:field="*{confirmPassword}" id="confirmPassword"
-                       placeholder="Leave blank to keep current password" />
-                <small class="input-error" th:text="${passwordError}"></small>
-            </div>
-
-            <div class="users-form-buttons-fullwidth">
-                <div class="users-buttons-left">
-                    <button type="submit" class="users-btn-primary users-save-btn">Save</button>
-                    <a th:href="@{/admin/users}" class="users-btn-secondary users-save-btn">Cancel</a>
-                </div>
-
-                <div class="users-buttons-right">
+                <div class="password-reset-container">
                     <button type="submit"
-                            form="deleteUserForm"
-                            class="users-btn-danger users-save-btn"
-                            onclick="return confirm('Are you sure? This will permanently delete this user.');">
-                        Delete
+                            form="resetUserPasswordForm"
+                            class="wbs-hospital-btn wbs-hospital-btn-delete"
+                            onclick="return confirm('Reset this user password and email them a new one?');">
+                        Reset password
                     </button>
                 </div>
             </div>
-
         </form>
 
-        <form id="deleteUserForm"
-              th:action="@{'/admin/users/' + ${userId} + '/delete'}"
+        <form id="resetUserPasswordForm"
               method="post"
-              style="display:none;">
+              th:action="@{'/admin/users/' + ${userId} + '/reset-password'}">
         </form>
+
+        <div class="wbs-hospital-actions-row">
+
+            <form th:action="@{'/admin/users/' + ${userId} + '/delete'}"
+                  method="post"
+                  class="wbs-hospital-delete-form"
+                  onsubmit="return confirm('Are you sure you want to delete this user?');">
+                <button type="submit"
+                        class="wbs-hospital-btn wbs-hospital-btn-delete">
+                    Delete
+                </button>
+            </form>
+
+            <div class="wbs-hospital-actions-right">
+                <button type="submit"
+                        form="editUserForm"
+                        class="wbs-hospital-btn wbs-hospital-btn-primary">
+                    Save
+                </button>
+
+                <a th:href="@{/admin/users}" class="wbs-hospital-cancel">
+                    <button type="button"
+                            class="wbs-hospital-btn wbs-hospital-btn-primary">
+                        Cancel
+                    </button>
+                </a>
+            </div>
+
+        </div>
 
     </section>
 </div>
-
-<script th:src="@{/js/script.js}"></script>
-
 </body>
 </html>
