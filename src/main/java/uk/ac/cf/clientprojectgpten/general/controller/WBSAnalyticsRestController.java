@@ -143,4 +143,26 @@ public class WBSAnalyticsRestController {
             return map;
         }).collect(Collectors.toList());
     }
+
+    @GetMapping("/referral-triggers")
+    public Map<String, Long> getReferralTriggers(
+            @RequestParam(required = false) String period
+    ) {
+        LocalDateTime startDate = calculateStartDateTime(period);
+
+        List<Object[]> results =
+                questionnaireSubmissionRepository.countTopReferralTriggerQuestions(
+                        startDate,
+                        PageRequest.of(0, 5)
+                );
+
+        Map<String, Long> result = new LinkedHashMap<>();
+        for (Object[] row : results) {
+            String questionText = (String) row[0];
+            Long count = (Long) row[1];
+            result.put(questionText, count);
+        }
+
+        return result;
+    }
 }
