@@ -49,4 +49,13 @@ public class EmailService {
                 "Regards," +
                 "\nWelsh Blood Service";
     }
+
+    public String adminPasswordResetEmailBody(String firstName, String password) {
+
+        return "Hello " + firstName + ",\n" +
+                "Your hospital user password has been reset by a hospital administrator.\n" +
+                "New password: " + password + "\n\n" +
+                "Regards," +
+                "\nWelsh Blood Service";
+    }
 }
