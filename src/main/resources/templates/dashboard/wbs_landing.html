@@ -240,6 +240,45 @@
                 </div>
             </div>
 
+            <div class="chart-card" style="margin-top: 1rem">
+                <div class="chart-header-row">
+                    <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                        <h3 class="chart-title">Top Referral Triggering Questions :</h3>
+                        <div class="dropdown" style="margin-left:auto;">
+                            <button class="export-btn">Export Data ▼</button>
+                            <div class="dropdown-content" style="right:0; left:auto;">
+                                <a onclick="exportChartPDF('referralTriggersBarChart', 'Referral_Triggering_Questions')">
+                                    Export as PDF
+                                </a>
+                                <a onclick="exportChartCSV(referralTriggersChartInstance, 'Referral_Triggering_Questions')">
+                                    Export as Excel File
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-toolbar">
+                        <input type="hidden" id="referral-triggers-period" value="overall">
+                        <div class="dropdown">
+                            <button class="dropbtn" id="referral-triggers-period-btn">
+                                Period: Overall ▼
+                            </button>
+                            <div class="dropdown-content">
+                                <a onclick="selectReferralTriggersPeriod('overall', 'Overall')">Overall</a>
+                                <a onclick="selectReferralTriggersPeriod('1m', 'Past 1 Month')">Past 1 Month</a>
+                                <a onclick="selectReferralTriggersPeriod('3m', 'Past 3 Months')">Past 3 Months</a>
+                                <a onclick="selectReferralTriggersPeriod('6m', 'Past 6 Months')">Past 6 Months</a>
+                                <a onclick="selectReferralTriggersPeriod('1y', 'Past Year')">Past Year</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-canvas-container">
+                    <canvas id="referralTriggersBarChart"></canvas>
+                </div>
+            </div>
+
             <div id="hospital-insights" style="margin-top: 40px; margin-bottom: 40px;">
                 <h2 class="section-header">Hospital Insights:</h2>
 

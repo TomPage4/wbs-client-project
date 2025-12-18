@@ -94,4 +94,24 @@ public interface QuestionnaireSubmissionRepository extends JpaRepository<Questio
             "AND (:startDate IS NULL OR s.createdAt >= :startDate) " +
             "GROUP BY s.hospital.name, s.finalOutcome.complexity")
     List<Object[]> countComplexityByHospital(@Param("startDate") LocalDateTime startDate);
+
+    @Query("""
+        SELECT
+            question.text,
+            COUNT(submissionAnswer.id)
+        FROM SubmissionAnswer submissionAnswer
+        JOIN submissionAnswer.question question
+        JOIN submissionAnswer.questionnaireSubmission questionnaireSubmission
+        WHERE questionnaireSubmission.submissionStatus = 'COMPLETED'
+          AND questionnaireSubmission.isEducation = false
+          AND questionnaireSubmission.finalOutcome IS NOT NULL
+          AND (
+                (submissionAnswer.answer = true AND question.yesOutcome = questionnaireSubmission.finalOutcome)
+             OR (submissionAnswer.answer = false AND question.noOutcome = questionnaireSubmission.finalOutcome)
+          )
+          AND (:startDate IS NULL OR questionnaireSubmission.completedAt >= :startDate)
+        GROUP BY question.text
+        ORDER BY COUNT(submissionAnswer.id) DESC
+    """)
+    List<Object[]> countTopReferralTriggerQuestions(@Param("startDate") LocalDateTime startDate, Pageable pageable);
 }
