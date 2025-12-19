@@ -24,17 +24,17 @@ public class SecurityConfig {
         this.userDetailsService = userDetailsService;
     }
 
-//    @Bean
-//    public PasswordEncoder passwordEncoder() {
-//        // BCrypt – secure one-way hashing
-//        return new BCryptPasswordEncoder();
-//    }
-
-    // use this for development
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return org.springframework.security.crypto.password.NoOpPasswordEncoder.getInstance();
+        // BCrypt – secure one-way hashing
+        return new BCryptPasswordEncoder();
     }
+
+    // use this for development
+//    @Bean
+//    public PasswordEncoder passwordEncoder() {
+//        return org.springframework.security.crypto.password.NoOpPasswordEncoder.getInstance();
+//    }
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {

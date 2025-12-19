@@ -90,11 +90,11 @@ VALUES
 
 
 
-INSERT IGNORE INTO user_account (id, first_name, last_name, email, password, user_role, hospital_id, created_at, updated_at)
-VALUES
-    (1, 'Test', 'User', 'test@test.com',  'password', 'HOSPITAL_USER', 1, NOW(), NOW()),
-    (2, 'Test', 'Admin', 'admin@test.com','password', 'HOSPITAL_ADMIN',1, NOW(), NOW()),
-    (3, 'WBS',  'WBSAdmin', 'wbs@test.com','password', 'WBS_ADMIN',    1, NOW(), NOW());
+# INSERT IGNORE INTO user_account (id, first_name, last_name, email, password, user_role, hospital_id, created_at, updated_at)
+# VALUES
+#     (1, 'Test', 'User', 'test@test.com',  'password', 'HOSPITAL_USER', 1, NOW(), NOW()),
+#     (2, 'Test', 'Admin', 'admin@test.com','password', 'HOSPITAL_ADMIN',1, NOW(), NOW()),
+#     (3, 'WBS',  'WBSAdmin', 'wbs@test.com','password', 'WBS_ADMIN',    1, NOW(), NOW());
 
 /*
     CATEGORIES
