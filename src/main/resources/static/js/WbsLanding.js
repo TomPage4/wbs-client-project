@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initUsageChart();
     initCategoryPieChart();
     initTriggersBarChart();
+    initReferralTriggersChart();
     initHospitalBarChart();
 });
 
@@ -15,6 +16,7 @@ let usageChartInstance = null;
 let categoryPieChartInstance = null;
 let triggersChartInstance = null;
 let hospitalChartInstance = null;
+let referralTriggersChartInstance = null;
 
 let allHospitals = [];
 let currentOutcomeState = { scope: 'overall', hospitalId: null };
@@ -448,3 +450,96 @@ function exportChartCSV(chartInstance, fileName) {
     link.click();
     document.body.removeChild(link);
 }
+
+
+// Referral Triggering Questions
+async function initReferralTriggersChart() {
+    const periodBtn = document.getElementById('referral-triggers-period');
+    const period = periodBtn ? periodBtn.value : 'overall';
+
+    try {
+        const response = await fetch(`/wbs/api/referral-triggers?period=${period}`);
+        const data = await response.json();
+        renderReferralTriggersChart(data);
+    } catch (e) {
+        console.error("Failed to load referral trigger questions", e);
+    }
+}
+
+function selectReferralTriggersPeriod(value, text) {
+    document.getElementById('referral-triggers-period').value = value;
+    document.getElementById('referral-triggers-period-btn')
+        .textContent = `Period: ${text} ▼`;
+    initReferralTriggersChart();
+}
+
+function renderReferralTriggersChart(data) {
+    const ctx = document
+        .getElementById('referralTriggersBarChart')
+        .getContext('2d');
+
+    const labels = Object.keys(data);
+    const values = Object.values(data);
+
+    if (referralTriggersChartInstance) {
+        referralTriggersChartInstance.destroy();
+    }
+
+    referralTriggersChartInstance = new Chart(ctx, {
+        type: 'bar',
+        indexAxis: 'y',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Times Triggered',
+                data: values,
+                backgroundColor: COLOR_RED,
+                barThickness: 18
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 },
+                    grid: { display: false }
+                },
+                y: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const map = L.map('heatmap').setView(
+        [52.1307, -3.7837], // Wales centre
+        7
+    );
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    fetch('/wbs/heatmap-data')
+        .then(res => res.json())
+        .then(data => {
+
+            const heatData = data.map(p => [
+                p.latitude,
+                p.longitude,
+                p.count
+            ]);
+
+            L.heatLayer(heatData, {
+                radius: 25,
+                blur: 15,
+                maxZoom: 10
+            }).addTo(map);
+        });
+});

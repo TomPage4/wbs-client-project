@@ -65,7 +65,15 @@
             <a class="result-btn home-btn" th:href="@{'/'}">Home</a>
 
             <a class="result-btn download-btn" th:href="@{'/submissions/' + ${submission.id} + '/download'}">Download</a>
+
+            <button type="button"
+                    class="result-btn print-btn"
+                    th:attr="data-submission-id=${submission.id}">
+                Print
+            </button>
         </div>
+
+        <iframe id="printFrame" style="display:none;"></iframe>
 
     </div>
 </div>

@@ -31,4 +31,14 @@ public class SubmissionController {
 
         submissionService.createSubmissionDownloadFile(submissionId, response);
     }
+
+    @GetMapping("/{id}/pdf")
+    public void viewPdf(@PathVariable("id") Long submissionId,
+                        HttpServletResponse response) throws IOException {
+
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "inline; filename=\"submission-" + submissionId + ".pdf\"");
+
+        submissionService.createSubmissionDownloadFile(submissionId, response);
+    }
 }

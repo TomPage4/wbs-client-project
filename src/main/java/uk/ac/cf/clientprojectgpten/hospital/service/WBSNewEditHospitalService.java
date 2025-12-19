@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import uk.ac.cf.clientprojectgpten.general.service.AddressToGeoService;
 import uk.ac.cf.clientprojectgpten.hospital.dto.WBSManageHospitalDTO;
 import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.hospital.repository.HospitalRepository;
@@ -15,6 +16,7 @@ import uk.ac.cf.clientprojectgpten.security.service.PasswordGenerator;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -27,6 +29,7 @@ public class WBSNewEditHospitalService {
     EmailService emailService;
     PasswordGenerator passwordGenerator;
     PasswordEncoder passwordEncoder;
+    AddressToGeoService addressToGeoService;
 
     public void createHospital(WBSManageHospitalDTO form) {
 
@@ -37,6 +40,19 @@ public class WBSNewEditHospitalService {
         newHospital.setAddress(form.getHospitalAddress());
         newHospital.setCreatedAt(LocalDateTime.now());
         newHospital.setUpdatedAt(LocalDateTime.now());
+
+        Optional<double[]> coords = addressToGeoService.geocode(form.getHospitalAddress());
+
+        if (coords.isEmpty()) {
+//            throw new IllegalArgumentException(
+//                    "Unable to determine location for the provided hospital address"
+//            );
+        } else {
+            newHospital.setLatitude(coords.get()[0]);
+            newHospital.setLongitude(coords.get()[1]);
+        }
+
+
         Hospital savedHospital = hospitalRepository.save(newHospital);
 
         UserAccount newAdminOne = new UserAccount();
@@ -113,10 +129,7 @@ public class WBSNewEditHospitalService {
         return returnedForm;
     }
 
-    public void updateHospital(
-            Long hospitalId,
-            WBSManageHospitalDTO form
-    ) {
+    public void updateHospital(Long hospitalId, WBSManageHospitalDTO form) {
 
         if (hospitalId == null || hospitalId <= 0) {
             throw new IllegalArgumentException("Invalid hospital ID");
@@ -129,17 +142,72 @@ public class WBSNewEditHospitalService {
 
         List<UserAccount> admins = userAccountRepository.findByHospital(hospital);
 
+        boolean addressChanged =
+                !hospital.getAddress().equalsIgnoreCase(form.getHospitalAddress());
+
         hospital.setName(form.getHospitalName());
         hospital.setAddress(form.getHospitalAddress());
         hospital.setUpdatedAt(LocalDateTime.now());
 
-        admins.get(0).setFirstName(form.getAdminOneFirstName());
-        admins.get(0).setLastName(form.getAdminOneLastName());
-        admins.get(0).setEmail(form.getAdminOneEmail());
-        if (admins.size() > 1 && admins.get(1) != null) {
-            admins.get(1).setFirstName(form.getAdminTwoFirstName());
-            admins.get(1).setLastName(form.getAdminTwoLastName());
-            admins.get(1).setEmail(form.getAdminTwoEmail());
+        if (addressChanged) {
+            Optional<double[]> coords =
+                    addressToGeoService.geocode(form.getHospitalAddress());
+
+            if (coords.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "Unable to determine location for the updated hospital address"
+                );
+            }
+
+            hospital.setLatitude(coords.get()[0]);
+            hospital.setLongitude(coords.get()[1]);
+        }
+
+        UserAccount adminOne = admins.get(0);
+        adminOne.setFirstName(form.getAdminOneFirstName());
+        adminOne.setLastName(form.getAdminOneLastName());
+        adminOne.setEmail(form.getAdminOneEmail());
+        adminOne.setUpdatedAt(LocalDateTime.now());
+
+        boolean adminTwoProvided =
+                !form.getAdminTwoFirstName().isEmpty()
+                        && !form.getAdminTwoLastName().isEmpty()
+                        && !form.getAdminTwoEmail().isEmpty();
+
+        if (adminTwoProvided) {
+
+            if (admins.size() > 1) {
+                UserAccount adminTwo = admins.get(1);
+                adminTwo.setFirstName(form.getAdminTwoFirstName());
+                adminTwo.setLastName(form.getAdminTwoLastName());
+                adminTwo.setEmail(form.getAdminTwoEmail());
+                adminTwo.setUpdatedAt(LocalDateTime.now());
+
+            } else {
+                UserAccount newAdminTwo = new UserAccount();
+                newAdminTwo.setFirstName(form.getAdminTwoFirstName());
+                newAdminTwo.setLastName(form.getAdminTwoLastName());
+                newAdminTwo.setEmail(form.getAdminTwoEmail());
+                newAdminTwo.setHospital(hospital);
+                newAdminTwo.setUserRole(UserRole.HOSPITAL_ADMIN);
+                newAdminTwo.setCreatedAt(LocalDateTime.now());
+                newAdminTwo.setUpdatedAt(LocalDateTime.now());
+
+                String rawPassword = passwordGenerator.generateRandomPassword();
+                newAdminTwo.setPassword(passwordEncoder.encode(rawPassword));
+
+                emailService.sendEmail(
+                        newAdminTwo.getEmail(),
+                        "Your WBS Hospital Admin Account",
+                        emailService.wbsEmailBody(
+                                newAdminTwo.getFirstName(),
+                                newAdminTwo.getEmail(),
+                                rawPassword
+                        )
+                );
+
+                admins.add(newAdminTwo);
+            }
         }
 
         hospitalRepository.save(hospital);

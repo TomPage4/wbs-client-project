@@ -264,3 +264,66 @@ document.addEventListener('DOMContentLoaded', function () {
     setupBranch('yes');
     setupBranch('no');
 });
+
+
+(function () {
+    function initPdfPrintButton() {
+        const btn = document.querySelector(".print-btn");
+        const frame = document.getElementById("printFrame");
+
+        if (!btn || !frame) return;
+
+        btn.addEventListener("click", function () {
+            const submissionId = btn.getAttribute("data-submission-id");
+            if (!submissionId) return;
+
+            const isAdminPage = window.location.pathname.startsWith("/admin/");
+            const pdfUrl = isAdminPage
+                ? `/admin/submissions/${submissionId}/pdf?t=${Date.now()}`
+                : `/submissions/${submissionId}/pdf?t=${Date.now()}`;
+
+            frame.onload = function () {
+                try {
+                    frame.contentWindow.focus();
+                    frame.contentWindow.print();
+                } catch (e) {
+                    window.location.href = pdfUrl;
+                } finally {
+                    frame.onload = null;
+                }
+            };
+
+            frame.src = pdfUrl;
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPdfPrintButton);
+    } else {
+        initPdfPrintButton();
+    }
+})();
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const infoIcons = document.querySelectorAll(".info-icon");
+
+    infoIcons.forEach(infoIcon => {
+        const infoPanel = infoIcon.closest(".question-body")
+            ?.querySelector(".info-panel");
+
+        if (!infoPanel) return;
+
+        const closeBtn = infoPanel.querySelector(".info-close");
+
+        infoIcon.addEventListener("click", () => {
+            infoPanel.classList.add("is-open");
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener("click", () => {
+                infoPanel.classList.remove("is-open");
+            });
+        }
+    });
+});
