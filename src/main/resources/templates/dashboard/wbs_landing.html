@@ -11,6 +11,11 @@
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.1/dist/chartjs-adapter-moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+<!--    Heatmap    -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
 </head>
 <body>
 
@@ -313,6 +318,16 @@
                         <div class="chart-canvas-container">
                             <canvas id="hospitalBarChart"></canvas>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="wales-heatmap" style="margin-top: 40px;">
+                <h2 class="section-header">Completed Assessments Across Wales</h2>
+
+                <div class="chart-card">
+                    <div id="heatmap"
+                         style="height: 500px; width: 100%; border-radius: 12px;">
                     </div>
                 </div>
             </div>

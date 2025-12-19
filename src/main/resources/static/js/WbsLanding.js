@@ -514,3 +514,32 @@ function renderReferralTriggersChart(data) {
         }
     });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const map = L.map('heatmap').setView(
+        [52.1307, -3.7837], // Wales centre
+        7
+    );
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    fetch('/wbs/heatmap-data')
+        .then(res => res.json())
+        .then(data => {
+
+            const heatData = data.map(p => [
+                p.latitude,
+                p.longitude,
+                p.count
+            ]);
+
+            L.heatLayer(heatData, {
+                radius: 25,
+                blur: 15,
+                maxZoom: 10
+            }).addTo(map);
+        });
+});

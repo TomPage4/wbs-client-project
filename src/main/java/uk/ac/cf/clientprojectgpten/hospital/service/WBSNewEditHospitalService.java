@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import uk.ac.cf.clientprojectgpten.general.service.AddressToGeoService;
 import uk.ac.cf.clientprojectgpten.hospital.dto.WBSManageHospitalDTO;
 import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.hospital.repository.HospitalRepository;
@@ -15,6 +16,7 @@ import uk.ac.cf.clientprojectgpten.security.service.PasswordGenerator;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -27,6 +29,7 @@ public class WBSNewEditHospitalService {
     EmailService emailService;
     PasswordGenerator passwordGenerator;
     PasswordEncoder passwordEncoder;
+    AddressToGeoService addressToGeoService;
 
     public void createHospital(WBSManageHospitalDTO form) {
 
@@ -37,6 +40,18 @@ public class WBSNewEditHospitalService {
         newHospital.setAddress(form.getHospitalAddress());
         newHospital.setCreatedAt(LocalDateTime.now());
         newHospital.setUpdatedAt(LocalDateTime.now());
+
+        Optional<double[]> coords = addressToGeoService.geocode(form.getHospitalAddress());
+
+        if (coords.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Unable to determine location for the provided hospital address"
+            );
+        }
+
+        newHospital.setLatitude(coords.get()[0]);
+        newHospital.setLongitude(coords.get()[1]);
+
         Hospital savedHospital = hospitalRepository.save(newHospital);
 
         UserAccount newAdminOne = new UserAccount();
@@ -129,9 +144,20 @@ public class WBSNewEditHospitalService {
 
         List<UserAccount> admins = userAccountRepository.findByHospital(hospital);
 
+        boolean addressChanged = !hospital.getAddress().equalsIgnoreCase(form.getHospitalAddress());
+
         hospital.setName(form.getHospitalName());
         hospital.setAddress(form.getHospitalAddress());
         hospital.setUpdatedAt(LocalDateTime.now());
+
+        if (addressChanged) {
+            Optional<double[]> coords = addressToGeoService.geocode(form.getHospitalAddress());
+            if (coords.isEmpty()) {
+                throw new IllegalArgumentException("Unable to determine location for the updated hospital address");
+            }
+            hospital.setLatitude(coords.get()[0]);
+            hospital.setLongitude(coords.get()[1]);
+        }
 
         admins.get(0).setFirstName(form.getAdminOneFirstName());
         admins.get(0).setLastName(form.getAdminOneLastName());
