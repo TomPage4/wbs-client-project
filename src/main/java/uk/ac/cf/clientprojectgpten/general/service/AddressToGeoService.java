@@ -68,9 +68,10 @@ public class AddressToGeoService {
         JsonNode body = response.getBody();
 
         if (body == null || !body.isArray() || body.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Unable to determine location for address: " + address
-            );
+//            throw new IllegalArgumentException(
+//                    "Unable to determine location for address: " + address
+//            );
+            return Optional.empty();
         }
 
         JsonNode result = body.get(0);

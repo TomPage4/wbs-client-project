@@ -30,9 +30,9 @@ public class Hospital {
     @Column(nullable = false, name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @Column(nullable = false)
+    @Column
     private Double longitude;
 
-    @Column(nullable = false)
+    @Column
     private Double latitude;
 }
