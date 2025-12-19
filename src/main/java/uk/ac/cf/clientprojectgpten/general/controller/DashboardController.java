@@ -6,7 +6,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import uk.ac.cf.clientprojectgpten.category.repository.CategoryRepository;
-import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
 import uk.ac.cf.clientprojectgpten.submission.model.SubmissionStatus;
 import uk.ac.cf.clientprojectgpten.submission.repository.QuestionnaireSubmissionRepository;

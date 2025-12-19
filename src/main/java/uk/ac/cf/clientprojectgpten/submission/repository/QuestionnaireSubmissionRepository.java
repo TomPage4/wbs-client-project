@@ -4,6 +4,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import uk.ac.cf.clientprojectgpten.general.dto.HeatmapDTO;
 import uk.ac.cf.clientprojectgpten.hospital.model.Hospital;
 import uk.ac.cf.clientprojectgpten.outcome.model.Complexity;
 import uk.ac.cf.clientprojectgpten.submission.model.QuestionnaireSubmission;
@@ -114,4 +115,22 @@ public interface QuestionnaireSubmissionRepository extends JpaRepository<Questio
         ORDER BY COUNT(submissionAnswer.id) DESC
     """)
     List<Object[]> countTopReferralTriggerQuestions(@Param("startDate") LocalDateTime startDate, Pageable pageable);
+
+    @Query("""
+        SELECT new uk.ac.cf.clientprojectgpten.general.dto.HeatmapDTO(
+            hopsital.latitude,
+            hopsital.longitude,
+            COUNT(questionnaireSubmission)
+        )
+        FROM QuestionnaireSubmission questionnaireSubmission
+        JOIN questionnaireSubmission.hospital hopsital
+        WHERE questionnaireSubmission.submissionStatus = :status
+          AND questionnaireSubmission.isEducation = false
+          AND hopsital.latitude IS NOT NULL
+          AND hopsital.longitude IS NOT NULL
+        GROUP BY hopsital.latitude, hopsital.longitude
+    """)
+        List<HeatmapDTO> findCompletedSubmissionHeatmap(
+                @Param("status") SubmissionStatus status
+        );
 }

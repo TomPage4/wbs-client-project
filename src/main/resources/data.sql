@@ -14,12 +14,81 @@ TRUNCATE TABLE user_account;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- Basic reference data
-INSERT IGNORE INTO hospital (id, name, address, created_at, updated_at)
+# INSERT IGNORE INTO hospital (id, name, address, created_at, updated_at)
+# VALUES
+#     (1,   'Test Hospital', 'Cardiff', NOW(), NOW()),
+#     (101, 'Graph Hospital 101', 'Cardiff', NOW(), NOW()),
+#     (102, 'Graph Hospital 102', 'Cardiff', NOW(), NOW()),
+#     (103, 'Graph Hospital 103', 'Cardiff', NOW(), NOW());
+
+INSERT IGNORE INTO hospital (
+    id,
+    name,
+    address,
+    latitude,
+    longitude,
+    created_at,
+    updated_at
+)
 VALUES
-    (1,   'Test Hospital', 'Cardiff', NOW(), NOW()),
-    (101, 'Graph Hospital 101', 'Cardiff', NOW(), NOW()),
-    (102, 'Graph Hospital 102', 'Cardiff', NOW(), NOW()),
-    (103, 'Graph Hospital 103', 'Cardiff', NOW(), NOW());
+    (
+        1,
+        'Test Hospital',
+        'University Hospital of Wales, Heath Park, Cardiff CF14 4XW',
+        51.5146,
+        -3.1816,
+        NOW(),
+        NOW()
+    ),
+    (
+        2,
+        'Swansea Bay University Hospital',
+        'Swansea Bay University Hospital, Fabian Way, Swansea SA1 8QF',
+        51.6469,
+        -3.9050,
+        NOW(),
+        NOW()
+    ),
+    (
+        3,
+        'Ysbyty Gwynedd',
+        'Ysbyty Gwynedd, Penrhosgarnedd, Bangor LL57 2PW',
+        53.2281,
+        -4.1285,
+        NOW(),
+        NOW()
+    ),
+    (
+        101,
+        'Graph Hospital 101',
+        'University Hospital of Wales, Heath Park, Cardiff CF14 4XW',
+        51.5146,
+        -3.1816,
+        NOW(),
+        NOW()
+    ),
+    (
+        102,
+        'Graph Hospital 102',
+        'Morriston Hospital, Heol Maes Eglwys, Swansea SA6 6NL',
+        51.6843,
+        -3.9685,
+        NOW(),
+        NOW()
+    ),
+    (
+        103,
+        'Graph Hospital 103',
+        'Wrexham Maelor Hospital, Croesnewydd Rd, Wrexham LL13 7TD',
+        53.0511,
+        -2.9977,
+        NOW(),
+        NOW()
+    );
+
+
+
+
 
 INSERT IGNORE INTO user_account (id, first_name, last_name, email, password, user_role, hospital_id, created_at, updated_at)
 VALUES
