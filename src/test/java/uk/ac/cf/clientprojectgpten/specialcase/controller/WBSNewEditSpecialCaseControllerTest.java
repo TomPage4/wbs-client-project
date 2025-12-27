@@ -16,7 +16,6 @@ import uk.ac.cf.clientprojectgpten.specialcase.service.WBSSpecialCaseDetailsServ
 import java.util.Arrays;
 import java.util.Collections;
 
-
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -37,7 +36,7 @@ class WBSNewEditSpecialCaseControllerTest {
     @WithMockUser(roles = "WBS_ADMIN")
     void newSpecialCase_populatesModelWithRouteAndReturnsNewView() throws Exception {
 
-//        GIVEN
+        // GIVEN
         Long outcomeId = 10L;
         int routeIndex = 0;
 
@@ -49,10 +48,10 @@ class WBSNewEditSpecialCaseControllerTest {
         detail.setCategoryName("ABO Grouping");
         detail.setRoutes(Collections.singletonList(route));
 
-//        WHEN
-        when(wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId)).thenReturn(detail);
+        // WHEN
+        when(wbsNewEditSpecialCaseService.getSpecialCaseDetail(outcomeId, routeIndex)).thenReturn(detail);
 
-//        THEN
+        // THEN
         mockMvc.perform(get("/wbs/special-cases/{outcomeId}/new", outcomeId)
                         .param("routeIndex", String.valueOf(routeIndex)))
                 .andExpect(status().isOk())
@@ -64,14 +63,15 @@ class WBSNewEditSpecialCaseControllerTest {
                 .andExpect(model().attribute("routeExpectedAnswers", route.getExpectedAnswers()))
                 .andExpect(model().attribute("routeIndex", routeIndex));
 
-        verify(wbsSpecialCaseDetailsService).getSpecialCaseDetail(outcomeId);
+        verify(wbsNewEditSpecialCaseService).getSpecialCaseDetail(outcomeId, routeIndex);
+        verifyNoInteractions(wbsSpecialCaseDetailsService);
     }
 
     @Test
     @WithMockUser(roles = "WBS_ADMIN")
     void editSpecialCase_populatesModelAndReturnsEditView() throws Exception {
 
-//        GIVEN
+        // GIVEN
         Long specialCaseId = 5L;
         Long outcomeId = 30L;
 
@@ -82,19 +82,20 @@ class WBSNewEditSpecialCaseControllerTest {
         specialCase.setId(specialCaseId);
         specialCase.setOutcome(outcome);
 
-//        WHEN
-        when(wbsNewEditSpecialCaseService.findById(specialCaseId)).thenReturn(specialCase);
+        // WHEN
+        when(wbsNewEditSpecialCaseService.findByIdValidated(specialCaseId)).thenReturn(specialCase);
 
         WBSQuestionRouteViewDTO route = new WBSQuestionRouteViewDTO();
         route.setSpecialCaseId(specialCaseId);
         route.setQuestions(Arrays.asList("Q1", "Q2"));
+
         WBSSpecialCaseDetailDTO detail = new WBSSpecialCaseDetailDTO();
         detail.setCategoryName("Rh");
         detail.setRoutes(Collections.singletonList(route));
 
         when(wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId)).thenReturn(detail);
 
-//        THEN
+        // THEN
         mockMvc.perform(get("/wbs/special-cases/{id}/edit", specialCaseId))
                 .andExpect(status().isOk())
                 .andExpect(view().name("wbs/edit-special-case"))
@@ -103,7 +104,7 @@ class WBSNewEditSpecialCaseControllerTest {
                 .andExpect(model().attribute("outcomeId", outcomeId))
                 .andExpect(model().attribute("routeQuestions", route.getQuestions()));
 
-        verify(wbsNewEditSpecialCaseService).findById(specialCaseId);
+        verify(wbsNewEditSpecialCaseService).findByIdValidated(specialCaseId);
         verify(wbsSpecialCaseDetailsService).getSpecialCaseDetail(outcomeId);
     }
 }

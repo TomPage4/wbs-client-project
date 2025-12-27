@@ -24,19 +24,7 @@ public class WBSNewEditSpecialCaseController {
     @GetMapping("/special-cases/{outcomeId}/new")
     public String newSpecialCase(@PathVariable Long outcomeId, @RequestParam("routeIndex") int routeIndex, Model model) {
 
-        if (outcomeId == null || outcomeId <= 0) {
-            throw new IllegalArgumentException("Invalid outcome id");
-        }
-        if (routeIndex < 0) {
-            throw new IllegalArgumentException("Invalid route index " + routeIndex);
-        }
-
-        WBSSpecialCaseDetailDTO detail = wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId);
-
-        if (detail == null || detail.getRoutes() == null || routeIndex >= detail.getRoutes().size()) {
-            throw new IllegalArgumentException("Invalid route index " + routeIndex);
-        }
-
+        WBSSpecialCaseDetailDTO detail = wbsNewEditSpecialCaseService.getSpecialCaseDetail(outcomeId, routeIndex);
         WBSQuestionRouteViewDTO selectedRoute = detail.getRoutes().get(routeIndex);
 
         SpecialCase specialCase = new SpecialCase();
@@ -57,10 +45,6 @@ public class WBSNewEditSpecialCaseController {
     @PostMapping("/special-cases")
     public String createSpecialCase(@ModelAttribute("specialCase") SpecialCase specialCase, @RequestParam("routeIndex") int routeIndex) {
 
-        if (routeIndex < 0) {
-            throw new IllegalArgumentException("Invalid route index " + routeIndex);
-        }
-
         SpecialCase saved = wbsNewEditSpecialCaseService.saveSpecialCase(specialCase, routeIndex);
         Long outcomeId = saved.getOutcome().getId();
         return "redirect:/wbs/special-cases/" + outcomeId;
@@ -69,11 +53,7 @@ public class WBSNewEditSpecialCaseController {
     @GetMapping("/special-cases/{id}/edit")
     public String editSpecialCase(@PathVariable Long id, Model model) {
 
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Invalid special case id");
-        }
-
-        SpecialCase specialCase = wbsNewEditSpecialCaseService.findById(id);
+        SpecialCase specialCase = wbsNewEditSpecialCaseService.findByIdValidated(id);
         Long outcomeId = specialCase.getOutcome().getId();
 
         WBSSpecialCaseDetailDTO detail = wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId);
@@ -111,10 +91,6 @@ public class WBSNewEditSpecialCaseController {
 
     @PostMapping("/special-cases/{id}/delete")
     public String deleteSpecialCase(@PathVariable Long id) {
-
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Invalid special case id");
-        }
 
         Long outcomeId = wbsNewEditSpecialCaseService.deleteAndReturnOutcomeId(id);
         return "redirect:/wbs/special-cases/" + outcomeId;

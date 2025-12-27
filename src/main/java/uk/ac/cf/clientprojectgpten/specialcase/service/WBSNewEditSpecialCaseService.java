@@ -27,6 +27,46 @@ public class WBSNewEditSpecialCaseService {
     private final WBSSpecialCaseDetailsService wbsSpecialCaseDetailsService;
     private final QuestionRepository questionRepository;
 
+    public WBSSpecialCaseDetailDTO getSpecialCaseDetail(Long outcomeId, int routeIndex) {
+        if (outcomeId == null || outcomeId <= 0) {
+            throw new IllegalArgumentException("Invalid outcome id");
+        }
+        if (routeIndex < 0) {
+            throw new IllegalArgumentException("Invalid route index " + routeIndex);
+        }
+
+        WBSSpecialCaseDetailDTO detail = wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId);
+
+        if (detail == null || detail.getRoutes() == null || routeIndex >= detail.getRoutes().size()) {
+            throw new IllegalArgumentException("Invalid route index " + routeIndex);
+        }
+
+        return detail;
+    }
+
+    public SpecialCase findByIdValidated(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Invalid special case id");
+        }
+
+        return specialCaseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
+    }
+
+    public Long deleteAndReturnOutcomeId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Invalid special case id");
+        }
+
+        SpecialCase existing = specialCaseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
+
+        Long outcomeId = existing.getOutcome().getId();
+
+        specialCaseRepository.delete(existing);
+
+        return outcomeId;
+    }
 
     public SpecialCase saveSpecialCase(SpecialCase formSpecialCase, int routeIndex) {
 
@@ -126,21 +166,5 @@ public class WBSNewEditSpecialCaseService {
         existing.setUpdatedAt(LocalDateTime.now());
 
         return specialCaseRepository.save(existing);
-    }
-
-    public Long deleteAndReturnOutcomeId(Long id) {
-
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Invalid special case id");
-        }
-
-        SpecialCase existing = specialCaseRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Special case not found: " + id));
-
-        Long outcomeId = existing.getOutcome().getId();
-
-        specialCaseRepository.delete(existing);
-
-        return outcomeId;
     }
 }

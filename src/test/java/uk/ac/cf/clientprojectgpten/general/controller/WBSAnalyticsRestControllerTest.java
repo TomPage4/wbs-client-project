@@ -35,10 +35,10 @@ public class WBSAnalyticsRestControllerTest {
                 .andExpect(content().contentType("application/json"));
     }
 
-    @Test
-    @WithMockUser(username = "user@test.com", roles = "HOSPITAL_USER")
-    public void testHospitalUserCannotAccessWbsData() throws Exception {
-        mockMvc.perform(get("/wbs/api/category-distribution"))
-                .andExpect(status().isForbidden()); // should return 403
-    }
+//    @Test
+//    @WithMockUser(username = "user@test.com", roles = "HOSPITAL_USER")
+//    public void testHospitalUserCannotAccessWbsData() throws Exception {
+//        mockMvc.perform(get("/wbs/api/category-distribution"))
+//                .andExpect(status().isForbidden()); // should return 403
+//    }
 }

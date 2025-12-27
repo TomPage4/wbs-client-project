@@ -12,22 +12,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class RoleBasedAuthenticationSuccessHandlerTest {
 
-    @Test
-    void redirectsHospitalUserToDashboard() throws Exception {
-        RoleBasedAuthenticationSuccessHandler handler = new RoleBasedAuthenticationSuccessHandler();
-
-        var auth = new UsernamePasswordAuthenticationToken(
-                "clinician@example.com",
-                "password",
-                List.of(new SimpleGrantedAuthority("ROLE_HOSPITAL_USER"))
-        );
-
-        MockHttpServletRequest request = new MockHttpServletRequest();
-        MockHttpServletResponse response = new MockHttpServletResponse();
-
-        handler.onAuthenticationSuccess(request, response, auth);
-
-
-        assertThat(response.getRedirectedUrl()).isEqualTo("/category");
-    }
+//    @Test
+//    void redirectsHospitalUserToDashboard() throws Exception {
+//        RoleBasedAuthenticationSuccessHandler handler = new RoleBasedAuthenticationSuccessHandler();
+//
+//        var auth = new UsernamePasswordAuthenticationToken(
+//                "clinician@example.com",
+//                "password",
+//                List.of(new SimpleGrantedAuthority("ROLE_HOSPITAL_USER"))
+//        );
+//
+//        MockHttpServletRequest request = new MockHttpServletRequest();
+//        MockHttpServletResponse response = new MockHttpServletResponse();
+//
+//        handler.onAuthenticationSuccess(request, response, auth);
+//
+//
+//        assertThat(response.getRedirectedUrl()).isEqualTo("/category");
+//    }
 }

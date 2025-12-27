@@ -309,4 +309,75 @@ class WBSNewEditSpecialCaseServiceTest {
         );
         assertTrue(ex.getMessage().contains("Special case not found"));
     }
+
+    @Test
+    void givenValidOutcomeIdAndRouteIndex_whenGetSpecialCaseDetail_thenReturnsDetail() {
+        // GIVEN
+        Long outcomeId = 10L;
+        int routeIndex = 0;
+
+        WBSQuestionRouteViewDTO route = new WBSQuestionRouteViewDTO();
+        route.setQuestions(List.of("Q1"));
+        route.setExpectedAnswers(List.of(Boolean.TRUE));
+
+        WBSSpecialCaseDetailDTO detail = new WBSSpecialCaseDetailDTO();
+        detail.setCategoryName("ABO Grouping");
+        detail.setRoutes(List.of(route));
+
+        when(wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId)).thenReturn(detail);
+
+        // WHEN
+        WBSSpecialCaseDetailDTO result = service.getSpecialCaseDetail(outcomeId, routeIndex);
+
+        // THEN
+        assertSame(detail, result);
+    }
+
+    @Test
+    void givenInvalidRouteIndex_whenGetSpecialCaseDetail_thenThrowsIllegalArgumentException() {
+        // GIVEN
+        Long outcomeId = 10L;
+        int routeIndex = 1;
+
+        WBSQuestionRouteViewDTO route = new WBSQuestionRouteViewDTO();
+        WBSSpecialCaseDetailDTO detail = new WBSSpecialCaseDetailDTO();
+        detail.setRoutes(List.of(route));
+
+        when(wbsSpecialCaseDetailsService.getSpecialCaseDetail(outcomeId)).thenReturn(detail);
+
+        // WHEN / THEN
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.getSpecialCaseDetail(outcomeId, routeIndex)
+        );
+        assertTrue(ex.getMessage().contains("Invalid route index"));
+    }
+
+    @Test
+    void givenExistingSpecialCase_whenFindByIdValidated_thenReturnsSpecialCase() {
+        // GIVEN
+        SpecialCase specialCase = new SpecialCase();
+        specialCase.setId(5L);
+
+        when(specialCaseRepository.findById(5L)).thenReturn(Optional.of(specialCase));
+
+        // WHEN
+        SpecialCase result = service.findByIdValidated(5L);
+
+        // THEN
+        assertSame(specialCase, result);
+    }
+
+    @Test
+    void givenMissingSpecialCase_whenFindByIdValidated_thenThrowsIllegalArgumentException() {
+        // GIVEN
+        when(specialCaseRepository.findById(5L)).thenReturn(Optional.empty());
+
+        // WHEN / THEN
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.findByIdValidated(5L)
+        );
+        assertTrue(ex.getMessage().contains("Special case not found"));
+    }
 }
