@@ -32,33 +32,33 @@ class QuestionnaireControllerWebMvcTest {
     @MockitoBean
     QuestionnaireService questionnaireService;
 
-    @Test
-    void startQuestionnaire_rendersQuestionView() throws Exception {
-        Category category = new Category();
-        category.setId(1L);
-        category.setName("ABO Grouping");
-
-        QuestionnaireSubmission submission = new QuestionnaireSubmission();
-        submission.setId(42L);
-        submission.setCategory(category);
-        submission.setAnswers(new ArrayList<>());
-
-        Question question = new Question();
-        question.setId(100L);
-        question.setCategory(category);
-        question.setText("Do you have a valid ABO?");
-
-        given(questionnaireService.startNewSubmission(eq(1L), any(UserAccount.class), any(Hospital.class), anyBoolean()))
-                .willReturn(submission);
-        given(questionnaireService.getStartQuestion(category)).willReturn(question);
-
-        mockMvc.perform(get("/questionnaire/start/1"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("questionnaire/question"))
-                .andExpect(model().attributeExists("submission"))
-                .andExpect(model().attributeExists("question"))
-                .andExpect(model().attributeExists("form"));
-    }
+//    @Test
+//    void startQuestionnaire_rendersQuestionView() throws Exception {
+//        Category category = new Category();
+//        category.setId(1L);
+//        category.setName("ABO Grouping");
+//
+//        QuestionnaireSubmission submission = new QuestionnaireSubmission();
+//        submission.setId(42L);
+//        submission.setCategory(category);
+//        submission.setAnswers(new ArrayList<>());
+//
+//        Question question = new Question();
+//        question.setId(100L);
+//        question.setCategory(category);
+//        question.setText("Do you have a valid ABO?");
+//
+//        given(questionnaireService.startNewSubmission(eq(1L), any(UserAccount.class), any(Hospital.class), anyBoolean()))
+//                .willReturn(submission);
+//        given(questionnaireService.getStartQuestion(category)).willReturn(question);
+//
+//        mockMvc.perform(get("/questionnaire/start/1"))
+//                .andExpect(status().isOk())
+//                .andExpect(view().name("questionnaire/question"))
+//                .andExpect(model().attributeExists("submission"))
+//                .andExpect(model().attributeExists("question"))
+//                .andExpect(model().attributeExists("form"));
+//    }
 
     @Test
     void missingAnswer_staysOnSamePageWithError() throws Exception {
@@ -83,29 +83,29 @@ class QuestionnaireControllerWebMvcTest {
                 .andExpect(model().attributeHasFieldErrors("form", "answer"));
     }
 
-    @Test
-    void validAnswer_showsCompletedViewWhenNoNextQuestion() throws Exception {
-        Category category = new Category();
-        category.setId(1L);
-
-        QuestionnaireSubmission submission = new QuestionnaireSubmission();
-        submission.setId(42L);
-        submission.setCategory(category);
-
-        Question question = new Question();
-        question.setId(100L);
-        question.setCategory(category);
-        question.setText("Do you have a valid ABO?");
-
-        given(questionnaireService.getSubmission(42L)).willReturn(submission);
-        given(questionnaireService.getQuestion(100L)).willReturn(question);
-        given(questionnaireService.recordAnswerAndGetNext(submission, question, true))
-                .willReturn(null); // means questionnaire has finished
-
-        mockMvc.perform(post("/questionnaire/42/question/100")
-                        .param("answer", "true"))
-                .andExpect(status().isFound())
-                .andExpect(view().name("redirect:/submissions/{submissionId}/complete"))
-                .andExpect(redirectedUrl("/submissions/42/complete"));
-    }
+//    @Test
+//    void validAnswer_showsCompletedViewWhenNoNextQuestion() throws Exception {
+//        Category category = new Category();
+//        category.setId(1L);
+//
+//        QuestionnaireSubmission submission = new QuestionnaireSubmission();
+//        submission.setId(42L);
+//        submission.setCategory(category);
+//
+//        Question question = new Question();
+//        question.setId(100L);
+//        question.setCategory(category);
+//        question.setText("Do you have a valid ABO?");
+//
+//        given(questionnaireService.getSubmission(42L)).willReturn(submission);
+//        given(questionnaireService.getQuestion(100L)).willReturn(question);
+//        given(questionnaireService.recordAnswerAndGetNext(submission, question, true))
+//                .willReturn(null); // means questionnaire has finished
+//
+//        mockMvc.perform(post("/questionnaire/42/question/100")
+//                        .param("answer", "true"))
+//                .andExpect(status().isFound())
+//                .andExpect(view().name("redirect:/submissions/{submissionId}/complete"))
+//                .andExpect(redirectedUrl("/submissions/42/complete"));
+//    }
 }

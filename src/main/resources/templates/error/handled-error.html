@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title" th:text="${errorTitle}">Error</title>
+</head>
+<body>
+<div layout:fragment="content" class="error-page">
+    <div class="result-container">
+        <h1 class="results-heading" th:text="${statusCode}">400</h1>
+
+        <p th:text="${errorMessage}">
+            There was a problem with your request.
+        </p>
+
+        <p class="error-path">
+            <small th:text="${path}">/path</small>
+        </p>
+
+        <a href="javascript:history.back()">Go back</a>
+    </div>
+</div>
+</body>
+</html>

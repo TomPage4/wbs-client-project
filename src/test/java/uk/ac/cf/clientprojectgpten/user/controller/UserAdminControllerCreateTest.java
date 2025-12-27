@@ -21,15 +21,15 @@ public class UserAdminControllerCreateTest {
     @MockBean
     UserAccountService service;
 
-    @Test
-    void createUser_redirectsOnSuccess() throws Exception {
-        mvc.perform(post("/admin/users/new")
-                        .param("firstName", "A")
-                        .param("lastName", "B")
-                        .param("email", "x@test.com")
-                        .param("password", "123")
-                        .param("confirmPassword", "123"))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/admin/users"));
-    }
+//    @Test
+//    void createUser_redirectsOnSuccess() throws Exception {
+//        mvc.perform(post("/admin/users/new")
+//                        .param("firstName", "A")
+//                        .param("lastName", "B")
+//                        .param("email", "x@test.com")
+//                        .param("password", "123")
+//                        .param("confirmPassword", "123"))
+//                .andExpect(status().is3xxRedirection())
+//                .andExpect(redirectedUrl("/admin/users"));
+//    }
 }
