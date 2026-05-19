@@ -1,93 +1,127 @@
-# ClientProjectGpTen
+# Welsh Blood Service Decision Aiding Tool
 
+A full stack decision aiding system developed as a client project for the Welsh Blood Service during my second year of university. The application was designed to support hospital staff when making referrals to the Welsh Blood Service by guiding users through structured questionnaires and generating recommendations based on clinical decision paths.
 
+The main goal of the system was to reduce the number of improper referrals being submitted to the WBS by standardising the referral process and ensuring staff reached the correct outcome before submitting a case.
 
-## Getting started
+## Overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The system was built as a Spring Boot web application using a layered architecture with controllers, services, and repositories. The questionnaire itself was represented as a graph structure, allowing administrators to create flexible decision paths that could evolve over time without hardcoded workflows.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+The application supported three main user groups:
 
-## Add your files
+- Hospital staff completing referrals
+- Hospital administrators reviewing submissions
+- Welsh Blood Service administrators managing questionnaire logic and hospitals
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Key features
 
-```
-cd existing_repo
-git remote add origin https://git.cardiff.ac.uk/c24051485/clientprojectgpten.git
-git branch -M main
-git push -uf origin main
-```
+### Dynamic questionnaire system
 
-## Integrate with your tools
+The referral flow was built around a graph based questionnaire engine. Questions could branch into different follow up questions depending on user answers, eventually leading to a recommendation or outcome.
 
-- [ ] [Set up project integrations](https://git.cardiff.ac.uk/c24051485/clientprojectgpten/-/settings/integrations)
+The system included protection against invalid questionnaire structures by preventing loops from being introduced into the graph during question creation and editing.
 
-## Collaborate with your team
+### Special case management
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Some outcomes could be reached through multiple unique routes in the questionnaire. The system included an algorithm for identifying these "special cases" and allowing WBS administrators to override the default recommendation depending on the exact route taken.
 
-## Test and Deploy
+Rather than storing precomputed paths, the application recalculated routes dynamically from the questionnaire graph. This ensured recommendations stayed correct as the questionnaire evolved over time.
 
-Use the built-in continuous integration in GitLab.
+### Hospital management
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+WBS administrators could:
 
-***
+- Create, edit, and delete hospitals
+- Manage hospital administrator accounts
+- Reset passwords securely
+- Automatically generate and email credentials
 
-# Editing this README
+Passwords were generated server side, stored only in hashed form, and never exposed after creation.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Submission review and PDF exports
 
-## Suggestions for a good README
+Hospital administrators could review completed submissions for their own hospital using filtering and sorting tools.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+The system could also generate PDF reports on demand using the latest questionnaire logic and recommendation rules. PDFs were not stored permanently, avoiding duplicated or outdated data.
 
-## Name
-Choose a self-explaining name for your project.
+## Technical highlights
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- Spring Boot
+- Spring MVC
+- Spring Security
+- Spring Data JPA
+- Thymeleaf
+- Mockito
+- JUnit
+- MockMvc
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+The project followed a service oriented architecture where controllers remained thin and business logic was isolated in services. Repository classes handled persistence separately from application logic, making the codebase easier to test and maintain.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Security decisions were handled server side throughout the system. For example, hospital administrators only had access to submissions belonging to their own hospital, determined from the authenticated session rather than browser supplied identifiers.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Testing
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+The project included multiple levels of automated testing.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Service tests
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Mockito based unit tests were used to validate:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- Questionnaire graph traversal
+- Special case detection
+- Filtering and sorting logic
+- Recommendation generation
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Repository tests
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+`@DataJpaTest` was used to validate repository behaviour and database queries independently.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Full integration tests
 
-## License
-For open source projects, say how it is licensed.
+`@SpringBootTest` and MockMvc were used for end to end testing of features such as:
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Hospital creation workflows
+- Role based access control
+- Secure PDF downloads
+- Authentication protected routes
+
+## Design decisions
+
+A major design decision throughout the project was to recalculate derived data rather than store it.
+
+Examples included:
+
+- Rebuilding questionnaire routes dynamically instead of storing paths
+- Generating PDFs on request instead of persisting reports
+
+This reduced the risk of stale or inconsistent data as the questionnaire changed over time.
+
+Another important focus was separation of concerns. Controllers only handled requests and responses, while services contained business rules and repositories handled persistence. This made features easier to test independently and simplified long term maintenance.
+
+## What I worked on
+
+My contributions focused primarily on:
+
+- Special case eligibility algorithms
+- Questionnaire graph traversal and validation
+- Hospital management workflows
+- Authentication and access control
+- Submission filtering and reporting
+- PDF generation
+- Automated testing across multiple layers of the application
+
+## Lessons learned
+
+This project was my first experience working on a real client facing software system with evolving requirements and multiple user roles.
+
+It gave me practical experience with:
+
+- Enterprise application architecture
+- Secure authentication and authorisation
+- Service based design patterns
+- Automated testing strategies
+- Building maintainable business logic
+- Working within a collaborative development team
+
+It also reinforced the importance of designing systems that remain flexible as requirements change over time.
